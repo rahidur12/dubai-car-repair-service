@@ -2,7 +2,9 @@
 # Dubai Car Repair Service - Apache / LiteSpeed Production Server Config
 # ----------------------------------------------------------------------
 
+Options -MultiViews
 RewriteEngine On
+RewriteBase /
 
 # 1. Force HTTPS
 RewriteCond %{HTTPS} off
@@ -41,6 +43,10 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.*)$ $1.html [L,QSA]
+
+# 6b. Serve directory index if exists (e.g. /resource -> resource/index.html)
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.*)$ $1/index.html [L,QSA]
 
 # 7. Custom 404 Error Page
 ErrorDocument 404 /404.html
