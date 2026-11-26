@@ -6,13 +6,17 @@ interface Props {
   description?: string;
   keywords?: string;
   noindex?: boolean;
+  ogImage?: string;
+  ogType?: string;
 }
 
 const {
   title = "Expert Car Repair Service in Dubai | 12 Years Experience",
   description = "Choose Car Repair Service in Dubai with 12 years of experience and 8,500+ cars fixed. Get reliable repairs, expert technicians, and quality vehicle care.",
   keywords,
-  noindex = false
+  noindex = false,
+  ogImage = "/img/logo.webp",
+  ogType = "website"
 } = Astro.props;
 
 import Header from '../components/Header.astro';
@@ -60,6 +64,7 @@ const schemaData = {
 const siteOrigin = "https://dubaicarrepairservice.com";
 const rawPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '';
 const canonicalUrl = rawPath === '' ? `${siteOrigin}/` : `${siteOrigin}${rawPath}`;
+const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
 ---
 
 <!DOCTYPE html>
@@ -72,6 +77,19 @@ const canonicalUrl = rawPath === '' ? `${siteOrigin}/` : `${siteOrigin}${rawPath
     {keywords && <meta name="keywords" content={keywords} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph & Twitter Meta -->
+    <meta property="og:site_name" content="Dubai Car Repair Service" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <slot name="head" />
 
     {rawPath === '' && (
         <>

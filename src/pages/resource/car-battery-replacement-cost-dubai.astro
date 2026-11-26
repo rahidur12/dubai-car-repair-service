@@ -1,0 +1,1114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pageTitle = "Car Battery Replacement Cost Dubai: 2026 Price Guide";
+const pageDescription = "Compare car battery replacement cost in Dubai: SLI (AED 150–250), EFB (AED 250–380) & AGM (AED 380–650+). See mobile fees, BMS coding, and hidden quote traps.";
+const featureImage = "/img/TM-041.webp";
+const featureImageAlt = "Car battery replacement cost in Dubai — workshop conductance testing and SLI, EFB & AGM battery price guide";
+
+const phoneDisplay = "+971 56 612 1423";
+const phoneHref = "tel:+971566121423";
+const waHref = "https://api.whatsapp.com/send?phone=971566121423";
+
+const faqs = [
+    {
+        q: "How much does a car battery cost in Dubai in 2026?",
+        a: "At an independent workshop, standard flooded (SLI) batteries typically cost AED 150–250, EFB batteries cost AED 250–380, and AGM batteries cost AED 380–650 for most passenger models. Large 90Ah–110Ah AGM batteries for European luxury SUVs generally range from AED 800 to AED 1,500+ across the wider Dubai market."
+    },
+    {
+        q: "Is it cheaper to replace a car battery at a workshop or use a mobile service?",
+        a: "Parts and labour rates at Dubai Car Repair Service are identical whether you visit our Al Satwa workshop or book mobile dispatch—the only difference is a AED 30 mobile call-out fee. If your car will not start, mobile replacement is significantly cheaper than paying AED 150–300 for flatbed towing."
+    },
+    {
+        q: "How do I know if I need a new battery or just a jump start?",
+        a: "A digital conductance test measures internal resistance and cranking capacity under load. If your battery drained because an interior light was left on and its internal cells test healthy, recharging or a jump start may be all you need. If the battery is over two years old in Dubai and fails a load test, a jump start is only a temporary fix."
+    },
+    {
+        q: "Can I save money by installing a standard battery instead of an AGM battery?",
+        a: "No. If your vehicle was engineered for an AGM battery (common on BMW, Mercedes-Benz, Audi, Porsche, and modern start-stop cars), fitting a standard flooded battery leads to premature failure, stop-start errors, and voided warranty coverage."
+    }
+];
+
+const pageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Article",
+            "@id": "https://dubaicarrepairservice.com/resource/car-battery-replacement-cost-dubai#article",
+            "headline": "Car Battery Replacement Cost in Dubai: SLI, EFB & AGM Price Guide (2026)",
+            "description": pageDescription,
+            "image": [
+                "https://dubaicarrepairservice.com/img/TM-041.webp"
+            ],
+            "datePublished": "2026-11-26",
+            "dateModified": "2026-11-26",
+            "inLanguage": "en",
+            "author": {
+                "@type": "Organization",
+                "name": "Dubai Car Repair Service Technical Team",
+                "url": "https://dubaicarrepairservice.com/about"
+            },
+            "publisher": {
+                "@id": "https://dubaicarrepairservice.com/#localbusiness"
+            },
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "https://dubaicarrepairservice.com/resource/car-battery-replacement-cost-dubai"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": "https://dubaicarrepairservice.com/resource/car-battery-replacement-cost-dubai#breadcrumb",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://dubaicarrepairservice.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Resources",
+                    "item": "https://dubaicarrepairservice.com/resource"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Car Battery Replacement Cost in Dubai",
+                    "item": "https://dubaicarrepairservice.com/resource/car-battery-replacement-cost-dubai"
+                }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://dubaicarrepairservice.com/resource/car-battery-replacement-cost-dubai#faq",
+            "mainEntity": faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": faq.a
+                }
+            }))
+        }
+    ]
+};
+
+const icons: Record<string, string> = {
+    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
+    check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
+    info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+    arrowLeft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`
+};
+---
+
+<BaseLayout
+    title={pageTitle}
+    description={pageDescription}
+    ogImage={featureImage}
+    ogType="article"
+>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+
+    <main class="dcrs-article-page">
+        <!-- Article Header -->
+        <header class="dcrs-article-hero">
+            <div class="dcrs-container dcrs-article-hero__inner">
+                <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/resource">Resources</a></li>
+                        <li aria-current="page">Car Battery Replacement Cost in Dubai</li>
+                    </ol>
+                </nav>
+
+                <div class="dcrs-article-tags">
+                    <span class="dcrs-badge">Pricing &amp; Battery Guide</span>
+                    <span class="dcrs-meta-pill">7 min read</span>
+                    <span class="dcrs-meta-pill">Updated November 2026</span>
+                </div>
+
+                <h1 class="dcrs-article-hero__title">
+                    Car Battery Replacement Cost in Dubai: SLI, EFB &amp; AGM Price Guide (2026)
+                </h1>
+
+                <p class="dcrs-article-hero__byline">
+                    <strong>Published:</strong> November 2026 &nbsp;|&nbsp;
+                    <strong>Reviewed by:</strong> Dubai Car Repair Service Technical Team, 222 Al Satwa Road
+                </p>
+
+                <figure class="dcrs-feature-media">
+                    <img
+                        src={featureImage}
+                        alt={featureImageAlt}
+                        width="1200"
+                        height="675"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="async"
+                    />
+                </figure>
+            </div>
+        </header>
+
+        <!-- Article Body -->
+        <article class="dcrs-article-body">
+            <div class="dcrs-container dcrs-article-container">
+                <aside class="dcrs-editorial-note" aria-label="Editorial note">
+                    <span class="dcrs-editorial-note__icon"><Fragment set:html={icons.info} /></span>
+                    <p>
+                        <strong>Editorial note:</strong> This guide was compiled using verified 2026 workshop and mobile pricing from Dubai Car Repair Service alongside manufacturer technical data from VARTA Automotive (Clarios) and Banner Batterien.
+                    </p>
+                </aside>
+
+                <div class="dcrs-prose">
+                    <p class="dcrs-lead">
+                        A <strong>car battery replacement cost in Dubai</strong> typically ranges from <strong>AED 150 to AED 650</strong> for standard passenger vehicles at an independent workshop, and between <strong>AED 650 and AED 1,500+</strong> for high-capacity AGM batteries on European luxury SUVs or dealership replacements. At Dubai Car Repair Service, fitted prices start from <strong>AED 150–250</strong> for Standard Flooded (SLI), <strong>AED 250–380</strong> for EFB, and <strong>AED 380–650</strong> for AGM batteries, with standard installation and charging-system testing included.
+                    </p>
+
+                    <p>
+                        Those numbers only tell half the story. Two garages in Dubai can quote AED 300 apart for the exact same car—and the cheaper quote frequently hides a lower amperage rating, an older shelf-aged unit, or an incompatible battery chemistry that fails before next summer.
+                    </p>
+
+                    <p>
+                        This guide breaks down what you should actually pay in Dubai in 2026, how workshop pricing compares to mobile delivery, and how to audit a quote before a technician disconnects your terminals.
+                    </p>
+
+                    <!-- Quick Jump / Summary CTA -->
+                    <div class="dcrs-inline-cta">
+                        <div>
+                            <h3>Need an exact battery quote for your car right now?</h3>
+                            <p>Share your car make, model, and year for an upfront workshop or AED 30 mobile dispatch quote.</p>
+                        </div>
+                        <div class="dcrs-inline-cta__actions">
+                            <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                                <Fragment set:html={icons.phone} /> Call {phoneDisplay}
+                            </a>
+                            <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                                <Fragment set:html={icons.chat} /> WhatsApp Quote
+                            </a>
+                        </div>
+                    </div>
+
+                    <h2>2026 Car Battery Price in Dubai with Installation (By Battery Type)</h2>
+                    <p>
+                        Battery chemistry and capacity (measured in Ampere-hours, or Ah) drive most of your final bill. The table below compares Dubai Car Repair Service's published rates against typical independent and dealership ranges across Dubai.
+                    </p>
+
+                    <div class="dcrs-table-wrap">
+                        <table class="dcrs-table">
+                            <thead>
+                                <tr>
+                                    <th>Battery / Service Type</th>
+                                    <th>Typical Applications</th>
+                                    <th>Dubai Car Repair Service (Workshop Fitted)</th>
+                                    <th>Typical Wider Dubai Market (Mobile &amp; Dealer)</th>
+                                    <th>Testing &amp; Installation Included?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Standard Flooded (SLI)</strong></td>
+                                    <td>Older sedans, compact hatchbacks, cars without start-stop</td>
+                                    <td><strong>AED 150 – 250</strong></td>
+                                    <td>AED 180 – 500</td>
+                                    <td>Yes (battery + charging check included)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EFB (Enhanced Flooded)</strong></td>
+                                    <td>Modern Japanese/Korean cars &amp; entry-level start-stop systems</td>
+                                    <td><strong>AED 250 – 380</strong></td>
+                                    <td>AED 300 – 625</td>
+                                    <td>Yes (battery + charging check included)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AGM (Absorbent Glass Mat)</strong></td>
+                                    <td>Start-stop sedans, German/European cars, heavy electronics</td>
+                                    <td><strong>AED 380 – 650</strong></td>
+                                    <td>AED 450 – 1,000</td>
+                                    <td>Yes (BMS coding quoted upfront if required)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Large / Luxury AGM (90Ah–110Ah)</strong></td>
+                                    <td>Range Rover, BMW X5/X7, Mercedes GLE/GLS, Porsche Cayenne</td>
+                                    <td>Quoted by DIN/spec</td>
+                                    <td>AED 800 – 1,500+</td>
+                                    <td>Often requires trunk/under-seat labour + BMS coding</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Standalone Battery &amp; Charging Test</strong></td>
+                                    <td>Checking whether the battery or alternator is at fault</td>
+                                    <td><strong>AED 30 – 50</strong></td>
+                                    <td>Free to AED 100</td>
+                                    <td>N/A (waived when purchasing replacement)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mobile Dispatch Call-Out Fee</strong></td>
+                                    <td>On-site testing &amp; replacement at home, office, or car park</td>
+                                    <td><strong>AED 30 flat call-out</strong> (total mobile battery swap: AED 180–680)</td>
+                                    <td>Often "free" (baked into higher battery price) or AED 50–100</td>
+                                    <td>Covers travel across Dubai without towing</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="dcrs-table-note">
+                        <strong>Pricing note:</strong> Quotes reflect 2026 independent workshop rates in Dubai. Large dual-battery setups (such as certain Land Rover, Mercedes-Benz auxiliary, or heavy 4x4 systems) and specialist scan-tool registration are confirmed upfront before work begins.
+                    </p>
+
+                    <h2>Expected Car Battery Replacement Cost by Vehicle Class</h2>
+                    <p>
+                        If you do not know whether your car uses SLI, EFB, or AGM, your vehicle category gives a reliable starting estimate:
+                    </p>
+                    <ul class="dcrs-list">
+                        <li>
+                            <strong>Compact &amp; Economy Cars (Toyota Yaris, Nissan Sunny, Kia Picanto, Honda City):</strong> Typically use 40Ah–55Ah JIS or DIN standard flooded batteries. Expect <strong>AED 150–350</strong> fitted at an independent shop.
+                        </li>
+                        <li>
+                            <strong>Mid-Size Sedans &amp; Crossovers (Toyota Camry, Nissan Altima, Honda Accord, Hyundai Sonata, Toyota RAV4):</strong> Usually require 60Ah–75Ah SLI or EFB batteries if equipped with idle stop-start or smart alternators. Expect <strong>AED 250–500</strong> fitted.
+                        </li>
+                        <li>
+                            <strong>SUVs &amp; 4x4s (Toyota Prado, Land Cruiser, Nissan Patrol, Ford Explorer, Chevrolet Tahoe):</strong> Need high Cold Cranking Amps (CCA) and 80Ah–100Ah capacity to turn over V6 and V8 engines. Expect <strong>AED 400–800</strong> fitted, depending on single vs. dual-battery setups.
+                        </li>
+                        <li>
+                            <strong>European &amp; Luxury Vehicles (BMW, Mercedes-Benz, Audi, Volkswagen, Porsche, Land Rover):</strong> Almost universally require AGM batteries (70Ah–105Ah) plus computerized Battery Management System (BMS) registration. Independent workshop rates typically sit between <strong>AED 450 and AED 1,200+</strong>, whereas main dealerships frequently charge significantly more for the same OEM-spec battery and separate coding labour.
+                        </li>
+                    </ul>
+
+                    <h2>SLI vs. EFB vs. AGM in Dubai's Heat: Honest Pros, Cons &amp; Who Each Is NOT For</h2>
+                    <p>
+                        Choosing the wrong battery chemistry is the fastest way to turn a budget swap into two replacements inside 18 months.
+                    </p>
+                    <p>
+                        Heat—not cold—is the primary killer of automotive batteries. According to the <a href="https://www.varta-automotive.com/en/knowledge/articles/article-details/how-summer-heat-affects-battery" target="_blank" rel="noopener noreferrer">VARTA Automotive 12-month Dubai taxi field test</a> conducted by Clarios across 60 identical vehicles in Dubai, chemical reactivity inside a lead-acid battery roughly doubles with every 10°C rise in temperature, accelerating internal grid corrosion. During that Dubai test, battery temperatures exceeded 60°C for 80% of vehicle operation and peaked at 75°C. Every conventional SLI battery in the test fleet failed within 5 to 6 months, while the comparison fleet fitted with AGM batteries ran through the full 12 months without a single replacement—returning with over 75% remaining capacity.
+                    </p>
+                    <p>
+                        Private passenger cars in Dubai do not log 14,000 km per month like commercial taxis, so private SLI batteries typically last 18 to 30 months. Still, the underlying physics explain why chemistry matters so much when comparing EFB battery cost in Dubai against AGM battery price in Dubai.
+                    </p>
+
+                    <div class="dcrs-table-wrap">
+                        <table class="dcrs-table">
+                            <thead>
+                                <tr>
+                                    <th>Battery Type</th>
+                                    <th>Strengths in Dubai</th>
+                                    <th>Weaknesses</th>
+                                    <th>Who It Is Best For</th>
+                                    <th>Who It Is NOT For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Standard Flooded (SLI)</strong></td>
+                                    <td>Lowest upfront cost (AED 150–250); widely stocked across all JIS/DIN sizes</td>
+                                    <td>Highest water loss and grid corrosion in extreme heat; weak cyclic endurance</td>
+                                    <td>Older sedans and daily commuters with basic electronics and no start-stop</td>
+                                    <td>Any vehicle with start-stop, regenerative braking, smart alternators, or factory AGM spec</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EFB (Enhanced Flooded)</strong></td>
+                                    <td>Reinforced plates handle roughly double the charge cycles of SLI; moderate price (AED 250–380)</td>
+                                    <td>Still uses liquid electrolyte; cannot match AGM heat/vibration endurance or deep cycling</td>
+                                    <td>Entry-level start-stop vehicles (e.g., newer Nissan, Toyota, Hyundai, Kia) and heavy-traffic commuters</td>
+                                    <td>European luxury cars or high-load vehicles factory-specified for AGM</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AGM (Absorbent Glass Mat)</strong></td>
+                                    <td>Electrolyte absorbed in glass mats eliminates spill risk; resists heat-accelerated vibration and deep discharges; highest cyclic life</td>
+                                    <td>Highest upfront price (AED 380–650+ standard; AED 800–1,500+ large luxury)</td>
+                                    <td>BMW, Mercedes-Benz, Audi, Porsche, Land Rover, start-stop cars, and drivers running dashcams or frequent short trips</td>
+                                    <td>Budget older cars with basic alternators where charging voltage isn't regulated for AGM (unless verified by a mechanic)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        For more maintenance advice on protecting your electrical system during UAE summers, browse our <a href="/resource">car care guides on how Dubai's 50°C summer heat affects car batteries</a>.
+                    </p>
+
+                    <h2>Why Two Battery Quotes for the Same Car Can Differ by AED 300+</h2>
+                    <p>
+                        If you call three providers in Dubai for the same vehicle, you will rarely get three identical quotes. Six specific line items explain the gap:
+                    </p>
+
+                    <h3>1. Capacity (Ah) and Cold Cranking Amps (CCA) Downgrading</h3>
+                    <p>
+                        A Nissan Patrol or large sedan can physically fit a smaller battery inside the tray if a technician uses a spacer or picks a lower-capacity casing. Dropping from 80Ah to 65Ah trims AED 100–180 off the quote—while forcing the battery to work near its limit every time you crank the engine with the AC blower running.
+                    </p>
+
+                    <h3>2. Chemistry Substitution (Fitting SLI Instead of EFB or AGM)</h3>
+                    <p>
+                        Fitting a AED 220 standard flooded battery into a car built for a AED 450+ AGM unit will start the engine today. Within a few months, however, the vehicle's smart alternator charging profile and start-stop cycling will cook the flooded plates, trigger dashboard electrical warnings, and void the battery warranty for improper application.
+                    </p>
+
+                    <h3>3. Battery Registration / BMS Coding Fees</h3>
+                    <p>
+                        Modern BMW, Mercedes-Benz, Audi, Volkswagen, Ford, and Land Rover models monitor battery age and state of charge via an Intelligent Battery Sensor (IBS) or Battery Management System (BMS). As outlined in <a href="https://www.bannerbatterien.com/en/Battery-knowledge/7-HOW-TO-In-an-emergency-without-a-BEM-code" target="_blank" rel="noopener noreferrer">Banner Batterien's technical guide on start-stop battery registration</a>, registering a new start-stop battery resets stored aging values and mileage in the control unit so the alternator adjusts its charging curve properly. Skipping registration can cause the alternator to overcharge a brand-new AGM battery using the degraded profile of the old unit. Some lowball quotes omit scan-tool registration and tack it on as a surprise extra—or skip it altogether.
+                    </p>
+
+                    <h3>4. "Free Delivery" Markups vs. Transparent Call-Out Fees</h3>
+                    <p>
+                        Many 24/7 mobile battery operators advertise "free delivery and installation," then start standard batteries at AED 250–400 to absorb dispatch overhead. By contrast, an independent workshop with a transparent base price plus a flat AED 30 mobile call-out fee often works out noticeably cheaper—and avoids the AED 150–300 cost of towing a dead car to a garage.
+                    </p>
+
+                    <h3>5. Battery Location &amp; Auxiliary Batteries</h3>
+                    <p>
+                        Under-bonnet Japanese batteries take 10–15 minutes to swap. On many European models, the main battery sits under the trunk floor, beneath the front passenger seat, or behind trim panels—requiring extra labour and a memory-saver power supply so infotainment and seat settings are not wiped. Some Mercedes-Benz, Range Rover, and Jeep models also carry a separate auxiliary start-stop battery.
+                    </p>
+
+                    <h3>6. Old Battery Exchange (Core Credit) &amp; VAT</h3>
+                    <p>
+                        Nearly all fitted battery quotes in Dubai assume the technician collects your old lead-acid battery for responsible recycling. If you ask to keep the dead unit, expect the final price to rise. Always confirm whether 5% UAE VAT is included in the quoted total.
+                    </p>
+
+                    <h2>The Hidden Trap of "Cheap Car Battery Replacement in Dubai"</h2>
+                    <p>
+                        Searching for a cheap car battery replacement in Dubai makes sense when your car dies unexpectedly in a mall car park. The mistake is confusing low upfront price with low ownership cost.
+                    </p>
+                    <p>Watch out for three common budget pitfalls in the UAE market:</p>
+                    <ul class="dcrs-list">
+                        <li>
+                            <strong>Shelf-aged stock:</strong> Lead-acid batteries experience calendrical aging even while sitting in a non-air-conditioned warehouse. A heavily discounted battery that sat on a shelf for 10 months already lost a chunk of its Dubai lifespan before it ever touched your engine bay. Always ask the technician to show you the manufacturing date code on the casing before installation.
+                        </li>
+                        <li>
+                            <strong>Weak or unclear warranty terms:</strong> Reputable brands widely fitted in Dubai—including Bosch, Varta, Exide, Amaron, and ACDelco—carry verifiable manufacturer warranties (typically 12 to 24 months depending on brand and tier). Unbranded budget units often come with short warranties or strict exclusions that leave you paying full price twice in two years.
+                        </li>
+                        <li>
+                            <strong>Replacing a healthy battery instead of fixing the charging fault:</strong> A failing alternator, loose terminal clamp, or overnight parasitic drain (such as a hardwired dashcam) produces the exact same no-start symptom as a dead battery. Swapping the battery without testing alternator output under load means your brand-new battery will go flat again within days.
+                        </li>
+                    </ul>
+
+                    <div class="dcrs-callout">
+                        <strong>What we see regularly at our Al Satwa workshop:</strong> Drivers frequently arrive after another garage told them their battery needed immediate replacement—only for our digital conductance and alternator load test to show the battery cells are still healthy and the real culprit is a weak alternator, corroded ground strap, or loose terminal clamp. Testing the charging circuit first (AED 30–50 standalone, waived if a replacement is needed) prevents paying AED 250–650+ for a battery that won't solve the underlying problem.
+                    </div>
+
+                    <h2>Workshop vs. Mobile Battery Replacement: What Should Be Included?</h2>
+                    <p>
+                        Whether you visit a workshop or book a technician to your building basement, a fair fitted quote for <a href="/car-battery-replacement-dubai">car battery replacement in Dubai</a> should always include six non-negotiable steps:
+                    </p>
+                    <ol class="dcrs-ordered-list">
+                        <li><strong>Digital conductance and load test</strong> before removing the old unit, confirming the battery has actually failed.</li>
+                        <li><strong>Alternator and charging-circuit voltage check</strong> to verify the charging system sits within healthy output range under load.</li>
+                        <li><strong>Factory specification verification</strong> matching physical group size (DIN/JIS/BCI), terminal layout, Ah rating, CCA, and required chemistry (SLI, EFB, or AGM).</li>
+                        <li><strong>Terminal cleaning and anti-corrosion protection</strong> to clear white sulfation buildup common in Dubai's coastal humidity.</li>
+                        <li><strong>BMS registration / scan-tool reset</strong> confirmed upfront when your manufacturer specifies it.</li>
+                        <li><strong>Itemized invoice and stamped warranty record</strong> with the battery brand, installation date, and serial details, plus safe recycling of the old battery.</li>
+                    </ol>
+
+                    <p>
+                        If your car is stranded at home, in an office tower car park in Business Bay or DIFC, or in a low-clearance residential basement in Dubai Marina or JLT where flatbed recovery trucks cannot enter, our <a href="/mobile-car-repair-dubai">mobile car repair service across Dubai</a> sends a certified workshop mechanic directly to your car for a flat AED 30 call-out fee (with mobile battery replacements typically running AED 180–680 total, subject to specification and availability). If you only need a regulated surge-protected boost to get moving—or suspect a wider roadside breakdown—you can also call our <a href="/roadside-assistance-dubai">emergency roadside assistance and jump-start service</a> (jump starts from AED 60–100).
+                    </p>
+
+                    <div class="dcrs-callout">
+                        <strong>Honest limitation:</strong> Mobile fitting works in most villa driveways, street bays, and well-ventilated covered car parks. However, if a battery swap uncovers a seized alternator, damaged wiring harness, or requires lifting the vehicle on a hydraulic ramp, we will tell you honestly and arrange workshop service at our Al Satwa garage rather than cutting corners on-site.
+                    </div>
+
+                    <h2>6-Point Quote Audit Checklist Before You Book</h2>
+                    <p>Before approving any car battery quote over the phone or WhatsApp, ask these six questions:</p>
+                    <div class="dcrs-checklist">
+                        <div class="dcrs-checklist__item">
+                            <span class="dcrs-check-icon"><Fragment set:html={icons.check} /></span>
+                            <span>Does the quote match my car's exact factory technology (SLI, EFB, or AGM)?</span>
+                        </div>
+                        <div class="dcrs-checklist__item">
+                            <span class="dcrs-check-icon"><Fragment set:html={icons.check} /></span>
+                            <span>What are the exact Ah and CCA ratings, and which brand is being installed?</span>
+                        </div>
+                        <div class="dcrs-checklist__item">
+                            <span class="dcrs-check-icon"><Fragment set:html={icons.check} /></span>
+                            <span>What is the battery's manufacturing date stamp?</span>
+                        </div>
+                        <div class="dcrs-checklist__item">
+                            <span class="dcrs-check-icon"><Fragment set:html={icons.check} /></span>
+                            <span>Does the quoted total include installation, charging-system testing, old-battery disposal, and 5% VAT?</span>
+                        </div>
+                        <div class="dcrs-checklist__item">
+                            <span class="dcrs-check-icon"><Fragment set:html={icons.check} /></span>
+                            <span>Is there a separate mobile call-out fee or BMS registration fee for my model?</span>
+                        </div>
+                        <div class="dcrs-checklist__item">
+                            <span class="dcrs-check-icon"><Fragment set:html={icons.check} /></span>
+                            <span>How long is the warranty, and what documentation do I receive to claim it?</span>
+                        </div>
+                    </div>
+
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="dcrs-faq-list">
+                        {faqs.map((faq, idx) => (
+                            <details class="dcrs-faq-item" open={idx === 0}>
+                                <summary class="dcrs-faq-item__q">
+                                    <span>{faq.q}</span>
+                                    <span class="dcrs-faq-item__chev"><Fragment set:html={icons.chevronDown} /></span>
+                                </summary>
+                                <div class="dcrs-faq-item__a">
+                                    <p>{faq.a}</p>
+                                </div>
+                            </details>
+                        ))}
+                    </div>
+
+                    <h2>Get an Exact Battery Quote for Your Vehicle in Dubai</h2>
+                    <p>
+                        Avoid guesswork and surprise roadside markups. Share your car make, model, year, and Dubai location with our team at <strong>222 Al Satwa Road, Dubai</strong> (open daily <strong>7:00 AM – 10:00 PM</strong>, Saturday to Friday, including weekends and public holidays).
+                    </p>
+                    <ul class="dcrs-list">
+                        <li><strong>Call:</strong> <a href={phoneHref}>{phoneDisplay}</a></li>
+                        <li><strong>Workshop or Mobile Service:</strong> Drive into our Al Satwa workshop or request on-site mobile testing and replacement across Dubai (subject to availability).</li>
+                        <li><strong>Upfront Policy:</strong> We test your battery and alternator first and confirm the full price in writing before fitting any part.</li>
+                    </ul>
+
+                    <!-- Author / Reviewer Box -->
+                    <section class="dcrs-author-box" aria-label="Reviewed by">
+                        <div class="dcrs-author-box__badge">Technical Review</div>
+                        <h3 class="dcrs-author-box__name">Dubai Car Repair Service Technical Team</h3>
+                        <p class="dcrs-author-box__bio">
+                            Compiled and reviewed by our electrical and diagnostic technicians at 222 Al Satwa Road, Al Satwa, Dubai (established 2012, 8,500+ vehicles serviced). Visit our <a href="/about">About page</a> or <a href="/car-battery-replacement-dubai">Car Battery Replacement service page</a> for workshop details and mobile dispatch availability.
+                        </p>
+                    </section>
+
+                    <div class="dcrs-back-link">
+                        <a href="/resource">
+                            <Fragment set:html={icons.arrowLeft} />
+                            <span>Back to all Car Care Guides &amp; Resources</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Final CTA Banner -->
+        <section class="dcrs-cta-banner">
+            <div class="dcrs-container">
+                <div class="dcrs-cta-banner__inner">
+                    <div class="dcrs-cta-banner__content">
+                        <h2 class="dcrs-cta-banner__title">Need Battery Testing or Replacement Today?</h2>
+                        <p class="dcrs-cta-banner__sub">
+                            Workshop rates from AED 150 (SLI) · Flat AED 30 mobile call-out · Open 7 AM – 10 PM daily
+                        </p>
+                    </div>
+                    <div class="dcrs-cta-banner__actions">
+                        <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                            <Fragment set:html={icons.phone} /> Call {phoneDisplay}
+                        </a>
+                        <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                            <Fragment set:html={icons.chat} /> WhatsApp Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Sticky Action Bar -->
+        <div class="dcrs-mobile-bar">
+            <a href={phoneHref} class="dcrs-mobile-bar__btn dcrs-mobile-bar__btn--call">
+                <Fragment set:html={icons.phone} /> Call Now
+            </a>
+            <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-mobile-bar__btn dcrs-mobile-bar__btn--wa">
+                <Fragment set:html={icons.chat} /> WhatsApp
+            </a>
+        </div>
+    </main>
+</BaseLayout>
+
+<style>
+    .dcrs-article-page {
+        color: var(--ink, #10201F);
+        background-color: var(--chalk, #FAF8F5);
+    }
+
+    .dcrs-container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 4vw, 2rem);
+    }
+
+    .dcrs-article-container {
+        max-width: 860px;
+    }
+
+    /* Header / Hero */
+    .dcrs-article-hero {
+        background: linear-gradient(135deg, #001516 0%, #002a2a 100%);
+        color: #fff;
+        padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 5vw, 3.25rem);
+    }
+
+    .dcrs-article-hero__inner {
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .dcrs-breadcrumb ol {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.65);
+    }
+
+    .dcrs-breadcrumb a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+    }
+
+    .dcrs-breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    .dcrs-breadcrumb li:not(:last-child)::after {
+        content: "/";
+        margin-left: 0.45rem;
+        color: rgba(255, 255, 255, 0.45);
+    }
+
+    .dcrs-breadcrumb li[aria-current="page"] {
+        color: var(--brass-light, #E3A354);
+    }
+
+    .dcrs-article-tags {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .dcrs-badge {
+        display: inline-block;
+        padding: 0.3rem 0.85rem;
+        background: rgba(193, 128, 46, 0.18);
+        border: 1px solid rgba(193, 128, 46, 0.45);
+        border-radius: 9999px;
+        color: var(--brass-light, #E3A354);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .dcrs-meta-pill {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.78);
+        background: rgba(255, 255, 255, 0.08);
+        padding: 0.28rem 0.7rem;
+        border-radius: 9999px;
+    }
+
+    .dcrs-article-hero__title {
+        font-family: var(--font-display, 'Fraunces', serif);
+        font-size: clamp(1.75rem, 3.8vw, 2.6rem);
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.2;
+        margin: 0 0 1rem;
+    }
+
+    .dcrs-article-hero__byline {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.78);
+        margin: 0 0 1.75rem;
+        line-height: 1.5;
+    }
+
+    .dcrs-feature-media {
+        margin: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+        background: #0b1c1b;
+    }
+
+    .dcrs-feature-media img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    /* Article Body */
+    .dcrs-article-body {
+        padding: clamp(2.25rem, 5vw, 3.75rem) 0;
+    }
+
+    .dcrs-editorial-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        background: #fff;
+        border: 1px solid var(--rule-on-paper, #e4e8ec);
+        border-left: 4px solid var(--brass, #D48E33);
+        border-radius: 6px;
+        padding: 1rem 1.15rem;
+        margin-bottom: 2rem;
+        font-size: 0.88rem;
+        color: var(--steel, #4b5563);
+        line-height: 1.55;
+    }
+
+    .dcrs-editorial-note p {
+        margin: 0;
+    }
+
+    .dcrs-editorial-note__icon {
+        color: var(--brass-deep, #b27222);
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+    }
+
+    .dcrs-editorial-note__icon :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dcrs-prose {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: var(--ink-soft, #243332);
+    }
+
+    .dcrs-prose .dcrs-lead {
+        font-size: 1.08rem;
+        line-height: 1.75;
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-prose p {
+        margin: 0 0 1.2rem;
+    }
+
+    .dcrs-prose h2 {
+        font-family: var(--font-display, 'Fraunces', serif);
+        font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+        font-weight: 700;
+        color: var(--ink, #10201F);
+        margin: 2.5rem 0 0.9rem;
+        line-height: 1.28;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid var(--rule-on-paper, #e4e8ec);
+    }
+
+    .dcrs-prose h3 {
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--ink, #10201F);
+        margin: 1.75rem 0 0.6rem;
+        line-height: 1.35;
+    }
+
+    .dcrs-prose a {
+        color: var(--brass-deep, #9a6016);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .dcrs-prose a:hover {
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-list,
+    .dcrs-ordered-list {
+        margin: 0 0 1.35rem;
+        padding-left: 1.35rem;
+    }
+
+    .dcrs-list li,
+    .dcrs-ordered-list li {
+        margin-bottom: 0.65rem;
+    }
+
+    /* Inline CTA */
+    .dcrs-inline-cta {
+        background: #fff;
+        border: 1px solid rgba(197, 160, 89, 0.45);
+        border-radius: 8px;
+        padding: 1.35rem 1.5rem;
+        margin: 1.85rem 0 2.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        box-shadow: 0 4px 16px rgba(16, 32, 31, 0.05);
+    }
+
+    @media (min-width: 768px) {
+        .dcrs-inline-cta {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    .dcrs-inline-cta h3 {
+        margin: 0 0 0.25rem;
+        font-size: 1.05rem;
+    }
+
+    .dcrs-inline-cta p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--steel, #4b5563);
+    }
+
+    .dcrs-inline-cta__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        flex-shrink: 0;
+    }
+
+    /* Tables */
+    .dcrs-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 1.25rem 0 1rem;
+        border-radius: 8px;
+        border: 1px solid var(--rule-on-paper, #e4e8ec);
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(16, 32, 31, 0.04);
+    }
+
+    .dcrs-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 640px;
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    .dcrs-table thead th {
+        background: #10201F;
+        color: #fff;
+        text-align: left;
+        font-weight: 600;
+        padding: 0.85rem 0.95rem;
+        border-bottom: 2px solid var(--brass, #D48E33);
+    }
+
+    .dcrs-table tbody td {
+        padding: 0.85rem 0.95rem;
+        border-bottom: 1px solid #eceff2;
+        vertical-align: top;
+        color: var(--ink-soft, #243332);
+    }
+
+    .dcrs-table tbody tr:nth-child(even) {
+        background: #fafaf8;
+    }
+
+    .dcrs-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .dcrs-table-note {
+        font-size: 0.86rem;
+        color: var(--steel, #4b5563);
+        background: #f5f3ee;
+        padding: 0.8rem 1rem;
+        border-radius: 6px;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Callout */
+    .dcrs-callout {
+        background: #f5f3ee;
+        border-left: 4px solid var(--brass-deep, #b27222);
+        border-radius: 6px;
+        padding: 1rem 1.2rem;
+        margin: 1.5rem 0;
+        font-size: 0.94rem;
+    }
+
+    /* Checklist */
+    .dcrs-checklist {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin: 1.25rem 0 2rem;
+    }
+
+    .dcrs-checklist__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.7rem;
+        background: #fff;
+        border: 1px solid var(--rule-on-paper, #e4e8ec);
+        border-radius: 6px;
+        padding: 0.85rem 1rem;
+        font-size: 0.94rem;
+    }
+
+    .dcrs-check-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(197, 160, 89, 0.16);
+        color: var(--brass-deep, #9a6016);
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+    }
+
+    .dcrs-check-icon :global(svg) {
+        width: 13px;
+        height: 13px;
+    }
+
+    /* FAQ Accordion */
+    .dcrs-faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 1.25rem 0 2rem;
+    }
+
+    .dcrs-faq-item {
+        background: #fff;
+        border: 1px solid var(--rule-on-paper, #e4e8ec);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .dcrs-faq-item__q {
+        list-style: none;
+        cursor: pointer;
+        padding: 1rem 1.2rem;
+        font-weight: 700;
+        font-size: 0.98rem;
+        color: var(--ink, #10201F);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .dcrs-faq-item__q::-webkit-details-marker {
+        display: none;
+    }
+
+    .dcrs-faq-item__chev {
+        color: var(--brass-deep, #9a6016);
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+    }
+
+    .dcrs-faq-item__chev :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dcrs-faq-item[open] .dcrs-faq-item__chev {
+        transform: rotate(180deg);
+    }
+
+    .dcrs-faq-item__a {
+        padding: 0 1.2rem 1rem;
+        font-size: 0.93rem;
+        color: var(--steel, #4b5563);
+        border-top: 1px solid #f1f3f5;
+    }
+
+    .dcrs-faq-item__a p {
+        margin: 0.85rem 0 0;
+    }
+
+    /* Author Box */
+    .dcrs-author-box {
+        margin-top: 2.5rem;
+        background: #fff;
+        border: 1px solid var(--rule-on-paper, #e4e8ec);
+        border-radius: 8px;
+        padding: 1.35rem 1.5rem;
+    }
+
+    .dcrs-author-box__badge {
+        display: inline-block;
+        font-family: var(--font-mono, monospace);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--brass-deep, #9a6016);
+        background: rgba(197, 160, 89, 0.15);
+        padding: 0.2rem 0.55rem;
+        border-radius: 4px;
+        margin-bottom: 0.5rem;
+    }
+
+    .dcrs-author-box__name {
+        margin: 0 0 0.4rem;
+        font-size: 1.05rem;
+    }
+
+    .dcrs-author-box__bio {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--steel, #4b5563);
+        line-height: 1.6;
+    }
+
+    .dcrs-back-link {
+        margin-top: 2rem;
+    }
+
+    .dcrs-back-link a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-back-link a :global(svg) {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Buttons */
+    .dcrs-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 4px;
+        min-height: 46px;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: all 0.2s ease;
+    }
+
+    .dcrs-btn :global(svg) {
+        width: 17px;
+        height: 17px;
+    }
+
+    .dcrs-btn--solid {
+        background: var(--brass, #D48E33);
+        color: var(--ink, #10201F) !important;
+    }
+
+    .dcrs-btn--solid:hover {
+        background: #c57e24;
+    }
+
+    .dcrs-btn--wa {
+        background: #25d366;
+        color: #fff !important;
+    }
+
+    .dcrs-btn--wa:hover {
+        background: #1fb858;
+    }
+
+    /* Final CTA Banner */
+    .dcrs-cta-banner {
+        background: linear-gradient(135deg, #001516 0%, #002a2a 100%);
+        padding: clamp(2.75rem, 6vw, 4rem) 0;
+        color: #fff;
+    }
+
+    .dcrs-cta-banner__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+        text-align: center;
+    }
+
+    @media (min-width: 992px) {
+        .dcrs-cta-banner__inner {
+            flex-direction: row;
+            justify-content: space-between;
+            text-align: left;
+        }
+    }
+
+    .dcrs-cta-banner__title {
+        font-family: var(--font-display, 'Fraunces', serif);
+        font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+        color: #fff;
+        margin: 0 0 0.45rem;
+    }
+
+    .dcrs-cta-banner__sub {
+        color: rgba(255, 255, 255, 0.75);
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .dcrs-cta-banner__actions {
+        display: flex;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Mobile Sticky Bar */
+    .dcrs-mobile-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: #10201F;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .dcrs-mobile-bar__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 52px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .dcrs-mobile-bar__btn :global(svg) {
+        width: 17px;
+        height: 17px;
+    }
+
+    .dcrs-mobile-bar__btn--call {
+        background: var(--brass, #D48E33);
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-mobile-bar__btn--wa {
+        background: #25d366;
+        color: #fff;
+    }
+
+    @media (min-width: 768px) {
+        .dcrs-mobile-bar {
+            display: none;
+        }
+    }
+
+    @media (max-width: 767px) {
+        :global(.float) {
+            display: none !important;
+        }
+        .dcrs-article-page {
+            padding-bottom: 52px;
+        }
+    }
+</style>

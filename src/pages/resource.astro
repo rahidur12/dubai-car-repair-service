@@ -10,6 +10,16 @@ const waHref = "https://wa.me/971566121423";
 
 const articles = [
     {
+        title: "Car Battery Replacement Cost in Dubai: SLI, EFB & AGM Price Guide (2026)",
+        category: "Pricing & Battery Guide",
+        readTime: "7 min read",
+        desc: "Compare car battery replacement cost in Dubai: SLI (AED 150–250), EFB (AED 250–380) & AGM (AED 380–650+). See mobile fees, BMS coding, and hidden quote traps.",
+        date: "November 2026",
+        href: "/resource/car-battery-replacement-cost-dubai",
+        image: "/img/TM-041.webp",
+        imageAlt: "Car battery replacement cost in Dubai — workshop testing and SLI, EFB & AGM price guide"
+    },
+    {
         title: "How Dubai's 50°C Summer Heat Destroys Car Batteries (And How to Prevent It)",
         category: "Battery & Electrical",
         readTime: "4 min read",
@@ -105,16 +115,34 @@ const icons: Record<string, string> = {
                 <div class="dcrs-guides-grid">
                     {articles.map((art) => (
                         <article class="dcrs-article-card">
+                            {art.image && (
+                                <a href={art.href || '/contact'} class="dcrs-article-card__img-wrap">
+                                    <img
+                                        src={art.image}
+                                        alt={art.imageAlt || art.title}
+                                        loading="lazy"
+                                        decoding="async"
+                                        width="640"
+                                        height="360"
+                                    />
+                                </a>
+                            )}
                             <div class="dcrs-article-card__meta">
                                 <span class="dcrs-article-card__category">{art.category}</span>
                                 <span class="dcrs-article-card__read">{art.readTime}</span>
                             </div>
-                            <h3 class="dcrs-article-card__title">{art.title}</h3>
+                            <h3 class="dcrs-article-card__title">
+                                {art.href ? (
+                                    <a href={art.href} class="dcrs-article-card__title-link">{art.title}</a>
+                                ) : (
+                                    art.title
+                                )}
+                            </h3>
                             <p class="dcrs-article-card__desc">{art.desc}</p>
                             <div class="dcrs-article-card__footer">
                                 <span class="dcrs-article-card__date">{art.date}</span>
-                                <a href="/contact" class="dcrs-article-card__link">
-                                    <span>Ask our team</span>
+                                <a href={art.href || '/contact'} class="dcrs-article-card__link">
+                                    <span>{art.href ? 'Read full guide' : 'Ask our team'}</span>
                                     <Fragment set:html={icons.arrowRight} />
                                 </a>
                             </div>
@@ -279,6 +307,31 @@ const icons: Record<string, string> = {
         transform: translateY(-3px);
         box-shadow: 0 10px 24px rgba(0,0,0,0.08);
         border-color: var(--brass, #D48E33);
+    }
+    .dcrs-article-card__img-wrap {
+        display: block;
+        margin: -1.6rem -1.6rem 1.25rem;
+        overflow: hidden;
+        border-radius: 10px 10px 0 0;
+        border-bottom: 1px solid #eceff2;
+    }
+    .dcrs-article-card__img-wrap img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        transition: transform 0.25s ease;
+    }
+    .dcrs-article-card:hover .dcrs-article-card__img-wrap img {
+        transform: scale(1.03);
+    }
+    .dcrs-article-card__title-link {
+        color: inherit;
+        text-decoration: none;
+    }
+    .dcrs-article-card__title-link:hover {
+        color: var(--brass-deep, #9a6016);
     }
     .dcrs-article-card__meta {
         display: flex;
