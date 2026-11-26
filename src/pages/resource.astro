@@ -18,48 +18,6 @@ const articles = [
         href: "/resource/car-battery-replacement-cost-dubai",
         image: "/img/TM-041.webp",
         imageAlt: "Car battery replacement cost in Dubai — workshop testing and SLI, EFB & AGM price guide"
-    },
-    {
-        title: "How Dubai's 50°C Summer Heat Destroys Car Batteries (And How to Prevent It)",
-        category: "Battery & Electrical",
-        readTime: "4 min read",
-        desc: "In Dubai, car batteries rarely last longer than 2 years. Learn the science of electrolyte evaporation, internal grid corrosion, and why regular testing saves you from getting stranded in summer.",
-        date: "Updated October 2026"
-    },
-    {
-        title: "AC Not Blowing Cold? The 5 Most Common AC Failures in Dubai",
-        category: "Air Conditioning",
-        readTime: "5 min read",
-        desc: "From slow refrigerant leaks and clogged cabin filters to condenser blockages and compressor failure, here is how our mechanics diagnose air conditioning faults accurately.",
-        date: "Updated October 2026"
-    },
-    {
-        title: "Synthetic vs Semi-Synthetic Oil: What Does Your Engine Need in the UAE?",
-        category: "Engine & Fluids",
-        readTime: "6 min read",
-        desc: "Why low-viscosity full synthetic oils perform dramatically better at high operating temperatures, and why sticking to manufacturer viscosity tolerances prevents premature wear.",
-        date: "Updated October 2026"
-    },
-    {
-        title: "The 5-Year Tyre Rule in Dubai: Why Tread Depth Isn't the Only Safety Metric",
-        category: "Tyres & Alignment",
-        readTime: "4 min read",
-        desc: "Road surface temperatures can exceed 70°C in July and August. Discover how UV exposure oxidizes rubber compounds invisibly, and how to verify the DOT manufacture date code.",
-        date: "Updated October 2026"
-    },
-    {
-        title: "Pre-Purchase Used Car Checklist: Don't Buy Without These 8 Inspections",
-        category: "Buyer Protection",
-        readTime: "7 min read",
-        desc: "Dubai's secondary car market is booming. Protect yourself against flood damage, concealed structural repairs, rolled-back odometers, and hidden electronic fault codes.",
-        date: "Updated October 2026"
-    },
-    {
-        title: "RTA Vehicle Testing Pre-Inspection Guide: How to Pass First Time",
-        category: "RTA Passing",
-        readTime: "5 min read",
-        desc: "Avoid test failures and repeat fee payments. Our mechanics break down the exact mechanical, emissions, brake, and tyre criteria evaluated at Dubai RTA passing centres.",
-        date: "Updated October 2026"
     }
 ];
 
@@ -283,14 +241,9 @@ const icons: Record<string, string> = {
 
     .dcrs-guides-grid {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 440px));
+        justify-content: center;
         gap: 1.5rem;
-    }
-    @media (min-width: 768px) {
-        .dcrs-guides-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1024px) {
-        .dcrs-guides-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .dcrs-article-card {
