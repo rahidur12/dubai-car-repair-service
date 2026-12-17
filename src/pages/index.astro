@@ -1,660 +1,869 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import aboutImg from '../assets/images/ab1.webp';
 
 // ---------------------------------------------------------------------------
-// SEO
+// Homepage SEO Metadata (Strict Length & Keyword Targets)
 // ---------------------------------------------------------------------------
+const pageTitle = "Car Repair Dubai | Same-Day Auto Workshop & Mobile Mechanic";
+const pageDescription = "Trusted car repair in Dubai at our Al Satwa workshop or your doorstep. Diagnostics, AC, brakes, engine & battery repair. Upfront quotes. Open daily 7AM–10PM.";
 
-const pageTitle = "Dubai Car Repair Service | Expert Car Repair in Dubai";
-const pageDescription = "Need car repair in Dubai? Call us at 222 Al Satwa Road. Oil change, tyres, AC, engine, battery & mobile mechanic. Open 7 days, 7 AM–10 PM. Call or WhatsApp now.";
-
-// ---------------------------------------------------------------------------
-// Schema - LocalBusiness + FAQPage
-// ---------------------------------------------------------------------------
-
-const schema = [
-  {
-    "@context": "https://schema.org",
-    "@type": ["AutoRepair", "LocalBusiness"],
-    "@id": "https://dubaicarrepairservice.com/#localbusiness",
-    "name": "Dubai Car Repair Service",
-    "alternateName": ["Dubai Car Repair", "Dubai Auto Repair Workshop"],
-    "url": "https://dubaicarrepairservice.com/",
-    "telephone": "+971566121423",
-    "email": "contact@dubaicarrepairservice.com",
-    "image": "https://dubaicarrepairservice.com/img/logo.webp",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://dubaicarrepairservice.com/img/logo.webp"
-    },
-    "description": "Dubai Car Repair Service is a professional auto repair workshop in Al Satwa, Dubai offering engine repair, AC service, diagnostics, battery replacement, oil change and mobile car repair across Dubai.",
-    "priceRange": "AED 50 – AED 2,500",
-    "currenciesAccepted": "AED",
-    "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "222 Al Satwa Rd - Al Satwa",
-      "addressLocality": "Dubai",
-      "addressRegion": "Dubai",
-      "postalCode": "00000",
-      "addressCountry": "AE"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 25.23121,
-      "longitude": 55.27718
-    },
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "07:00",
-      "closes": "22:00"
-    }],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Car Repair Services Dubai",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Car Oil Change Dubai", "url": "https://dubaicarrepairservice.com/engine-oil-change-dubai" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tyre Change Dubai", "url": "https://dubaicarrepairservice.com/tyre-replacement-dubai" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Car AC Repair Dubai", "url": "https://dubaicarrepairservice.com/car-ac-repair-dubai" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Car Battery Replacement Dubai", "url": "https://dubaicarrepairservice.com/car-battery-replacement-dubai" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Car Engine Repair Dubai", "url": "https://dubaicarrepairservice.com/car-engine-service-dubai" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Car Inspection Dubai", "url": "https://dubaicarrepairservice.com/car-inspection-dubai" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile Car Repair Dubai", "url": "https://dubaicarrepairservice.com/mobile-car-repair-dubai" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Roadside Assistance Dubai", "url": "https://dubaicarrepairservice.com/roadside-assistance-dubai" } }
-      ]
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What car repair services do you offer in Dubai?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We offer engine oil change, tyre replacement, car AC repair, battery replacement, engine diagnostics and repair, full car inspection, mobile car repair, roadside assistance, and complete car maintenance across Dubai."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you offer mobile car repair in Dubai?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Our mobile mechanics come to your location anywhere in Dubai - home, office, or roadside - for oil changes, battery replacement, tyre fitting, and more."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does a car service cost in Dubai?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Prices range from AED 50 for a basic oil top-up to AED 2,500+ for major engine work. We give you a written, upfront estimate before any work begins - no hidden charges."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are you open on weekends and public holidays?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. We are open Saturday through Friday, including public holidays, from 7 AM to 10 PM."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where is your workshop located in Dubai?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our garage is at 222 Al Satwa Road, Al Satwa, Dubai - minutes from Sheikh Zayed Road, Jumeirah, DIFC, and Downtown Dubai."
-        }
-      }
-    ]
-  }
-];
+const phoneDisplay = "+971 56 612 1423";
+const phoneHref = "tel:+971566121423";
+const waBase = "https://api.whatsapp.com/send?phone=971566121423";
+const waHeroHref = `${waBase}&text=Hi%2C%20I%20would%20like%20a%20car%20repair%20quote%20in%20Dubai.`;
+const mapsUrl = "https://maps.google.com/?cid=9651383983944090188";
+const mapEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.644202007923!2d55.2771888!3d25.2312177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f438155692891%3A0x85f09a9921e1c24c!2sDubai%20Car%20Repair%20Service!5e1!3m2!1sen!2sbd!4v1786201448984!5m2!1sen!2sbd";
 
 // ---------------------------------------------------------------------------
-// Content
+// Section Data
 // ---------------------------------------------------------------------------
-
-const features = [
-    {
-        icon: "certificate",
-        title: "Genuine & OEM-approved parts",
-        description: "Every repair uses manufacturer-approved components, certified fluids, and high-grade filters suited for UAE operating conditions. We preserve vehicle safety and factory performance with zero substandard substitutes."
-    },
-    {
-        icon: "tools",
-        title: "8 specialist mechanics, 12+ years experience",
-        description: "Serving Dubai drivers continuously since 2012. Our experienced technicians handle precision engine diagnostics, electrical repairs, and transmission servicing with over 8,500 vehicles maintained.",
-        highlighted: true
-    },
-    {
-        icon: "wrench",
-        title: "OBD-II computer diagnostics & dedicated bays",
-        description: "Specialized computerized scanners, hydraulic service lifts, and dedicated electrical testing gear isolate fault codes rapidly. Accurate diagnostics prevent unnecessary parts replacement."
-    }
+const heroBadges = [
+    { icon: "star", title: "4.8★ Google Rating", sub: "Verified Dubai Reviews" },
+    { icon: "clock", title: "Open 7 Days: 7 AM – 10 PM", sub: "Al Satwa & Mobile Dispatch" },
+    { icon: "bolt", title: "Same-Day Service", sub: "Workshop or Doorstep" },
+    { icon: "shield", title: "6-Month / 10,000 km Warranty", sub: "on Parts & Labor" }
 ];
 
 const services = [
     {
-        title: "Car Inspection Dubai",
-        image: "/img/service1.webp",
-        alt: "Mechanic performing a 50-point car inspection check at Dubai Car Repair Service",
-        link: "/car-inspection-dubai",
-        icon: "search",
-        bullet1: "Comprehensive 50+ point vehicle health & safety check",
-        bullet2: "Computerized OBD-II scan, braking system & battery check",
-        bullet3: "Detailed inspection report for pre-purchase or RTA readiness"
-    },
-    {
-        title: "Engine Repair & Service Dubai",
+        title: "Engine Diagnostics & Repair",
+        price: "From AED 150",
+        numericPrice: "150",
+        time: "From 1 hr",
         image: "/img/service2.webp",
-        alt: "Technician diagnosing car engine fault codes at Dubai Car Repair Service workshop",
+        alt: "Technician diagnosing engine fault codes at Dubai Car Repair Service workshop in Al Satwa",
         link: "/car-engine-service-dubai",
+        linkLabel: "Engine Service Details",
         icon: "engine",
-        bullet1: "Check engine light diagnostics & sensor troubleshooting",
-        bullet2: "Timing chain, head gasket, cooling & fuel system repairs",
-        bullet3: "Mechanical rebuilds using manufacturer-approved parts"
+        bullets: [
+            "Full multi-system OBD-II fault scanning",
+            "Timing belts/chains, head gaskets & oil leaks",
+            "Cooling system, radiator & full engine overhauls"
+        ]
     },
     {
-        title: "Tyre Replacement & Alignment Dubai",
-        image: "/img/service3.webp",
-        alt: "Tyre fitting and computerized wheel alignment in progress at Dubai Car Repair Service",
-        link: "/tyre-replacement-dubai",
-        icon: "tyre",
-        bullet1: "Supply & fitting for international tyre brands",
-        bullet2: "Computerised high-speed wheel balancing & rotation",
-        bullet3: "3D laser wheel alignment for even tread wear & stability"
-    },
-    {
-        title: "Engine Oil & Filter Change Dubai",
-        image: "/img/service4.webp",
-        alt: "Fully synthetic engine oil change and filter replacement at Dubai Car Repair Service",
-        link: "/engine-oil-change-dubai",
-        icon: "drop",
-        bullet1: "Fully synthetic manufacturer-spec oils for UAE heat",
-        bullet2: "OEM oil filter and engine air filter replacement",
-        bullet3: "Complimentary fluid top-ups & safety visual inspection"
-    },
-    {
-        title: "Car Battery Replacement Dubai",
-        image: "/img/service5.webp",
-        alt: "Digital car battery load test and replacement at Dubai Car Repair Service",
-        link: "/car-battery-replacement-dubai",
-        icon: "bolt",
-        bullet1: "Digital battery load testing & charging system analysis",
-        bullet2: "Heat-resistant batteries with manufacturer warranty",
-        bullet3: "Workshop fitting or rapid on-site mobile delivery across Dubai"
-    },
-    {
-        title: "Car AC Repair & Gas Refill Dubai",
+        title: "Car AC Repair & Gas Refill",
+        price: "From AED 100",
+        numericPrice: "100",
+        time: "From 30 mins",
         image: "/img/service6.webp",
-        alt: "Car AC refrigerant refill and compressor repair at Dubai Car Repair Service",
+        alt: "Car AC refrigerant recharge and leak inspection in Dubai",
         link: "/car-ac-repair-dubai",
+        linkLabel: "AC Repair Details",
         icon: "snowflake",
-        bullet1: "Electronic refrigerant leak detection & pressure test",
-        bullet2: "R134a/R1234yf gas recharge & compressor repairs",
-        bullet3: "Evaporator, condenser, and cabin filter servicing"
+        bullets: [
+            "Electronic leak detection & cooling check",
+            "R134a / R1234yf AC gas recharge for UAE heat",
+            "AC compressor, condenser & blower repair"
+        ]
+    },
+    {
+        title: "Car Battery Replacement",
+        price: "From AED 150",
+        numericPrice: "150",
+        time: "30 mins (In-Shop or Mobile)",
+        image: "/img/service5.webp",
+        alt: "Digital car battery conductance testing and replacement in Dubai",
+        link: "/car-battery-replacement-dubai",
+        linkLabel: "Battery Service Details",
+        icon: "battery",
+        bullets: [
+            "Free digital battery & alternator load test",
+            "Genuine Bosch, Varta, Amaron & Exide batteries",
+            "AGM/EFB coding & on-site doorstep fitting"
+        ]
+    },
+    {
+        title: "Engine Oil & Filter Change",
+        price: "From AED 89",
+        numericPrice: "89",
+        time: "30 mins",
+        image: "/img/service4.webp",
+        alt: "Synthetic engine oil and OEM filter change at our Al Satwa auto workshop",
+        link: "/engine-oil-change-dubai",
+        linkLabel: "Oil Change Details",
+        icon: "drop",
+        bullets: [
+            "Manufacturer-spec fully synthetic motor oil",
+            "Genuine OEM oil filter & fluid top-ups",
+            "Complimentary multi-point safety inspection"
+        ]
+    },
+    {
+        title: "Brake, Suspension & Steering Repair",
+        price: "From AED 120",
+        numericPrice: "120",
+        time: "From 1 hr",
+        image: "/img/service9.webp",
+        alt: "Mechanics inspecting car brake pads, suspension arms, and undercarriage on a hydraulic lift",
+        link: "/car-maintenance-dubai",
+        linkLabel: "Maintenance & Brakes Details",
+        icon: "disc",
+        bullets: [
+            "Brake pad & disc replacement, ABS diagnostics",
+            "Shock absorbers, control arms & bushings",
+            "Steering rack repair & wheel alignment"
+        ]
+    },
+    {
+        title: "Transmission & Gearbox Repair",
+        price: "Quote After Scan",
+        numericPrice: null,
+        time: "Same-Day Diagnostics",
+        image: "/img/ab1.webp",
+        alt: "Workshop mechanics inspecting automatic transmission and drivetrain components in Dubai",
+        link: null,
+        linkLabel: null,
+        icon: "cog",
+        bullets: [
+            "Automatic, CVT & manual gearbox diagnostics",
+            "Transmission fluid & filter flush",
+            "Clutch replacement & mechatronic repair"
+        ]
+    },
+    {
+        title: "Auto Electrical & Starter/Alternator",
+        price: "From AED 120",
+        numericPrice: "120",
+        time: "From 1 hr",
+        image: "/img/diagnostic.webp",
+        alt: "OBD-II scanner and electrical diagnostic testing on a vehicle in Dubai",
+        link: null,
+        linkLabel: null,
+        icon: "bolt",
+        bullets: [
+            "Alternator & starter motor repair/replacement",
+            "ECU diagnostics, sensors & wiring faults",
+            "Warning light troubleshooting (Check Engine, ABS, Airbag)"
+        ]
+    },
+    {
+        title: "Pre-Purchase & RTA Inspection",
+        price: "From AED 99",
+        numericPrice: "99",
+        time: "45–60 mins",
+        image: "/img/service1.webp",
+        alt: "Mechanic performing a 50-point pre-purchase and RTA car inspection in Dubai",
+        link: "/car-inspection-dubai",
+        linkLabel: "Inspection Details",
+        icon: "search",
+        bullets: [
+            "50-point mechanical, electrical & body check",
+            "Full OBD-II scan + undercarriage inspection",
+            "Written Pass / Advisory / Fail report before you buy"
+        ]
+    },
+    {
+        title: "Mobile Car Repair & Roadside Assistance",
+        price: "Fast Dispatch",
+        numericPrice: null,
+        time: "Across Dubai",
+        image: "/img/service7.webp",
+        alt: "Mobile car mechanic performing on-site vehicle diagnostics and repair in Dubai",
+        link: "/mobile-car-repair-dubai",
+        linkLabel: "Mobile Repair Details",
+        icon: "truck",
+        bullets: [
+            "On-site battery jump start & replacement",
+            "Flat tire change, puncture repair & diagnostics",
+            "Home or office quick servicing across Dubai"
+        ]
     }
 ];
 
-const trustPoints = [
+const packages = [
     {
-        icon: "mapPin",
-        title: "Centrally located at 222 Al Satwa Road",
-        description: "Situated minutes from Sheikh Zayed Road, Jumeirah, Downtown Dubai, and Business Bay. Easy drop-off with customer parking, plus mobile service dispatch across Dubai."
+        tier: "Essential Care",
+        title: "Minor Service",
+        price: "From AED 89",
+        featured: false,
+        desc: "Ideal for routine mileage intervals to keep your engine lubricated, cool, and safe between major services.",
+        items: [
+            "Synthetic engine oil & OEM filter change",
+            "Vital fluid top-ups (coolant, brake & washer fluid)",
+            "Battery health & brake lining visual check",
+            "Computerized OBD-II fault scan"
+        ]
     },
     {
-        icon: "shield",
-        title: "12+ years of independent workshop experience",
-        description: "Operating continuously since 2012 with over 8,500 vehicles serviced. Our 4.8 Google rating is built on repeat private and commercial drivers."
+        tier: "Most Popular",
+        title: "Major Service",
+        price: "Request Quote",
+        featured: true,
+        desc: "Comprehensive preventive maintenance covering filters, ignition wear items, brakes, AC cooling, and full inspection.",
+        items: [
+            "Everything included in the Minor Service",
+            "Engine air filter & cabin AC filter replacement",
+            "Spark plugs inspection or replacement",
+            "Brake cleaning, AC performance check & full 50-point inspection"
+        ]
     },
     {
-        icon: "car",
-        title: "Multi-brand mechanical & electrical expertise",
-        description: "Specialized tools and diagnostics for Japanese, European, and American marques including Toyota, Nissan, BMW, Mercedes-Benz, Ford, and Land Rover."
+        tier: "Fault Finding & Buying",
+        title: "Diagnostic & Inspection",
+        price: "From AED 99",
+        featured: false,
+        desc: "Thorough fault isolation or used-car health assessment with clear findings before committing to any repair.",
+        items: [
+            "Full multi-module OBD-II diagnostic scan",
+            "Mechanical & undercarriage lift inspection",
+            "Itemized written repair estimate",
+            "Diagnostic fee credited toward approved repairs"
+        ]
+    }
+];
+
+const brandGroups = [
+    {
+        group: "Japanese & Korean",
+        brands: ["Toyota", "Nissan", "Lexus", "Honda", "Mitsubishi", "Mazda", "Infiniti", "Hyundai", "Kia"]
+    },
+    {
+        group: "European & Luxury",
+        brands: ["Mercedes-Benz", "BMW", "Audi", "Volkswagen", "Porsche", "Land Rover / Range Rover", "MINI", "Volvo"]
+    },
+    {
+        group: "American & Chinese",
+        brands: ["Ford", "Chevrolet", "GMC", "Jeep", "Dodge", "Cadillac", "MG", "Changan", "Geely", "Jetour"]
+    }
+];
+
+const whyTrustPoints = [
+    {
+        icon: "search",
+        title: "Diagnostic-First Guarantee",
+        description: "We pinpoint the exact mechanical or electrical fault before replacing any part—no guesswork, no unnecessary upsells."
     },
     {
         icon: "invoice",
-        title: "Clear, upfront written estimates",
-        description: "You receive a clear scope of work and price confirmation before repair begins. Zero hidden charges, no unapproved labor, and no unnecessary upsells."
+        title: "Upfront Written Quotes",
+        description: "You see the exact breakdown of parts and labor before we start. Zero hidden charges or unapproved extra work."
+    },
+    {
+        icon: "shield",
+        title: "Genuine & OEM-Spec Parts",
+        description: "High-grade parts and heat-resistant fluids suited for Dubai's driving conditions, backed by our 6-Month / 10,000 km Workmanship & Parts Warranty."
+    },
+    {
+        icon: "car",
+        title: "Workshop or Doorstep Convenience",
+        description: "Visit our central Al Satwa garage or book our mobile mechanic van to your home, office, or roadside anywhere in Dubai."
     },
     {
         icon: "bolt",
-        title: "Same-day completion for routine maintenance",
-        description: "Scheduled servicing, brake pads, battery installations, and oil changes are completed efficiently to minimize your vehicle downtime."
+        title: "Same-Day Turnaround",
+        description: "Most diagnostics, oil changes, battery swaps, brake jobs, and AC services are completed the same day to keep you moving."
     },
     {
-        icon: "clock",
-        title: "Open 7 days a week, 7 AM to 10 PM",
-        description: "Automotive troubles do not follow a set schedule. We are open Saturday through Friday, including weekends and public holidays, for emergency and routine visits."
+        icon: "chat",
+        title: "Easy Payment & Clear Communication",
+        description: "WhatsApp updates throughout the repair, with cash, credit/debit card, and bank transfer accepted upon completion."
+    }
+];
+
+const processSteps = [
+    {
+        num: "1",
+        title: "Call or WhatsApp (+971 56 612 1423)",
+        desc: "Tell us your car make, model, year, and symptom—or send a quick WhatsApp message with your location."
+    },
+    {
+        num: "2",
+        title: "Workshop Drop-In or Mobile Dispatch",
+        desc: "Visit 222 Al Satwa Rd during daily hours (7 AM – 10 PM) or request a mobile mechanic at your home, office, or roadside."
+    },
+    {
+        num: "3",
+        title: "Inspect & Approve Upfront Quote",
+        desc: "We diagnose the issue using OBD-II scanning and mechanical checks, then send a clear written price before starting."
+    },
+    {
+        num: "4",
+        title: "Same-Day Repair & Final Check",
+        desc: "We complete the repair using OEM-spec parts, run a post-repair check, and hand back your car backed by our 6-month / 10,000 km warranty."
     }
 ];
 
 const areas = [
-    'Al Satwa', 'Jumeirah', 'Bur Dubai', 'Karama',
-    'Al Mankhool', "Za'abeel", 'DIFC', 'Downtown Dubai',
-    'Business Bay', 'Al Quoz', 'Al Barsha', 'Dubai Marina',
-    'JVC', 'Mirdif', 'Al Nahda', 'Al Jaddaf',
-    'Oud Metha', 'Al Wasl', 'Al Safa', 'Sheikh Zayed Road'
+    "Al Satwa", "Sheikh Zayed Road", "Trade Centre", "DIFC",
+    "Downtown Dubai", "Business Bay", "Jumeirah", "Al Wasl",
+    "City Walk", "Al Bada'a", "Bur Dubai", "Al Karama",
+    "Al Quoz", "Al Barsha", "Dubai Marina", "JLT",
+    "Deira", "Oud Metha"
 ];
 
-const badges = [
-    '8 specialist mechanics with multi-brand diagnostic tooling',
-    'Upfront written estimates with zero hidden charges',
-    'Workmanship warranty on completed repairs [CONFIRM: warranty duration if specified]'
-];
-
-const stats = [
-    { value: "12+", label: "Years experience" },
-    { value: "08", label: "Specialist mechanics" },
-    { value: "8,500+", label: "Vehicles serviced" },
-    { value: "4.8", label: "Google customer rating" }
+const reviews = [
+    {
+        name: "Vivek Kumar Gautam",
+        area: "Al Barsha · Verified Google Review",
+        text: "Top-notch service! My car battery was replaced in no time. The team was professional, quick, and the price matched the quote exactly."
+    },
+    {
+        name: "Mohammad Ashek",
+        area: "Business Bay · Verified Google Review",
+        text: "Efficient and reliable! They handled my car engine service professionally with a full breakdown before starting."
+    },
+    {
+        name: "Muhammad Isa",
+        area: "Karama · Verified Google Review",
+        text: "Great experience. Called them for car AC repair and they fixed the cooling problem fast. Will use them again."
+    }
 ];
 
 const faqs = [
     {
-        q: "What car repair services do you offer in Dubai?",
-        a: "We cover everything from routine oil changes and tyre fitting to engine diagnostics, car AC repair, battery replacement, full car inspection, and emergency roadside assistance. We also send mobile mechanics anywhere in Dubai."
+        q: "How much does it cost to service a car in Dubai?",
+        a: "Basic minor servicing (synthetic oil and OEM filter change with safety check) starts from AED 89. Major servicing and repairs depend on your vehicle make, engine size, and required parts. We always provide an itemized written quote before starting any work."
     },
     {
         q: "Do you offer mobile car repair in Dubai?",
-        a: "Yes. Our mobile mechanics come to your home, office, or roadside location for oil changes, battery swaps, tyre fitting, and minor repairs - no need to visit the workshop."
+        a: "Yes. Our mobile mechanics come directly to your home, office, or roadside location across Dubai for battery replacement, jump starts, OBD-II diagnostics, oil changes, AC gas refills, and quick mechanical fixes."
     },
     {
-        q: "How much does a car service cost in Dubai?",
-        a: "Prices range from around AED 50 for a fluid top-up to AED 2,500+ for major engine work. You always get a written estimate before we start - no surprises, no hidden charges."
+        q: "Where is your car repair workshop located and what are your hours?",
+        a: "Our workshop is at 222 Al Satwa Rd, Al Satwa, Dubai—minutes from Sheikh Zayed Road, Downtown Dubai, and Jumeirah. We are open 7 days a week from 7:00 AM to 10:00 PM."
     },
     {
-        q: "Are you open on weekends and public holidays?",
-        a: "Yes. We are open Saturday through Friday, 7 AM to 10 PM, including all public holidays."
+        q: "Do I need to book an appointment, or can I walk in?",
+        a: "Walk-ins are welcome daily for diagnostics, oil changes, AC checks, battery replacements, and urgent repairs. Calling or messaging on WhatsApp at +971 56 612 1423 ahead of time helps us prepare parts and reserve a bay for faster same-day turnaround."
     },
     {
-        q: "Where is your workshop in Dubai?",
-        a: "Our garage is at 222 Al Satwa Road, Al Satwa - a few minutes from Sheikh Zayed Road, Jumeirah, DIFC, and Downtown Dubai."
+        q: "What car brands do you repair?",
+        a: "We repair all major Japanese, European, American, Korean, and Chinese brands—including Toyota, Nissan, Lexus, Mercedes-Benz, BMW, Audi, Porsche, Range Rover, Ford, Hyundai, Kia, and MG—using dealer-grade diagnostic scanners."
+    },
+    {
+        q: "Do your car repairs come with a warranty?",
+        a: "Yes. All completed repairs and genuine/OEM parts are covered by our 6-month / 10,000 km workmanship and parts warranty."
     }
 ];
 
 // ---------------------------------------------------------------------------
-// Icons - minimal line set, drawn for this brief (no icon-font dependency)
+// JSON-LD Structured Data (@graph: AutoRepair + FAQPage)
 // ---------------------------------------------------------------------------
-
-const icons: Record<string, string> = {
-    certificate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5.5"/><path d="M8.8 13.2 7.5 21l4.5-2.2 4.5 2.2-1.3-7.8"/></svg>`,
-    tools: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 18 3l3 3-3.5 3.5"/><path d="M17 4 13 8"/><path d="M3 21l7-7"/><path d="M8.5 9.5 3 4l2-2 5.5 5.5"/><path d="M12.5 13.5 21 22"/></svg>`,
-    wrench: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 1 5.4-5.4L21 6l-3-3-3.3 3.3Z"/></svg>`,
-    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/></svg>`,
-    engine: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.4M12 19.1v2.4M21.5 12h-2.4M4.9 12H2.5M18.2 5.8l-1.7 1.7M7.5 16.5l-1.7 1.7M18.2 18.2l-1.7-1.7M7.5 7.5 5.8 5.8"/></svg>`,
-    tyre: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.3M12 18.2v2.3M20.5 12h-2.3M5.8 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6"/></svg>`,
-    drop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7.2 6 11.5a6 6 0 0 1-12 0C6 10.2 12 3 12 3Z"/></svg>`,
-    bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5h6L10 22l8.5-11.5h-6L13 2Z"/></svg>`,
-    snowflake: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 6.75l16.4 10.5M20.2 6.75 3.8 17.25"/><path d="m9 5 3-2.5L15 5M9 19l3 2.5L15 19M6 9.3 2.7 8.4l-.4-3.4M18 9.3l3.3-.9.4-3.4M6 14.7l-3.3.9-.4 3.4M18 14.7l3.3.9.4 3.4"/></svg>`,
-    mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12A7 7 0 0 0 5 9.5c0 5.4 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
-    shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5-4.6-1.1-8-4.5-8-9.5V6l8-3.5Z"/><path d="m8.7 12 2.3 2.3 4.3-4.6"/></svg>`,
-    car: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V11.5L6.3 6.8a2 2 0 0 1 1.8-1.1h7.8a2 2 0 0 1 1.8 1.1L20 11.5V16"/><path d="M4 16v2.3a.9.9 0 0 0 .9.9h1.4a.9.9 0 0 0 .9-.9V16M20 16v2.3a.9.9 0 0 1-.9.9h-1.4a.9.9 0 0 1-.9-.9V16M4 16h16M7.5 11h9"/></svg>`,
-    invoice: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5h8l3 3v15.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5Z"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></svg>`,
-    clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
-    check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>`,
-    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
-    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
-    faq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.5-2.5 4"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>`
+const homeSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "AutoRepair",
+            "@id": "https://dubaicarrepairservice.com/#localbusiness",
+            "name": "Dubai Car Repair Service",
+            "alternateName": ["Dubai Car Repair", "Dubai Auto Repair Workshop"],
+            "url": "https://dubaicarrepairservice.com/",
+            "telephone": "+971566121423",
+            "email": "contact@dubaicarrepairservice.com",
+            "image": "https://dubaicarrepairservice.com/img/hero1.webp",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://dubaicarrepairservice.com/img/logo.webp"
+            },
+            "description": "Dubai Car Repair Service offers same-day car repair in Dubai at our 222 Al Satwa Rd workshop or via mobile mechanic dispatch across Dubai. Computer diagnostics, AC repair, battery replacement, oil change, brakes, and engine service.",
+            "priceRange": "AED 89 - AED 5000",
+            "currenciesAccepted": "AED",
+            "paymentAccepted": ["Cash", "Credit Card", "Debit Card", "Bank Transfer"],
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "222 Al Satwa Rd, Al Satwa",
+                "addressLocality": "Dubai",
+                "addressRegion": "Dubai",
+                "addressCountry": "AE"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 25.231218,
+                "longitude": 55.277187
+            },
+            "openingHoursSpecification": [
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                        "Sunday"
+                    ],
+                    "opens": "07:00",
+                    "closes": "22:00"
+                }
+            ],
+            "areaServed": [
+                "Dubai",
+                "Al Satwa",
+                "Downtown Dubai",
+                "Business Bay",
+                "Jumeirah",
+                "Sheikh Zayed Road",
+                "Bur Dubai",
+                "Al Karama",
+                "DIFC",
+                "Al Quoz",
+                "Dubai Marina"
+            ],
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "25"
+            },
+            "sameAs": [
+                "https://maps.google.com/?cid=9651383983944090188",
+                "https://www.facebook.com/share/17eHKHA45x/",
+                "https://www.instagram.com/dubaicarrepairservice",
+                "https://www.pinterest.com/dubaicarrepairservice/"
+            ],
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Car Repair Services in Dubai",
+                "itemListElement": services.map((s) => ({
+                    "@type": "Offer",
+                    "priceCurrency": "AED",
+                    ...(s.numericPrice ? { "price": s.numericPrice } : {}),
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": s.title,
+                        ...(s.link ? { "url": `https://dubaicarrepairservice.com${s.link}` } : {})
+                    }
+                }))
+            }
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://dubaicarrepairservice.com/#faq",
+            "mainEntity": faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": faq.a
+                }
+            }))
+        }
+    ]
 };
 
-const phoneDisplay = "+971 56 612 1423";
-const phoneHref = "tel:+971566121423";
-const waHref = "https://api.whatsapp.com/send?phone=971566121423";
+// ---------------------------------------------------------------------------
+// Inline SVG Icons
+// ---------------------------------------------------------------------------
+const icons: Record<string, string> = {
+    star: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+    bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5h6L10 22l8.5-11.5h-6L13 2Z"/></svg>`,
+    shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5-4.6-1.1-8-4.5-8-9.5V6l8-3.5Z"/><path d="m8.7 12 2.3 2.3 4.3-4.6"/></svg>`,
+    engine: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.4M12 19.1v2.4M21.5 12h-2.4M4.9 12H2.5M18.2 5.8l-1.7 1.7M7.5 16.5l-1.7 1.7M18.2 18.2l-1.7-1.7M7.5 7.5 5.8 5.8"/></svg>`,
+    snowflake: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 6.75l16.4 10.5M20.2 6.75 3.8 17.25"/><path d="m9 5 3-2.5L15 5M9 19l3 2.5L15 19M6 9.3 2.7 8.4l-.4-3.4M18 9.3l3.3-.9.4-3.4M6 14.7l-3.3.9-.4 3.4M18 14.7l3.3.9.4 3.4"/></svg>`,
+    battery: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><path d="M7 12h4M9 10v4"/></svg>`,
+    drop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7.2 6 11.5a6 6 0 0 1-12 0C6 10.2 12 3 12 3Z"/></svg>`,
+    disc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3"/></svg>`,
+    cog: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.7-4.7"/></svg>`,
+    truck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
+    invoice: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5h8l3 3v15.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5Z"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></svg>`,
+    car: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V11.5L6.3 6.8a2 2 0 0 1 1.8-1.1h7.8a2 2 0 0 1 1.8 1.1L20 11.5V16"/><path d="M4 16v2.3a.9.9 0 0 0 .9.9h1.4a.9.9 0 0 0 .9-.9V16M20 16v2.3a.9.9 0 0 1-.9.9h-1.4a.9.9 0 0 1-.9-.9V16M4 16h16M7.5 11h9"/></svg>`,
+    mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12A7 7 0 0 0 5 9.5c0 5.4 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
+    check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
+    chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
+    external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
+};
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
+<BaseLayout
+    title={pageTitle}
+    description={pageDescription}
+    ogImage="/img/hero1.webp"
+    ogType="website"
+    omitDefaultSchema={true}
+>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(homeSchema)} />
 
-<!-- Page-level JSON-LD (LocalBusiness + FAQ) -->
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
-
-<div class="dcrs">
-
-    <!-- 1. Hero ------------------------------------------------------------->
-    <section class="dcrs-hero">
-        <div class="dcrs-hero__bg">
-            <picture>
-                <source media="(max-width: 640px)" srcset="/img/hero1-mobile.webp" type="image/webp" width="640" height="360" />
-                <img
-                    src="/img/hero1.webp"
-                    alt="Dubai Car Repair Service Workshop"
-                    class="dcrs-hero__img"
-                    width="1600"
-                    height="900"
-                    fetchpriority="high"
-                    loading="eager"
-                    decoding="async"
-                />
-            </picture>
-        </div>
-        <div class="dcrs-hero__scrim"></div>
-        <div class="dcrs-container dcrs-hero__inner">
-            <div class="dcrs-hero__copy">
-                <p class="dcrs-hero__kicker">222 Al Satwa Road · Independent Auto Workshop · Est. 2012</p>
-                <h1 class="dcrs-hero__title">
-                    Dubai Car Repair Service - Fast, Honest & Complete Vehicle Repairs
-                </h1>
-                <p class="dcrs-hero__lead">
-                    Dubai's most-searched car repair service, trusted by 8,500+ drivers. Our Al Satwa workshop handles everything from a quick oil change to a full engine overhaul. Need help now? Call or WhatsApp - we're open 7 AM to 10 PM, every day.
-                </p>
-
-                <div class="dcrs-hero__actions">
-                    <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
-                        <Fragment set:html={icons.phone} /> Call {phoneDisplay}
-                    </a>
-                    <a href={waHref} class="dcrs-btn dcrs-btn--outline">
-                        <Fragment set:html={icons.chat} /> WhatsApp us
-                    </a>
-                    <a href="#services" class="dcrs-btn dcrs-btn--ghost">See all services</a>
-                </div>
+    <main class="dcrs">
+        <!-- 1. HERO (Dual-Intent: Workshop + Mobile) ------------------------>
+        <section class="dcrs-hero">
+            <div class="dcrs-hero__bg">
+                <picture>
+                    <source media="(max-width: 640px)" srcset="/img/hero1-mobile.webp" type="image/webp" width="640" height="360" />
+                    <img
+                        src="/img/hero1.webp"
+                        alt="Technicians performing car repair and diagnostics at Dubai Car Repair Service workshop in Al Satwa"
+                        class="dcrs-hero__img"
+                        width="1600"
+                        height="900"
+                        fetchpriority="high"
+                        loading="eager"
+                        decoding="async"
+                    />
+                </picture>
             </div>
+            <div class="dcrs-hero__scrim"></div>
 
-            <div class="dcrs-plate" aria-hidden="true">
-                <div class="dcrs-plate__tab">DXB</div>
-                <div class="dcrs-plate__body">
-                    <span class="dcrs-plate__row dcrs-plate__row--big">12+ YRS</span>
-                    <span class="dcrs-plate__row">8,500+ VEHICLES</span>
-                    <span class="dcrs-plate__row">4.8 ★ GOOGLE RATING</span>
-                    <span class="dcrs-plate__row">SAT–FRI · 7AM–10PM</span>
-                </div>
-            </div>
-        </div>
-    </section>
+            <div class="dcrs-container dcrs-hero__inner">
+                <div class="dcrs-hero__copy">
+                    <p class="dcrs-hero__kicker">222 Al Satwa Rd, Dubai &middot; 3+ Years Serving Dubai Drivers &middot; Workshop &amp; Mobile</p>
+                    <h1 class="dcrs-hero__title">
+                        Car Repair in Dubai — Al Satwa Workshop &amp; Mobile Mechanic
+                    </h1>
+                    <p class="dcrs-hero__lead">
+                        Fast, honest mechanical, electrical, and AC repairs at our Al Satwa workshop or delivered to your doorstep anywhere in Dubai. Computerized diagnostics first, written upfront quotes, genuine OEM parts, and same-day turnaround for all makes and models.
+                    </p>
 
-    <!-- 2. Value propositions ---------------------------------------------->
-    <section class="dcrs-section dcrs-section--paper">
-        <div class="dcrs-container">
-            <ul class="dcrs-features">
-                {features.map((item) => (
-                    <li class={`dcrs-features__item ${item.highlighted ? 'is-highlighted' : ''}`}>
-                        <span class="dcrs-icon"><Fragment set:html={icons[item.icon]} /></span>
-                        <h2 class="dcrs-features__title">{item.title}</h2>
-                        <p class="dcrs-features__desc">{item.description}</p>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    </section>
-
-    <!-- 3. Services grid --------------------------------------------------->
-    <section class="dcrs-section dcrs-section--tint" id="services">
-        <div class="dcrs-container">
-            <div class="dcrs-heading">
-                <h2 class="dcrs-heading__title">Complete car repair & vehicle maintenance services in Dubai</h2>
-                <p class="dcrs-heading__sub">From routine servicing to advanced mechanical overhauls - our mechanics cover every make and model. Prices from AED 50. Written estimate before we start.</p>
-            </div>
-
-            <div class="dcrs-services">
-                {services.map((service) => (
-                    <article class="dcrs-ticket">
-                        <div class="dcrs-ticket__media">
-                            <img src={service.image} alt={service.alt} loading="lazy" decoding="async" width="480" height="320" />
-                        </div>
-                        <div class="dcrs-ticket__body">
-                            <span class="dcrs-icon dcrs-icon--sm"><Fragment set:html={icons[service.icon]} /></span>
-                            <h3 class="dcrs-ticket__title">{service.title}</h3>
-                            <ul class="dcrs-ticket__list">
-                                <li><Fragment set:html={icons.check} />{service.bullet1}</li>
-                                <li><Fragment set:html={icons.check} />{service.bullet2}</li>
-                                <li><Fragment set:html={icons.check} />{service.bullet3}</li>
-                            </ul>
-                            <a href={service.link} class="dcrs-ticket__link" aria-label={`View details for ${service.title}`}>View service details</a>
-                            <a href={waHref} class="dcrs-btn dcrs-btn--block" aria-label={`Book ${service.title} on WhatsApp`} target="_blank" rel="noopener noreferrer">
-                                <Fragment set:html={icons.chat} /> Book on WhatsApp
-                            </a>
-                        </div>
-                    </article>
-                ))}
-            </div>
-
-            <!-- Additional services row -->
-            <div class="dcrs-more-services">
-                <h3 class="dcrs-more-services__title">More services we offer</h3>
-                <ul class="dcrs-more-services__list">
-                    <li><a href="/mobile-car-repair-dubai">Mobile car repair Dubai</a> - mechanic comes to you</li>
-                    <li><a href="/roadside-assistance-dubai">Roadside assistance Dubai</a> - 24-hr emergency help</li>
-                    <li><a href="/car-maintenance-dubai">Car service Dubai</a> - periodic scheduled maintenance</li>
-                    <li><a href="/car-repair-al-satwa">Car repair Satwa</a> - serving Al Satwa & nearby areas</li>
-                    <li><a href="/car-repair-sheikh-zayed-road">Car repair Sheikh Zayed Road</a> - fast mobile response on SZR</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. Trust / spec sheet ---------------------------------------------->
-    <section class="dcrs-section dcrs-section--ink">
-        <div class="dcrs-container">
-            <div class="dcrs-heading dcrs-heading--light">
-                <h2 class="dcrs-heading__title">Why Dubai drivers trust our car mechanical service</h2>
-                <p class="dcrs-heading__sub dcrs-heading__sub--light">Honest pricing, trained technicians, and fast turnaround - this is what 12 years of repeat business looks like.</p>
-            </div>
-            <div class="dcrs-spec">
-                {trustPoints.map((point) => (
-                    <div class="dcrs-spec__item">
-                        <span class="dcrs-icon dcrs-icon--brass"><Fragment set:html={icons[point.icon]} /></span>
-                        <h3 class="dcrs-spec__title">{point.title}</h3>
-                        <p class="dcrs-spec__desc">{point.description}</p>
+                    <div class="dcrs-hero__actions">
+                        <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                            <Fragment set:html={icons.phone} /> Call {phoneDisplay}
+                        </a>
+                        <a href={waHeroHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                            <Fragment set:html={icons.chat} /> Get a Quote on WhatsApp
+                        </a>
                     </div>
-                ))}
-            </div>
-        </div>
-    </section>
 
-    <!-- 5. About ---------------------------------------------------------->
-    <section class="dcrs-section dcrs-section--paper">
-        <div class="dcrs-container dcrs-about">
-            <div class="dcrs-about__media">
-                <img src={aboutImg.src} alt="Certified mechanics working on a car at the Dubai Car Repair Service Al Satwa workshop" loading="lazy" decoding="async" width={aboutImg.width} height={aboutImg.height} />
-                <div class="dcrs-about__badge">
-                    <span class="dcrs-about__badge-num">12</span>
-                    <span class="dcrs-about__badge-label">Years serving<br/>Dubai drivers</span>
+                    <ul class="dcrs-hero-badges" aria-label="Workshop guarantees">
+                        {heroBadges.map((b) => (
+                            <li class="dcrs-hero-badge">
+                                <span class="dcrs-hero-badge__icon"><Fragment set:html={icons[b.icon]} /></span>
+                                <div>
+                                    <strong>{b.title}</strong>
+                                    <span>{b.sub}</span>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+                <div class="dcrs-plate" aria-hidden="true">
+                    <div class="dcrs-plate__tab">DXB</div>
+                    <div class="dcrs-plate__body">
+                        <span class="dcrs-plate__row dcrs-plate__row--big">4.8 ★</span>
+                        <span class="dcrs-plate__row">25+ GOOGLE REVIEWS</span>
+                        <span class="dcrs-plate__row">3+ YRS SERVING DUBAI</span>
+                        <span class="dcrs-plate__row">DAILY · 7AM – 10PM</span>
+                        <span class="dcrs-plate__row">6-MO / 10K KM WARRANTY</span>
+                    </div>
                 </div>
             </div>
-            <div class="dcrs-about__copy">
-                <h2 class="dcrs-heading__title">Dependable auto repair and car repair services in Dubai since 2012</h2>
-                <p class="dcrs-about__text">
-                    At 222 Al Satwa Road, Dubai Car Repair Service has been keeping Dubai's cars on the road for over a decade. Our 8 trained mechanics work on Japanese, European, and American models using calibrated OBD-II diagnostic equipment and genuine replacement parts. Whether you drive in from Jumeirah or call our mobile unit to your office in Business Bay, you get the same honest service, fair price, and durable result.
+        </section>
+
+        <!-- 2. CORE CAR REPAIR SERVICES IN DUBAI ---------------------------->
+        <section class="dcrs-section dcrs-section--tint" id="services">
+            <div class="dcrs-container">
+                <div class="dcrs-heading">
+                    <div class="dcrs-kicker">Complete Automotive Care</div>
+                    <h2 class="dcrs-heading__title">Complete Car Repair &amp; Maintenance Services in Dubai</h2>
+                    <p class="dcrs-heading__sub">
+                        Every job starts with accurate diagnostics and a clear, itemized written quote before we begin any work.
+                    </p>
+                </div>
+
+                <div class="dcrs-services">
+                    {services.map((service) => (
+                        <article class="dcrs-ticket">
+                            <div class="dcrs-ticket__media">
+                                <img
+                                    src={service.image}
+                                    alt={service.alt}
+                                    loading="lazy"
+                                    decoding="async"
+                                    width="480"
+                                    height="320"
+                                />
+                                <div class="dcrs-ticket__badges">
+                                    <span class="dcrs-price-tag">{service.price}</span>
+                                    <span class="dcrs-time-tag">{service.time}</span>
+                                </div>
+                            </div>
+                            <div class="dcrs-ticket__body">
+                                <div class="dcrs-ticket__head">
+                                    <span class="dcrs-icon dcrs-icon--sm"><Fragment set:html={icons[service.icon]} /></span>
+                                    <h3 class="dcrs-ticket__title">{service.title}</h3>
+                                </div>
+                                <ul class="dcrs-ticket__list">
+                                    {service.bullets.map((bullet) => (
+                                        <li><Fragment set:html={icons.check} /><span>{bullet}</span></li>
+                                    ))}
+                                </ul>
+                                <div class="dcrs-ticket__actions">
+                                    {service.link && (
+                                        <a href={service.link} class="dcrs-ticket__link">
+                                            {service.linkLabel}
+                                        </a>
+                                    )}
+                                    <a
+                                        href={`${waBase}&text=${encodeURIComponent(`Hi, I would like a quote for ${service.title} in Dubai.`)}`}
+                                        class="dcrs-btn dcrs-btn--block"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <Fragment set:html={icons.chat} /> WhatsApp Quote
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TRANSPARENT SERVICE PACKAGES --------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id="packages">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <div class="dcrs-kicker">Upfront Package Pricing</div>
+                    <h2 class="dcrs-heading__title">Car Service Packages in Dubai</h2>
+                    <p class="dcrs-heading__sub">
+                        Straightforward maintenance tiers built for manufacturer specifications and Dubai's driving conditions.
+                    </p>
+                </div>
+
+                <div class="dcrs-packages">
+                    {packages.map((pkg) => (
+                        <article class={`dcrs-pkg ${pkg.featured ? 'dcrs-pkg--featured' : ''}`}>
+                            <div class="dcrs-pkg__top">
+                                <span class="dcrs-pkg__tier">{pkg.tier}</span>
+                                <span class="dcrs-pkg__price">{pkg.price}</span>
+                            </div>
+                            <h3 class="dcrs-pkg__title">{pkg.title}</h3>
+                            <p class="dcrs-pkg__desc">{pkg.desc}</p>
+                            <ul class="dcrs-pkg__list">
+                                {pkg.items.map((item) => (
+                                    <li><Fragment set:html={icons.check} /><span>{item}</span></li>
+                                ))}
+                            </ul>
+                            <a
+                                href={`${waBase}&text=${encodeURIComponent(`Hi, I want to book the ${pkg.title} package in Dubai.`)}`}
+                                class={`dcrs-btn dcrs-btn--block ${pkg.featured ? 'dcrs-btn--solid' : ''}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <Fragment set:html={icons.chat} /> Book {pkg.title}
+                            </a>
+                        </article>
+                    ))}
+                </div>
+
+                <p class="dcrs-packages-note">
+                    <em>Final pricing depends on vehicle make, model, and oil/part specifications. Written estimate confirmed before any work begins.</em>
                 </p>
-                <p class="dcrs-about__text">
-                    We cover the full spectrum of car repair services in Dubai - from a straightforward <a href="/engine-oil-change-dubai">car oil change in Dubai</a> to a complex engine rebuild. Need a <a href="/car-inspection-dubai">car inspection in Dubai</a> before buying a used car? We run a 50-point check and give you a written report. Worried about your engine warning light? Our <a href="/car-engine-service-dubai">car engine repair in Dubai</a> team will diagnose and fix it the same day.
-                </p>
-                <ul class="dcrs-checklist">
-                    {badges.map((badge) => (
-                        <li><span class="dcrs-icon dcrs-icon--xs"><Fragment set:html={icons.check} /></span>{badge}</li>
+            </div>
+        </section>
+
+        <!-- 4. CAR BRANDS WE SERVICE ---------------------------------------->
+        <section class="dcrs-section dcrs-section--tint" id="brands">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <div class="dcrs-kicker">Multi-Brand Specialists</div>
+                    <h2 class="dcrs-heading__title">All Car Makes &amp; Models Serviced</h2>
+                    <p class="dcrs-heading__sub">
+                        Dealer-grade OBD-II diagnostics, OEM-grade parts, and trained technicians across Japanese, Korean, European, American, and Chinese vehicles.
+                    </p>
+                </div>
+
+                <div class="dcrs-brands-grid">
+                    {brandGroups.map((grp) => (
+                        <div class="dcrs-brand-card">
+                            <h3 class="dcrs-brand-card__title">{grp.group}</h3>
+                            <ul class="dcrs-brand-chips">
+                                {grp.brands.map((brand) => (
+                                    <li class="dcrs-brand-chip">{brand}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. WHY CHOOSE DUBAI CAR REPAIR SERVICE -------------------------->
+        <section class="dcrs-section dcrs-section--ink" id="why-choose-us">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--light">
+                    <div class="dcrs-kicker dcrs-kicker--light">Built on Trust &amp; Transparency</div>
+                    <h2 class="dcrs-heading__title">Why Dubai Drivers Trust Our Al Satwa Workshop</h2>
+                    <p class="dcrs-heading__sub dcrs-heading__sub--light">
+                        3+ years serving Dubai motorists with a 4.8★ Google rating across 25+ verified reviews, genuine parts, and honest repair advice.
+                    </p>
+                </div>
+
+                <div class="dcrs-spec">
+                    {whyTrustPoints.map((point) => (
+                        <div class="dcrs-spec__item">
+                            <span class="dcrs-icon dcrs-icon--brass"><Fragment set:html={icons[point.icon]} /></span>
+                            <h3 class="dcrs-spec__title">{point.title}</h3>
+                            <p class="dcrs-spec__desc">{point.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. HOW IT WORKS (4-STEP PROCESS) -------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id="how-it-works">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <div class="dcrs-kicker">Simple 4-Step Process</div>
+                    <h2 class="dcrs-heading__title">How Our Car Repair Process Works</h2>
+                    <p class="dcrs-heading__sub">
+                        From your first call or WhatsApp message to handing back your keys—transparent at every step.
+                    </p>
+                </div>
+
+                <div class="dcrs-steps">
+                    {processSteps.map((step) => (
+                        <div class="dcrs-step">
+                            <span class="dcrs-step__num">{step.num}</span>
+                            <h3 class="dcrs-step__title">{step.title}</h3>
+                            <p class="dcrs-step__desc">{step.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DUBAI AREAS WE SERVE ----------------------------------------->
+        <section class="dcrs-section dcrs-section--tint" id="areas">
+            <div class="dcrs-container">
+                <div class="dcrs-heading">
+                    <div class="dcrs-kicker">Central Garage &amp; Mobile Coverage</div>
+                    <h2 class="dcrs-heading__title">Serving Al Satwa &amp; All Major Dubai Neighborhoods</h2>
+                    <p class="dcrs-heading__sub">
+                        Visit our central workshop on <a href="/car-repair-al-satwa" class="dcrs-inline-link">Al Satwa Road</a> (minutes from <a href="/car-repair-sheikh-zayed-road" class="dcrs-inline-link">Sheikh Zayed Road</a>), or request our <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">mobile mechanic service</a> at your home, office, or roadside anywhere in Dubai.
+                    </p>
+                </div>
+
+                <ul class="dcrs-areas">
+                    {areas.map((area) => (
+                        <li class="dcrs-area-pill">
+                            <span class="dcrs-icon dcrs-icon--xs"><Fragment set:html={icons.mapPin} /></span>
+                            <span>{area}</span>
+                        </li>
                     ))}
                 </ul>
-                <a href="/about" class="dcrs-btn dcrs-btn--outline-ink">Learn more about our workshop</a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 6. Booking --------------------------------------------------------->
-    <section class="dcrs-section dcrs-section--ink" id="booking">
-        <div class="dcrs-container dcrs-booking">
-            <div class="dcrs-booking__copy">
-                <h2 class="dcrs-heading__title">Book a car service or diagnostic inspection in Dubai</h2>
-                <p class="dcrs-heading__sub dcrs-heading__sub--light">
-                    Speak directly with a technician about your vehicle. Leave your number and we'll call you back promptly - or <a href={waHref} style="color:inherit;text-decoration:underline;">message us on WhatsApp</a> for an instant reply.
-                </p>
-            </div>
-            <div class="dcrs-booking__form">
-                <form action="https://formsubmit.co/coklateboy7@gmail.com" method="POST" id="home-booking-form">
-                    <input type="hidden" name="_subject" value="New Callback Request - Dubai Car Repair Service" />
-                    <input type="hidden" name="_template" value="table" />
-                    <input type="hidden" name="_captcha" value="false" />
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-
-                    <div id="home-form-status" style="display:none; padding: 0.85rem 1rem; margin-bottom: 1rem; border-radius: 4px; font-weight: 500; font-size: 0.95rem;"></div>
-
-                    <label class="dcrs-field">
-                        <span>Your name</span>
-                        <input type="text" name="name" placeholder="Ahmed Khan" required />
-                    </label>
-                    <label class="dcrs-field">
-                        <span>Your phone number</span>
-                        <input type="tel" name="phone" placeholder="050 000 0000" required />
-                    </label>
-                    <button class="dcrs-btn dcrs-btn--solid dcrs-btn--block" type="submit" id="home-form-btn">Request a booking callback</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. Stats strip ----------------------------------------------------->
-    <section class="dcrs-section dcrs-section--tint">
-        <div class="dcrs-container">
-            <div class="dcrs-odometer">
-                {stats.map((stat, i) => (
-                    <div class={`dcrs-odometer__item ${i > 0 ? 'has-rule' : ''}`}>
-                        <span class="dcrs-odometer__value">{stat.value}</span>
-                        <span class="dcrs-odometer__label">{stat.label}</span>
+        <!-- 8. VERIFIED CUSTOMER REVIEWS ------------------------------------>
+        <section class="dcrs-section dcrs-section--paper" id="reviews">
+            <div class="dcrs-container">
+                <div class="dcrs-reviews-head">
+                    <div class="dcrs-heading" style="margin-bottom: 0;">
+                        <div class="dcrs-kicker">4.8★ Google Rating (25+ Verified Reviews)</div>
+                        <h2 class="dcrs-heading__title">What Our Dubai Customers Say</h2>
                     </div>
-                ))}
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--outline-ink">
+                        Read All Google Reviews <Fragment set:html={icons.external} />
+                    </a>
+                </div>
+
+                <div class="dcrs-reviews-grid">
+                    {reviews.map((rev) => (
+                        <article class="dcrs-review-card">
+                            <div class="dcrs-review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                            <blockquote class="dcrs-review-card__text">"{rev.text}"</blockquote>
+                            <div class="dcrs-review-card__author">
+                                <strong>{rev.name}</strong>
+                                <span>{rev.area}</span>
+                            </div>
+                        </article>
+                    ))}
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- 8. Diagnostic highlight -------------------------------------------->
-    <section class="dcrs-section dcrs-section--paper">
-        <div class="dcrs-container dcrs-diagnostic">
-            <div class="dcrs-diagnostic__media">
-                <img src="/img/diagnostic.webp" alt="OBD-II scanner connected to a car for engine fault code diagnostics at Dubai Car Repair Service" loading="lazy" decoding="async" width="640" height="480" />
+        <!-- 9. WORKSHOP LOCATION, HOURS & DIRECTIONS ------------------------>
+        <section class="dcrs-section dcrs-section--ink" id="location">
+            <div class="dcrs-container dcrs-location-grid">
+                <div class="dcrs-location-info">
+                    <div class="dcrs-kicker dcrs-kicker--light">Visit Us Daily</div>
+                    <h2 class="dcrs-heading__title" style="color: var(--white);">
+                        Visit Our Car Repair Workshop in Al Satwa, Dubai
+                    </h2>
+                    <p class="dcrs-location-lead">
+                        Easy access from Sheikh Zayed Road—just 5 minutes from Trade Centre and Jumeirah, with convenient workshop drop-off.
+                    </p>
+
+                    <ul class="dcrs-location-list">
+                        <li>
+                            <span class="dcrs-icon dcrs-icon--brass"><Fragment set:html={icons.mapPin} /></span>
+                            <div>
+                                <strong>Workshop Address</strong>
+                                <span>222 Al Satwa Rd, Al Satwa, Dubai, UAE</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="dcrs-icon dcrs-icon--brass"><Fragment set:html={icons.clock} /></span>
+                            <div>
+                                <strong>Opening Hours</strong>
+                                <span>Monday – Sunday: 7:00 AM – 10:00 PM</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="dcrs-icon dcrs-icon--brass"><Fragment set:html={icons.phone} /></span>
+                            <div>
+                                <strong>Phone &amp; WhatsApp</strong>
+                                <a href={phoneHref}>{phoneDisplay}</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="dcrs-location-actions">
+                        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--solid">
+                            <Fragment set:html={icons.mapPin} /> Get Directions
+                        </a>
+                        <a href={phoneHref} class="dcrs-btn dcrs-btn--outline">
+                            <Fragment set:html={icons.phone} /> Call Now
+                        </a>
+                    </div>
+                </div>
+
+                <div class="dcrs-location-map">
+                    <iframe
+                        src={mapEmbed}
+                        width="600"
+                        height="400"
+                        style="border:0;"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Google Map location for Dubai Car Repair Service at 222 Al Satwa Rd, Dubai"
+                    ></iframe>
+                </div>
             </div>
-            <div class="dcrs-diagnostic__copy">
-                <h2 class="dcrs-heading__title">Accurate computer diagnostics before any repair begins</h2>
-                <p class="dcrs-about__text">
-                    Warning lights, engine misfires, erratic shifting, and electrical drain require systematic testing - not guesswork. Our technicians connect dedicated OBD-II diagnostic equipment to read live sensor data, retrieve fault codes, and evaluate electrical circuits. We explain the root cause clearly before recommending repairs, so you only pay for what your car actually needs.
-                </p>
-                <p class="dcrs-about__text">
-                    Diagnostics are also the first step in our <a href="/tyre-replacement-dubai">tyre change in Dubai</a> alignment checks and <a href="/car-battery-replacement-dubai">car battery replacement in Dubai</a> health scans - ensuring every fix is based on data, not assumption.
-                </p>
-                <a href={phoneHref} class="dcrs-btn dcrs-btn--outline-ink">
-                    <Fragment set:html={icons.phone} /> Book a diagnostic: {phoneDisplay}
-                </a>
+        </section>
+
+        <!-- 10. FREQUENTLY ASKED QUESTIONS ---------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id="faq">
+            <div class="dcrs-container dcrs-faq-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <div class="dcrs-kicker">Answers Before You Book</div>
+                    <h2 class="dcrs-heading__title">Car Repair Dubai — Frequently Asked Questions</h2>
+                    <p class="dcrs-heading__sub">
+                        Have another question? <a href="/contact" class="dcrs-inline-link">Contact our Al Satwa workshop</a> or message us on WhatsApp.
+                    </p>
+                </div>
+
+                <div class="dcrs-faq">
+                    {faqs.map((item, index) => (
+                        <details class="dcrs-faq__item" open={index === 0}>
+                            <summary class="dcrs-faq__question">
+                                <span>{item.q}</span>
+                                <span class="dcrs-faq__chev"><Fragment set:html={icons.chevronDown} /></span>
+                            </summary>
+                            <p class="dcrs-faq__answer">{item.a}</p>
+                        </details>
+                    ))}
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- 9. Service areas -------------------------------------------------->
-    <section class="dcrs-section dcrs-section--tint">
-        <div class="dcrs-container">
-            <div class="dcrs-heading">
-                <h2 class="dcrs-heading__title">Car repair services across every Dubai community</h2>
-                <p class="dcrs-heading__sub">Our Al Satwa workshop is minutes from Sheikh Zayed Road, Jumeirah, and Downtown Dubai. Our mobile mechanics reach every neighbourhood listed below. Need us at your door? <a href="/mobile-car-repair-dubai" style="color:inherit;font-weight:600;">Book mobile car repair in Dubai.</a></p>
-            </div>
-            <ul class="dcrs-areas">
-                {areas.map((area) => (
-                    <li><span class="dcrs-icon dcrs-icon--xs"><Fragment set:html={icons.mapPin} /></span>{area}</li>
-                ))}
-            </ul>
-        </div>
-    </section>
-
-    <!-- 10. FAQ section --------------------------------------------------->
-    <section class="dcrs-section dcrs-section--paper">
-        <div class="dcrs-container">
-            <div class="dcrs-heading">
-                <h2 class="dcrs-heading__title">Common questions about our Dubai car repair service</h2>
-                <p class="dcrs-heading__sub">Can't find your answer? <a href="/contact" style="color:inherit;font-weight:600;">Contact us</a> or WhatsApp us directly.</p>
-            </div>
-            <div class="dcrs-faq">
-                {faqs.map((item) => (
-                    <details class="dcrs-faq__item">
-                        <summary class="dcrs-faq__question">
-                            <span class="dcrs-icon dcrs-icon--xs"><Fragment set:html={icons.faq} /></span>
-                            {item.q}
-                        </summary>
-                        <p class="dcrs-faq__answer">{item.a}</p>
-                    </details>
-                ))}
-            </div>
-        </div>
-    </section>
-
-    <!-- 11. Related services links ---------------------------------------->
-    <section class="dcrs-section dcrs-section--tint">
-        <div class="dcrs-container">
-            <div class="dcrs-heading">
-                <h2 class="dcrs-heading__title">Explore our complete vehicle repair services</h2>
-            </div>
-            <ul class="dcrs-related-links">
-                <li><a href="/car-ac-repair-dubai">Car AC repair Dubai</a> - gas refill, compressor, leak fix</li>
-                <li><a href="/roadside-assistance-dubai">Roadside assistance Dubai</a> - emergency help 7 days a week</li>
-                <li><a href="/car-maintenance-dubai">Car service Dubai</a> - periodic and annual maintenance packages</li>
-                <li><a href="/car-repair-sheikh-zayed-road">Car repair Sheikh Zayed Road</a> - fast mobile response on SZR</li>
-                <li><a href="/contact">Contact us</a> - get a quote or book a service</li>
-                <li><a href="/about">About us</a> - meet the team behind Dubai Car Repair Service</li>
-            </ul>
-        </div>
-    </section>
-
-</div>
-
-<!-- Mobile sticky call bar --------------------------------------------->
-<div class="dcrs-stickybar" role="region" aria-label="Quick contact">
-    <a href={phoneHref} class="dcrs-stickybar__btn dcrs-stickybar__btn--solid">
-        <Fragment set:html={icons.phone} /> Call
-    </a>
-    <a href={waHref} class="dcrs-stickybar__btn dcrs-stickybar__btn--outline">
-        <Fragment set:html={icons.chat} /> WhatsApp
-    </a>
-</div>
-
-<script is:inline>
-    const homeForm = document.getElementById('home-booking-form');
-    if (homeForm) {
-        homeForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const btn = document.getElementById('home-form-btn');
-            const status = document.getElementById('home-form-status');
-            const originalText = btn.textContent;
-            
-            btn.disabled = true;
-            btn.textContent = 'Sending request...';
-            if (status) status.style.display = 'none';
-
-            const formData = new FormData(homeForm);
-            const data = Object.fromEntries(formData.entries());
-
-            try {
-                const res = await fetch('https://formsubmit.co/ajax/coklateboy7@gmail.com', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(data)
-                });
-
-                if (res.ok) {
-                    homeForm.reset();
-                    if (status) {
-                        status.style.display = 'block';
-                        status.style.background = '#d4edda';
-                        status.style.color = '#155724';
-                        status.style.border = '1px solid #c3e6cb';
-                        status.textContent = '✓ Thank you! Your callback request has been received. Our technician will call you shortly.';
-                    }
-                    btn.textContent = '✓ Request Sent';
-                } else {
-                    homeForm.submit();
-                }
-            } catch (err) {
-                homeForm.submit();
-            } finally {
-                setTimeout(() => {
-                    btn.disabled = false;
-                    btn.textContent = originalText;
-                }, 5000);
-            }
-        });
-    }
-</script>
-
+    <!-- Mobile sticky call / WhatsApp bar -->
+    <div class="dcrs-stickybar" role="region" aria-label="Quick contact">
+        <a href={phoneHref} class="dcrs-stickybar__btn dcrs-stickybar__btn--solid">
+            <Fragment set:html={icons.phone} /> Call Now
+        </a>
+        <a href={waHeroHref} target="_blank" rel="noopener noreferrer" class="dcrs-stickybar__btn dcrs-stickybar__btn--wa">
+            <Fragment set:html={icons.chat} /> WhatsApp
+        </a>
+    </div>
 </BaseLayout>
 
 <style is:global>
@@ -696,29 +905,45 @@ const waHref = "https://api.whatsapp.com/send?phone=971566121423";
         padding: 0 1.25rem;
     }
 
-    .dcrs-icon svg { width: 100%; height: 100%; display: block; }
-    .dcrs-icon {
-        display: inline-flex;
-        width: 30px;
-        height: 30px;
-        color: var(--ink);
-    }
-    .dcrs-icon--sm { width: 24px; height: 24px; }
-    .dcrs-icon--xs { width: 16px; height: 16px; color: var(--brass); flex-shrink: 0; }
+    .dcrs-icon { display: inline-flex; width: 28px; height: 28px; color: var(--ink); flex-shrink: 0; }
+    .dcrs-icon :global(svg) { width: 100%; height: 100%; display: block; }
+    .dcrs-icon--sm { width: 22px; height: 22px; }
+    .dcrs-icon--xs { width: 16px; height: 16px; color: var(--brass-deep); flex-shrink: 0; }
     .dcrs-icon--brass { color: var(--brass); width: 26px; height: 26px; }
 
-    .dcrs-heading { max-width: 640px; margin: 0 0 2.25rem; }
+    .dcrs-kicker {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--brass-deep);
+        border: 1px solid rgba(163, 100, 24, 0.35);
+        padding: 0.25rem 0.7rem;
+        border-radius: 3px;
+        margin-bottom: 0.8rem;
+    }
+    .dcrs-kicker--light {
+        color: var(--brass);
+        border-color: rgba(212, 142, 51, 0.45);
+    }
+
+    .dcrs-heading { max-width: 680px; margin: 0 0 2.25rem; }
+    .dcrs-heading--center { text-align: center; margin-left: auto; margin-right: auto; }
     .dcrs-heading--light { max-width: 720px; }
     .dcrs-heading__title {
         font-family: var(--font-display);
         font-weight: 600;
-        font-size: clamp(1.6rem, 4.4vw, 2.35rem);
+        font-size: clamp(1.6rem, 4vw, 2.35rem);
         line-height: 1.2;
-        margin: 0 0 0.6rem;
+        margin: 0 0 0.65rem;
         letter-spacing: -0.01em;
     }
-    .dcrs-heading__sub { color: #354745; font-size: 0.98rem; margin: 0; }
-    .dcrs-heading__sub--light { color: rgba(251, 249, 244, 0.72); }
+    .dcrs-heading__sub { color: #354745; font-size: 0.98rem; line-height: 1.65; margin: 0; }
+    .dcrs-heading__sub--light { color: rgba(251, 249, 244, 0.78); }
+    .dcrs-inline-link { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .dcrs-inline-link:hover { color: var(--brass-deep); }
 
     /* Buttons ------------------------------------------------------------ */
     .dcrs-btn {
@@ -730,7 +955,7 @@ const waHref = "https://api.whatsapp.com/send?phone=971566121423";
         font-weight: 600;
         font-size: 0.95rem;
         padding: 0.85rem 1.4rem;
-        border-radius: 3px;
+        border-radius: 4px;
         border: 1px solid transparent;
         text-decoration: none;
         line-height: 1;
@@ -738,467 +963,517 @@ const waHref = "https://api.whatsapp.com/send?phone=971566121423";
         min-height: 48px;
     }
     .dcrs-btn :global(svg) { width: 18px; height: 18px; flex-shrink: 0; }
-    .dcrs-btn--solid { background: #d88f28 !important; color: #040908 !important; font-weight: 700 !important; }
-    .dcrs-btn--solid:hover { background: var(--brass-deep); }
+    .dcrs-btn--solid { background: #d88f28; color: #040908 !important; font-weight: 700; }
+    .dcrs-btn--solid:hover { background: #c27b1a; }
+    .dcrs-btn--wa { background: #25d366; color: #fff !important; font-weight: 700; }
+    .dcrs-btn--wa:hover { background: #1eb857; }
     .dcrs-btn--outline { background: transparent; color: var(--white); border-color: rgba(251, 249, 244, 0.45); }
     .dcrs-btn--outline:hover { border-color: var(--white); }
-    .dcrs-btn--ghost { background: transparent; color: var(--white); text-decoration: underline; text-underline-offset: 4px; padding-left: 0.4rem; padding-right: 0.4rem; }
     .dcrs-btn--outline-ink { background: transparent; color: var(--ink); border-color: var(--ink); }
     .dcrs-btn--outline-ink:hover { background: var(--ink); color: var(--white); }
-    .dcrs-btn--block { width: 100%; margin-top: 0.9rem; }
+    .dcrs-btn--block {
+        width: 100%;
+        background: var(--ink);
+        color: var(--white) !important;
+        margin-top: 0.75rem;
+    }
+    .dcrs-btn--block:hover { background: var(--ink-soft); }
+    .dcrs-btn--block.dcrs-btn--solid {
+        background: #d88f28;
+        color: #040908 !important;
+    }
+    .dcrs-btn--block.dcrs-btn--solid:hover { background: #c27b1a; }
 
     /* Sections ------------------------------------------------------------ */
-    .dcrs-section { padding: clamp(2.75rem, 6vw, 5rem) 0; }
+    .dcrs-section { padding: clamp(2.85rem, 6vw, 4.75rem) 0; }
     .dcrs-section--paper { background: var(--paper); }
     .dcrs-section--tint { background: var(--paper-alt); }
     .dcrs-section--ink { background: var(--ink); color: var(--white); }
-    .dcrs-section--ink .dcrs-heading__sub { color: rgba(251, 249, 244, 0.72); }
 
-    /* Hero ------------------------------------------------------------ */
+    /* 1. Hero ------------------------------------------------------------ */
     .dcrs-hero {
         position: relative;
-        min-height: 92vh;
+        min-height: 82vh;
         display: flex;
         align-items: center;
         color: var(--white);
         overflow: hidden;
     }
-    .dcrs-hero__bg {
-        position: absolute; inset: 0;
-        overflow: hidden;
-    }
-    .dcrs-hero__img {
-        width: 100%; height: 100%;
-        object-fit: cover;
-        object-position: center;
-        display: block;
-    }
+    .dcrs-hero__bg { position: absolute; inset: 0; overflow: hidden; }
+    .dcrs-hero__img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
     .dcrs-hero__scrim {
-        position: absolute; inset: 0;
+        position: absolute;
+        inset: 0;
         background: linear-gradient(180deg, rgba(16,32,31,0.88) 0%, rgba(16,32,31,0.93) 60%, rgba(16,32,31,0.97) 100%);
     }
     .dcrs-hero__inner {
         position: relative;
         display: grid;
-        gap: 2.5rem;
-        padding-top: 6.5rem;
+        gap: 2.25rem;
+        padding-top: 4.5rem;
         padding-bottom: 3.5rem;
     }
     .dcrs-hero__kicker {
         font-family: var(--font-mono);
         font-size: 0.78rem;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.03em;
         color: var(--brass);
-        margin: 0 0 1.1rem;
+        margin: 0 0 1rem;
     }
     .dcrs-hero__title {
         font-family: var(--font-display);
         font-weight: 600;
-        font-size: clamp(2.1rem, 7vw, 3.6rem);
-        line-height: 1.12;
+        font-size: clamp(2rem, 5.5vw, 3.3rem);
+        line-height: 1.14;
         margin: 0 0 1.1rem;
-        max-width: 14ch;
-        letter-spacing: -0.01em;
+        max-width: 19ch;
+        letter-spacing: -0.015em;
     }
     .dcrs-hero__lead {
-        font-size: clamp(0.98rem, 2.4vw, 1.1rem);
-        line-height: 1.65;
-        color: rgba(251, 249, 244, 0.82);
-        max-width: 46ch;
-        margin: 0 0 2rem;
+        font-size: clamp(0.98rem, 2vw, 1.08rem);
+        line-height: 1.68;
+        color: rgba(251, 249, 244, 0.86);
+        max-width: 58ch;
+        margin: 0 0 1.75rem;
     }
     .dcrs-hero__actions {
         display: flex;
         flex-direction: column;
         gap: 0.85rem;
-        align-items: flex-start;
+        margin-bottom: 2rem;
     }
-    .dcrs-hero__actions .dcrs-btn--solid,
-    .dcrs-hero__actions .dcrs-btn--outline { width: 100%; }
+    .dcrs-hero__actions .dcrs-btn { width: 100%; }
 
-    /* Plate ------------------------------------------------------------ */
-    .dcrs-plate {
-        justify-self: start;
+    .dcrs-hero-badges {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+        .dcrs-hero-badges { grid-template-columns: repeat(2, 1fr); }
+        .dcrs-hero__actions { flex-direction: row; flex-wrap: wrap; }
+        .dcrs-hero__actions .dcrs-btn { width: auto; }
+    }
+    .dcrs-hero-badge {
         display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(251, 249, 244, 0.08);
+        border: 1px solid rgba(251, 249, 244, 0.16);
+        border-radius: 5px;
+        padding: 0.7rem 0.9rem;
+    }
+    .dcrs-hero-badge__icon {
+        display: inline-flex;
+        width: 22px;
+        height: 22px;
+        color: var(--brass);
+        flex-shrink: 0;
+    }
+    .dcrs-hero-badge__icon :global(svg) { width: 100%; height: 100%; }
+    .dcrs-hero-badge strong { display: block; font-size: 0.88rem; color: var(--white); line-height: 1.25; }
+    .dcrs-hero-badge span { display: block; font-size: 0.76rem; color: rgba(251, 249, 244, 0.72); margin-top: 0.12rem; }
+
+    /* Signature DXB Plate */
+    .dcrs-plate {
+        display: none;
         background: var(--white);
         color: var(--ink);
         border-radius: 6px;
         overflow: hidden;
-        box-shadow: 0 18px 40px rgba(0,0,0,0.28);
-        max-width: 320px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        max-width: 300px;
     }
     .dcrs-plate__tab {
         background: var(--brass);
         color: var(--ink);
         font-family: var(--font-mono);
-        font-weight: 600;
-        font-size: 0.72rem;
+        font-weight: 700;
+        font-size: 0.74rem;
         writing-mode: vertical-rl;
-        text-orientation: mixed;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 0.6rem 0.4rem;
-        letter-spacing: 0.05em;
+        padding: 0.6rem 0.45rem;
+        letter-spacing: 0.06em;
     }
     .dcrs-plate__body {
-        padding: 1rem 1.15rem;
+        padding: 1.05rem 1.25rem;
         display: flex;
         flex-direction: column;
-        gap: 0.3rem;
+        gap: 0.35rem;
         font-family: var(--font-mono);
     }
-    .dcrs-plate__row {
-        font-size: 0.78rem;
-        letter-spacing: 0.02em;
-        color: var(--ink-soft);
-    }
-    .dcrs-plate__row--big {
-        font-size: 1.5rem;
-        font-weight: 600;
-        color: var(--ink);
-        letter-spacing: 0.03em;
-    }
+    .dcrs-plate__row { font-size: 0.76rem; letter-spacing: 0.02em; color: var(--ink-soft); }
+    .dcrs-plate__row--big { font-size: 1.6rem; font-weight: 700; color: var(--ink); }
 
-/* Features ------------------------------------------------------------ */
-
-.dcrs-features {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-}
-
-.dcrs-features__item {
-    padding: 2rem 1.5rem;
-    border: 1px solid var(--rule-on-paper);
-    background: var(--white);
-    border-radius: 6px;
-}
-
-.dcrs-features__item .dcrs-icon {
-    margin-bottom: 0.9rem;
-    color: var(--brass-deep);
-}
-
-.dcrs-features__title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.2rem;
-    margin: 0 0 0.5rem;
-}
-
-.dcrs-features__desc {
-    color: var(--steel);
-    font-size: 0.94rem;
-    line-height: 1.65;
-    margin: 0;
-}
-
-    /* Services / tickets ------------------------------------------------------------ */
+    /* 2. Services 9-Card Grid -------------------------------------------- */
     .dcrs-services {
         display: grid;
         gap: 1.5rem;
         grid-template-columns: 1fr;
     }
+    @media (min-width: 640px) { .dcrs-services { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .dcrs-services { grid-template-columns: repeat(3, 1fr); } }
+
     .dcrs-ticket {
         background: var(--white);
         border: 1px solid var(--rule-on-paper);
-        border-radius: 4px;
+        border-radius: 6px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .dcrs-ticket__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-alt); }
+    .dcrs-ticket:hover {
+        transform: translateY(-3px);
+        border-color: var(--brass);
+        box-shadow: 0 10px 24px rgba(16, 32, 31, 0.08);
+    }
+    .dcrs-ticket__media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: var(--paper-alt);
+    }
     .dcrs-ticket__media img { width: 100%; height: 100%; object-fit: cover; }
-    .dcrs-ticket__body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
-    .dcrs-ticket__body .dcrs-icon { color: var(--brass-deep); margin-bottom: 0.7rem; }
-    .dcrs-ticket__title { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; margin: 0 0 0.85rem; }
-    .dcrs-ticket__list { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: 0.5rem; }
-    .dcrs-ticket__list li {
-        display: flex; align-items: flex-start; gap: 0.55rem;
-        font-size: 0.87rem; color: var(--steel); line-height: 1.5;
+    .dcrs-ticket__badges {
+        position: absolute;
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
     }
-    .dcrs-ticket__list :global(svg) { width: 14px; height: 14px; margin-top: 0.2rem; color: var(--brass); flex-shrink: 0; }
-    .dcrs-ticket__link {
-        font-size: 0.87rem; font-weight: 600; text-decoration: none;
-        border-bottom: 1px solid var(--ink); padding-bottom: 2px;
-        align-self: flex-start; margin-top: auto;
+    .dcrs-price-tag {
+        background: var(--ink);
+        color: var(--brass);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 0.28rem 0.6rem;
+        border-radius: 3px;
     }
-    .dcrs-ticket__link:hover { border-color: var(--brass); color: var(--brass-deep); }
-
-    /* More services list ------------------------------------------------------------ */
-    .dcrs-more-services {
-        margin-top: 2.5rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--rule-on-paper);
-    }
-    .dcrs-more-services__title {
-        font-family: var(--font-display);
+    .dcrs-time-tag {
+        background: rgba(251, 249, 244, 0.94);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
         font-weight: 600;
+        padding: 0.28rem 0.55rem;
+        border-radius: 3px;
+    }
+    .dcrs-ticket__body { padding: 1.35rem 1.35rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .dcrs-ticket__head { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.85rem; }
+    .dcrs-ticket__head .dcrs-icon { color: var(--brass-deep); margin-top: 0.12rem; }
+    .dcrs-ticket__title { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; line-height: 1.28; margin: 0; }
+    .dcrs-ticket__list { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: 0.5rem; }
+    .dcrs-ticket__list li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.87rem; color: var(--steel); line-height: 1.5; }
+    .dcrs-ticket__list :global(svg) { width: 15px; height: 15px; margin-top: 0.2rem; color: var(--brass-deep); flex-shrink: 0; }
+    .dcrs-ticket__actions { margin-top: auto; display: flex; flex-direction: column; gap: 0.35rem; }
+    .dcrs-ticket__link {
+        font-size: 0.86rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px solid var(--ink);
+        padding-bottom: 2px;
+        align-self: flex-start;
+        margin-bottom: 0.25rem;
+    }
+    .dcrs-ticket__link:hover { border-color: var(--brass-deep); color: var(--brass-deep); }
+
+    /* 3. Packages -------------------------------------------------------- */
+    .dcrs-packages {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+    @media (min-width: 900px) { .dcrs-packages { grid-template-columns: repeat(3, 1fr); } }
+
+    .dcrs-pkg {
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 6px;
+        padding: 1.65rem 1.45rem;
+        display: flex;
+        flex-direction: column;
+    }
+    .dcrs-pkg--featured {
+        border: 2px solid var(--brass);
+        box-shadow: 0 10px 28px rgba(16, 32, 31, 0.08);
+    }
+    .dcrs-pkg__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.8rem;
+    }
+    .dcrs-pkg__tier {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.22rem 0.55rem;
+        border-radius: 3px;
+        background: var(--ink);
+        color: var(--white);
+    }
+    .dcrs-pkg--featured .dcrs-pkg__tier { background: var(--brass); color: var(--ink); }
+    .dcrs-pkg__price { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--brass-deep); }
+    .dcrs-pkg__title { font-family: var(--font-display); font-size: 1.35rem; margin: 0 0 0.5rem; }
+    .dcrs-pkg__desc { font-size: 0.88rem; color: var(--steel); line-height: 1.55; margin: 0 0 1.15rem; }
+    .dcrs-pkg__list {
+        list-style: none;
+        margin: 0 0 1.35rem;
+        padding: 1rem 0 0;
+        border-top: 1px solid var(--rule-on-paper);
+        display: grid;
+        gap: 0.6rem;
+        flex: 1;
+    }
+    .dcrs-pkg__list li { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.87rem; color: var(--ink-soft); line-height: 1.48; }
+    .dcrs-pkg__list :global(svg) { width: 15px; height: 15px; margin-top: 0.18rem; color: var(--brass-deep); flex-shrink: 0; }
+    .dcrs-packages-note {
+        text-align: center;
+        font-size: 0.86rem;
+        color: var(--steel);
+        margin: 1.5rem 0 0;
+    }
+
+    /* 4. Brands ---------------------------------------------------------- */
+    .dcrs-brands-grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: 1fr;
+    }
+    @media (min-width: 900px) { .dcrs-brands-grid { grid-template-columns: repeat(3, 1fr); } }
+    .dcrs-brand-card {
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 6px;
+        padding: 1.4rem;
+    }
+    .dcrs-brand-card__title {
+        font-family: var(--font-display);
         font-size: 1.1rem;
         margin: 0 0 1rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 1px solid var(--rule-on-paper);
     }
-    .dcrs-more-services__list {
+    .dcrs-brand-chips {
         list-style: none;
         margin: 0;
         padding: 0;
-        display: grid;
-        gap: 0.6rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
     }
-    .dcrs-more-services__list li {
-        font-size: 0.92rem;
-        color: var(--steel);
-    }
-    .dcrs-more-services__list a {
-        font-weight: 600;
+    .dcrs-brand-chip {
+        background: var(--paper);
         color: var(--ink);
-        text-decoration: underline;
-        text-underline-offset: 3px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 0.38rem 0.72rem;
+        border-radius: 4px;
+        border: 1px solid var(--rule-on-paper);
     }
-    .dcrs-more-services__list a:hover { color: var(--brass-deep); }
 
-    /* Spec sheet (trust) ------------------------------------------------------------ */
+    /* 5. Why Choose Us --------------------------------------------------- */
     .dcrs-spec {
         display: grid;
         grid-template-columns: 1fr;
         border-top: 1px solid var(--rule-on-ink);
         border-left: 1px solid var(--rule-on-ink);
     }
+    @media (min-width: 640px) { .dcrs-spec { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .dcrs-spec { grid-template-columns: repeat(3, 1fr); } }
     .dcrs-spec__item {
         padding: 1.75rem 1.5rem;
         border-right: 1px solid var(--rule-on-ink);
         border-bottom: 1px solid var(--rule-on-ink);
     }
     .dcrs-spec__item .dcrs-icon { margin-bottom: 0.9rem; }
-    .dcrs-spec__title { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin: 0 0 0.5rem; }
-    .dcrs-spec__desc { font-size: 0.88rem; color: rgba(251, 249, 244, 0.68); line-height: 1.6; margin: 0; }
+    .dcrs-spec__title { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; margin: 0 0 0.5rem; color: var(--white); }
+    .dcrs-spec__desc { font-size: 0.89rem; color: rgba(251, 249, 244, 0.76); line-height: 1.6; margin: 0; }
 
-    /* About ------------------------------------------------------------ */
-    .dcrs-about { display: grid; gap: 2.5rem; }
-    .dcrs-about__media { position: relative; border-radius: 6px; overflow: hidden; }
-    .dcrs-about__media img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 10;
-        max-height: 250px;
-        object-fit: cover;
-        object-position: center;
+    /* 6. How It Works ---------------------------------------------------- */
+    .dcrs-steps {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) { .dcrs-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .dcrs-steps { grid-template-columns: repeat(4, 1fr); } }
+    .dcrs-step {
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
         border-radius: 6px;
-        display: block;
+        padding: 1.5rem 1.35rem;
     }
-    .dcrs-about__badge {
-        position: absolute; left: 1rem; bottom: 1rem;
-        background: var(--ink); color: var(--white);
-        padding: 0.65rem 0.95rem; border-radius: 4px;
-        display: flex; align-items: center; gap: 0.65rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    .dcrs-step__num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--brass);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 0.9rem;
     }
-    .dcrs-about__badge-num { font-family: var(--font-mono); font-size: 1.6rem; font-weight: 600; color: var(--brass); line-height: 1; }
-    .dcrs-about__badge-label { font-size: 0.72rem; line-height: 1.3; opacity: 0.85; }
-    .dcrs-about__text { color: var(--steel); line-height: 1.75; font-size: 0.98rem; margin: 0 0 1.5rem; }
+    .dcrs-step__title { font-family: var(--font-display); font-size: 1.05rem; margin: 0 0 0.5rem; line-height: 1.3; }
+    .dcrs-step__desc { font-size: 0.88rem; color: var(--steel); line-height: 1.58; margin: 0; }
 
-    @media (max-width: 639px) {
-        .dcrs-about__media img {
-            max-height: 200px;
-            aspect-ratio: 16 / 10;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .dcrs-about__media img {
-            max-height: 185px;
-            aspect-ratio: 16 / 10;
-        }
-        .dcrs-about__badge {
-            left: 0.65rem;
-            bottom: 0.65rem;
-            padding: 0.4rem 0.65rem;
-            gap: 0.45rem;
-        }
-        .dcrs-about__badge-num {
-            font-size: 1.25rem;
-        }
-        .dcrs-about__badge-label {
-            font-size: 0.62rem;
-        }
-    }
-    .dcrs-checklist { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; gap: 0.85rem; }
-    .dcrs-checklist li { display: flex; align-items: center; gap: 0.65rem; font-size: 0.92rem; font-weight: 500; padding-bottom: 0.85rem; border-bottom: 1px solid var(--rule-on-paper); }
-    .dcrs-checklist li:last-child { border-bottom: none; padding-bottom: 0; }
-
-    /* Booking ------------------------------------------------------------ */
-    .dcrs-booking { display: grid; gap: 2.5rem; }
-    .dcrs-booking__form {
-        background: var(--paper); color: var(--ink);
-        padding: 2rem; border-radius: 6px;
-    }
-    .dcrs-field { display: block; margin-bottom: 1.15rem; }
-    .dcrs-field span { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--steel); }
-    .dcrs-field input {
-        width: 100%; border: none; border-bottom: 1.5px solid var(--rule-on-paper);
-        background: transparent; padding: 0.6rem 0.1rem; font-size: 1rem;
-        font-family: var(--font-body); color: var(--ink);
-    }
-    .dcrs-field input::placeholder { color: rgba(16,32,31,0.35); }
-    .dcrs-field input:focus { outline: none; border-color: var(--brass); }
-
-    /* Odometer / stats ------------------------------------------------------------ */
-    .dcrs-odometer {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .dcrs-odometer__item { padding: 1.25rem 0.5rem; text-align: center; }
-    .dcrs-odometer__item.has-rule { border-left: 1px solid var(--rule-on-paper); }
-    .dcrs-odometer__value {
-        display: block; font-family: var(--font-mono); font-weight: 600;
-        font-size: clamp(1.6rem, 5vw, 2.2rem); color: var(--brass-deep);
-    }
-    .dcrs-odometer__label { display: block; font-size: 0.78rem; color: var(--steel); margin-top: 0.35rem; }
-
-    /* Diagnostic ------------------------------------------------------------ */
-    .dcrs-diagnostic { display: grid; gap: 2.5rem; }
-    .dcrs-diagnostic__media img {
-        width: 100%;
-        height: auto;
-        border-radius: 4px;
-        aspect-ratio: 4/3;
-        object-fit: cover;
-        display: block;
-    }
-
-    /* Areas ------------------------------------------------------------ */
+    /* 7. Areas We Serve -------------------------------------------------- */
     .dcrs-areas {
-        list-style: none; margin: 0; padding: 0;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0;
-        border-top: 1px solid var(--rule-on-paper);
-        border-left: 1px solid var(--rule-on-paper);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
     }
-    .dcrs-areas li {
-        display: flex; align-items: center; gap: 0.5rem;
-        font-size: 0.88rem; font-weight: 500;
-        padding: 0.9rem 0.9rem;
-        border-right: 1px solid var(--rule-on-paper);
-        border-bottom: 1px solid var(--rule-on-paper);
+    .dcrs-area-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 9999px;
+        padding: 0.55rem 0.95rem;
+        font-size: 0.88rem;
+        font-weight: 600;
     }
 
-    /* FAQ ------------------------------------------------------------ */
-    .dcrs-faq { display: grid; gap: 0; border-top: 1px solid var(--rule-on-paper); }
-    .dcrs-faq__item {
-        border-bottom: 1px solid var(--rule-on-paper);
-        padding: 0;
+    /* 8. Reviews --------------------------------------------------------- */
+    .dcrs-reviews-head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
     }
+    @media (min-width: 768px) {
+        .dcrs-reviews-head { flex-direction: row; align-items: flex-end; }
+    }
+    .dcrs-reviews-grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) { .dcrs-reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .dcrs-review-card {
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 6px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+    }
+    .dcrs-review-card__stars { color: var(--brass-deep); font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+    .dcrs-review-card__text { margin: 0 0 1.2rem; font-size: 0.94rem; line-height: 1.65; color: var(--ink-soft); flex: 1; }
+    .dcrs-review-card__author strong { display: block; font-size: 0.92rem; }
+    .dcrs-review-card__author span { display: block; font-size: 0.8rem; color: var(--steel); margin-top: 0.15rem; }
+
+    /* 9. Location & Directions ------------------------------------------- */
+    .dcrs-location-grid {
+        display: grid;
+        gap: 2.25rem;
+        grid-template-columns: 1fr;
+        align-items: center;
+    }
+    @media (min-width: 960px) { .dcrs-location-grid { grid-template-columns: 1fr 1.05fr; gap: 3.5rem; } }
+    .dcrs-location-lead { color: rgba(251, 249, 244, 0.8); line-height: 1.65; margin: 0 0 1.5rem; }
+    .dcrs-location-list { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; gap: 1rem; }
+    .dcrs-location-list li { display: flex; align-items: flex-start; gap: 0.85rem; }
+    .dcrs-location-list strong { display: block; font-size: 0.84rem; color: var(--brass); text-transform: uppercase; letter-spacing: 0.04em; }
+    .dcrs-location-list span,
+    .dcrs-location-list a { display: block; font-size: 0.96rem; color: var(--white); margin-top: 0.15rem; text-decoration: none; }
+    .dcrs-location-list a:hover { text-decoration: underline; }
+    .dcrs-location-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .dcrs-location-map {
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid var(--rule-on-ink);
+        background: var(--ink-soft);
+    }
+    .dcrs-location-map iframe { display: block; width: 100%; height: 340px; }
+
+    /* 10. FAQ ------------------------------------------------------------ */
+    .dcrs-faq-container { max-width: 860px; }
+    .dcrs-faq { border-top: 1px solid var(--rule-on-paper); }
+    .dcrs-faq__item { border-bottom: 1px solid var(--rule-on-paper); }
     .dcrs-faq__question {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        justify-content: space-between;
+        gap: 1rem;
         font-family: var(--font-display);
         font-weight: 600;
-        font-size: 1rem;
-        padding: 1.1rem 0.25rem;
+        font-size: 1.03rem;
+        padding: 1.15rem 0.25rem;
         cursor: pointer;
         list-style: none;
         color: var(--ink);
     }
     .dcrs-faq__question::-webkit-details-marker { display: none; }
-    .dcrs-faq__question:hover { color: var(--brass-deep); }
-    .dcrs-faq__answer {
-        font-size: 0.94rem;
-        color: var(--steel);
-        line-height: 1.7;
-        margin: 0;
-        padding: 0 0.25rem 1.1rem 2rem;
-    }
+    .dcrs-faq__chev { display: inline-flex; width: 18px; height: 18px; color: var(--brass-deep); flex-shrink: 0; transition: transform 0.2s ease; }
+    .dcrs-faq__chev :global(svg) { width: 100%; height: 100%; }
+    .dcrs-faq__item[open] .dcrs-faq__chev { transform: rotate(180deg); }
+    .dcrs-faq__answer { font-size: 0.94rem; color: var(--steel); line-height: 1.7; margin: 0; padding: 0 0.25rem 1.2rem; }
 
-    /* Related links ------------------------------------------------------------ */
-    .dcrs-related-links {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        gap: 0.7rem;
-    }
-    .dcrs-related-links li { font-size: 0.93rem; color: #354745;
-    }
-    .dcrs-related-links a {
-        font-weight: 600;
-        color: var(--ink);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-    }
-    .dcrs-related-links a:hover { color: var(--brass-deep); }
-
-    /* Sticky mobile bar ------------------------------------------------------------ */
+    /* Sticky mobile bar -------------------------------------------------- */
     .dcrs-stickybar {
-        position: fixed; left: 0; right: 0; bottom: 0;
-        display: flex; gap: 0.6rem;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
         padding: 0.6rem 0.75rem;
         padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
         background: var(--ink);
         z-index: 40;
-        box-shadow: 0 -8px 24px rgba(0,0,0,0.18);
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
     }
     .dcrs-stickybar__btn {
-        flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-        min-height: 46px; border-radius: 3px; text-decoration: none;
-        font-weight: 600; font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 46px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.92rem;
     }
     .dcrs-stickybar__btn :global(svg) { width: 17px; height: 17px; }
-    .dcrs-stickybar__btn--solid { background: var(--brass); color: var(--ink); }
-    .dcrs-stickybar__btn--outline { border: 1px solid rgba(251,249,244,0.4); color: var(--white); }
-    .dcrs { padding-bottom: 0; }
-
-    /* --------------------------------------------------------------------
-       Breakpoints
-       -------------------------------------------------------------------- */
-    @media (min-width: 640px) {
-        .dcrs-features { grid-template-columns: repeat(3, 1fr); }
-        .dcrs-services { grid-template-columns: repeat(2, 1fr); }
-        .dcrs-spec { grid-template-columns: repeat(2, 1fr); }
-        .dcrs-areas { grid-template-columns: repeat(3, 1fr); }
-        .dcrs-odometer { grid-template-columns: repeat(4, 1fr); }
-        .dcrs-more-services__list { grid-template-columns: repeat(2, 1fr); }
-        .dcrs-related-links { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 639px) {
-    .dcrs-features {
-        grid-template-columns: 1fr;
-    }
-}
+    .dcrs-stickybar__btn--solid { background: #d88f28; color: #040908; }
+    .dcrs-stickybar__btn--wa { background: #25d366; color: #fff; }
 
     @media (min-width: 1024px) {
-        .dcrs { padding-bottom: 0; }
         .dcrs-stickybar { display: none; }
-
         .dcrs-hero__inner {
-            grid-template-columns: 1.05fr 0.85fr;
+            grid-template-columns: 1.15fr 0.65fr;
             align-items: center;
-            padding-top: 4rem;
+            padding-top: 5rem;
+            padding-bottom: 4.5rem;
         }
-        .dcrs-hero__actions { flex-direction: row; align-items: center; }
-        .dcrs-hero__actions .dcrs-btn--solid,
-        .dcrs-hero__actions .dcrs-btn--outline { width: auto; }
-        .dcrs-plate { justify-self: end; }
+        .dcrs-plate { display: flex; justify-self: end; }
+    }
 
-        .dcrs-services { grid-template-columns: repeat(3, 1fr); }
-        .dcrs-spec { grid-template-columns: repeat(3, 1fr); }
-        .dcrs-areas { grid-template-columns: repeat(4, 1fr); }
-
-        .dcrs-about { grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
-        .dcrs-about__media img {
-            max-height: 460px;
-            aspect-ratio: 4 / 3;
-            object-position: center 25%;
-        }
-        .dcrs-booking { grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
-        .dcrs-diagnostic { grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
-        .dcrs-diagnostic .dcrs-diagnostic__media { order: 2; }
-        .dcrs-more-services__list { grid-template-columns: repeat(3, 1fr); }
-        .dcrs-related-links { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 1023px) {
+        :global(.float) { display: none !important; }
     }
 </style>

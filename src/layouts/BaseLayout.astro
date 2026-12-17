@@ -8,15 +8,17 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   ogType?: string;
+  omitDefaultSchema?: boolean;
 }
 
 const {
-  title = "Expert Car Repair Service in Dubai | 12 Years Experience",
-  description = "Choose Car Repair Service in Dubai with 12 years of experience and 8,500+ cars fixed. Get reliable repairs, expert technicians, and quality vehicle care.",
+  title = "Car Repair Dubai | Dubai Car Repair Service — Al Satwa Workshop",
+  description = "Trusted car repair in Dubai at our Al Satwa workshop or your doorstep. Diagnostics, AC, brakes, engine & battery repair. 4.8★ Google rated. Open daily 7AM–10PM.",
   keywords,
   noindex = false,
   ogImage = "/img/logo.webp",
-  ogType = "website"
+  ogType = "website",
+  omitDefaultSchema = false
 } = Astro.props;
 
 import Header from '../components/Header.astro';
@@ -37,7 +39,7 @@ const schemaData = {
     "url": "https://dubaicarrepairservice.com/img/logo.webp"
   },
   "description": "Dubai Car Repair Service is a professional auto repair workshop in Al Satwa, Dubai offering engine repair, AC service, diagnostics, battery replacement, brake service, oil change and mobile car repair across Dubai.",
-  "priceRange": "AED 50 - AED 2,500",
+  "priceRange": "AED 89 - AED 5000",
   "currenciesAccepted": "AED",
   "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
   "address": {
@@ -50,9 +52,15 @@ const schemaData = {
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 25.23121,
-    "longitude": 55.27718
+    "latitude": 25.231218,
+    "longitude": 55.277187
   },
+  "sameAs": [
+    "https://maps.google.com/?cid=9651383983944090188",
+    "https://www.facebook.com/share/17eHKHA45x/",
+    "https://www.instagram.com/dubaicarrepairservice",
+    "https://www.pinterest.com/dubaicarrepairservice/"
+  ],
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
@@ -153,7 +161,7 @@ const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${o
     </noscript>
 
     <!-- Structured JSON-LD Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+    {!omitDefaultSchema && <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />}
 </head>
 <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5PF9TPBF"
