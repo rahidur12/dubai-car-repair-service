@@ -99,16 +99,16 @@ a {
 }
 
 .dcrs-btn--solid {
-    background-color: var(--brand-accent) !important;
-    color: var(--brand-white) !important;
-    border: 1.5px solid var(--brand-accent) !important;
-    font-weight: 600 !important;
+    background-color: var(--brand-accent);
+    color: var(--brand-white);
+    border: 1.5px solid var(--brand-accent);
+    font-weight: 600;
 }
 
 .dcrs-btn--solid:hover {
-    background-color: var(--brand-accent-hover) !important;
-    border-color: var(--brand-accent-hover) !important;
-    color: var(--brand-white) !important;
+    background-color: var(--brand-accent-hover);
+    border-color: var(--brand-accent-hover);
+    color: var(--brand-white);
 }
 
 .dcrs-btn--wa {
@@ -124,47 +124,74 @@ a {
 }
 
 /* High-contrast CTA treatment inside dark teal (#1B464C) surfaces */
-.dcrs-hero .dcrs-btn--solid,
-.dcrs-hero-banner .dcrs-btn--solid,
-.dcrs-cta-banner .dcrs-btn--solid,
-.dcrs-band--dark .dcrs-btn--solid,
-.dcrs-section--ink .dcrs-btn--solid,
-.dcrs-stickybar .dcrs-btn--solid {
+body .dcrs-hero .dcrs-hero__actions .dcrs-btn.dcrs-btn--solid,
+body .dcrs-hero-banner .dcrs-btn.dcrs-btn--solid,
+body .dcrs-cta-banner .dcrs-btn.dcrs-btn--solid,
+body .dcrs-band--dark .dcrs-btn.dcrs-btn--solid,
+body .dcrs-section--ink .dcrs-btn.dcrs-btn--solid,
+body .dcrs-stickybar .dcrs-btn.dcrs-btn--solid:not(.dcrs-stickybar__btn--wa),
+body .dcrs-stickybar .dcrs-stickybar__btn--solid {
     background-color: var(--brand-white) !important;
     color: var(--brand-accent) !important;
-    border-color: var(--brand-white) !important;
+    border: 1.5px solid var(--brand-white) !important;
 }
 
-.dcrs-hero .dcrs-btn--solid:hover,
-.dcrs-hero-banner .dcrs-btn--solid:hover,
-.dcrs-cta-banner .dcrs-btn--solid:hover,
-.dcrs-band--dark .dcrs-btn--solid:hover,
-.dcrs-section--ink .dcrs-btn--solid:hover,
-.dcrs-stickybar .dcrs-btn--solid:hover {
+body .dcrs-hero .dcrs-hero__actions .dcrs-btn.dcrs-btn--solid:hover,
+body .dcrs-hero-banner .dcrs-btn.dcrs-btn--solid:hover,
+body .dcrs-cta-banner .dcrs-btn.dcrs-btn--solid:hover,
+body .dcrs-band--dark .dcrs-btn.dcrs-btn--solid:hover,
+body .dcrs-section--ink .dcrs-btn.dcrs-btn--solid:hover,
+body .dcrs-stickybar .dcrs-btn.dcrs-btn--solid:not(.dcrs-stickybar__btn--wa):hover,
+body .dcrs-stickybar .dcrs-stickybar__btn--solid:hover {
     background-color: var(--brand-accent-soft) !important;
     color: var(--brand-accent-hover) !important;
     border-color: var(--brand-accent-soft) !important;
 }
 
-.dcrs-hero .dcrs-btn--wa,
-.dcrs-hero-banner .dcrs-btn--wa,
-.dcrs-cta-banner .dcrs-btn--wa,
-.dcrs-band--dark .dcrs-btn--wa,
-.dcrs-section--ink .dcrs-btn--wa,
-.dcrs-stickybar .dcrs-btn--wa {
-    background-color: transparent;
-    color: var(--brand-white);
-    border: 1.5px solid var(--brand-white);
+body .dcrs-hero .dcrs-hero__actions .dcrs-btn.dcrs-btn--wa,
+body .dcrs-hero-banner .dcrs-btn.dcrs-btn--wa,
+body .dcrs-cta-banner .dcrs-btn.dcrs-btn--wa,
+body .dcrs-band--dark .dcrs-btn.dcrs-btn--wa,
+body .dcrs-section--ink .dcrs-btn.dcrs-btn--wa,
+body .dcrs-hero .dcrs-hero__actions .dcrs-btn.dcrs-btn--outline,
+body .dcrs-hero-banner .dcrs-btn.dcrs-btn--outline,
+body .dcrs-cta-banner .dcrs-btn.dcrs-btn--outline,
+body .dcrs-band--dark .dcrs-btn.dcrs-btn--outline,
+body .dcrs-section--ink .dcrs-btn.dcrs-btn--outline,
+body .dcrs-stickybar .dcrs-btn.dcrs-stickybar__btn--wa,
+body .dcrs-stickybar .dcrs-stickybar__btn--wa {
+    background-color: transparent !important;
+    color: var(--brand-white) !important;
+    border: 1.5px solid var(--brand-white) !important;
 }
 
-.dcrs-hero .dcrs-btn--wa:hover,
-.dcrs-hero-banner .dcrs-btn--wa:hover,
-.dcrs-cta-banner .dcrs-btn--wa:hover,
-.dcrs-band--dark .dcrs-btn--wa:hover,
-.dcrs-section--ink .dcrs-btn--wa:hover,
-.dcrs-stickybar .dcrs-btn--wa:hover {
-    background-color: var(--brand-white);
-    color: var(--brand-accent);
+body .dcrs-hero .dcrs-hero__actions .dcrs-btn.dcrs-btn--wa:hover,
+body .dcrs-hero-banner .dcrs-btn.dcrs-btn--wa:hover,
+body .dcrs-cta-banner .dcrs-btn.dcrs-btn--wa:hover,
+body .dcrs-band--dark .dcrs-btn.dcrs-btn--wa:hover,
+body .dcrs-section--ink .dcrs-btn.dcrs-btn--wa:hover,
+body .dcrs-hero .dcrs-hero__actions .dcrs-btn.dcrs-btn--outline:hover,
+body .dcrs-hero-banner .dcrs-btn.dcrs-btn--outline:hover,
+body .dcrs-cta-banner .dcrs-btn.dcrs-btn--outline:hover,
+body .dcrs-band--dark .dcrs-btn.dcrs-btn--outline:hover,
+body .dcrs-section--ink .dcrs-btn.dcrs-btn--outline:hover,
+body .dcrs-stickybar .dcrs-btn.dcrs-stickybar__btn--wa:hover,
+body .dcrs-stickybar .dcrs-stickybar__btn--wa:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: var(--brand-white) !important;
+    border-color: var(--brand-white) !important;
+}
+
+body .dcrs-hero-banner .dcrs-btn.dcrs-btn--ghost {
+    background-color: transparent !important;
+    color: var(--brand-white) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+}
+
+body .dcrs-hero-banner .dcrs-btn.dcrs-btn--ghost:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: var(--brand-white) !important;
+    border-color: var(--brand-white) !important;
 }
 
 /* Service Pages Standard Hero Banner */
