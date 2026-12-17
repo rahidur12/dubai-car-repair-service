@@ -665,16 +665,8 @@ const pageSchema = {
 
 <style>
     :root {
-        --ink: #10201F;
-        --ink-soft: #1B302E;
-        --paper: #E8E4D8;
-        --paper-alt: #DFDACB;
-        --white: #FBF9F4;
-        --brass: #D48E33;
-        --brass-deep: #9C6423;
-        --steel: #354D4B;
-        --rule-on-paper: rgba(16, 32, 31, 0.15);
-        --rule-on-ink: rgba(251, 249, 244, 0.16);
+        --rule-on-paper: var(--brand-border, #D1D3D2);
+        --rule-on-ink: rgba(230, 230, 230, 0.2);
     }
 
     .dcrs-service-page {
@@ -788,8 +780,8 @@ const pageSchema = {
         padding: clamp(3rem, 6.5vw, 5rem) 0;
         box-sizing: border-box;
     }
-    .dcrs-section--paper { background: var(--paper); }
-    .dcrs-section--tint { background: var(--paper-alt); }
+    .dcrs-section--paper { background-color: var(--brand-surface, #E6E6E6); color: var(--brand-text, #0E0E0E); }
+    .dcrs-section--tint { background-color: var(--brand-white, #FFFFFF); color: var(--brand-text, #0E0E0E); border-top: 1px solid var(--brand-border, #D1D3D2); border-bottom: 1px solid var(--brand-border, #D1D3D2); }
 
     /* Buttons */
     .dcrs-btn {
@@ -817,22 +809,11 @@ const pageSchema = {
         flex-shrink: 0;
     }
 
-    .dcrs-btn--solid {
-        background: var(--brass);
-        color: var(--ink);
-    }
-    .dcrs-btn--solid:hover {
-        background: var(--brass-deep);
-        color: #fff;
-    }
+    .dcrs-btn--solid { background: var(--brand-accent, #1B464C); color: var(--brand-white, #FFFFFF) !important; border: 1.5px solid var(--brand-accent, #1B464C); }
+    .dcrs-btn--solid:hover { background: var(--brand-accent-hover, #133338); border-color: var(--brand-accent-hover, #133338); color: var(--brand-white, #FFFFFF) !important; }
 
-    .dcrs-btn--wa {
-        background: #25d366;
-        color: #fff;
-    }
-    .dcrs-btn--wa:hover {
-        background: #1ebc59;
-    }
+    .dcrs-btn--wa { background: var(--brand-white, #FFFFFF); color: var(--brand-accent, #1B464C) !important; border: 1.5px solid var(--brand-accent, #1B464C); }
+    .dcrs-btn--wa:hover { background: var(--brand-accent, #1B464C); color: var(--brand-white, #FFFFFF) !important; }
 
     .dcrs-action-row {
         display: flex;
@@ -844,7 +825,7 @@ const pageSchema = {
     /* 1. Hero Banner */
     .dcrs-hero-banner {
         position: relative;
-        background-color: var(--ink);
+        background-color: var(--brand-accent, #1B464C);
         color: var(--white);
         padding: clamp(3.5rem, 8vw, 5.5rem) 0;
         overflow: hidden;
@@ -868,7 +849,7 @@ const pageSchema = {
     .dcrs-hero-banner__scrim {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 80% 20%, rgba(193, 128, 46, 0.15), transparent 50%);
+        background: ;
         pointer-events: none;
     }
 
@@ -887,22 +868,22 @@ const pageSchema = {
         gap: 0.5rem;
         font-family: var(--font-mono, monospace);
         font-size: 0.82rem;
-        color: rgba(251, 249, 244, 0.65);
+        color: rgba(230, 230, 230, 0.65);
     }
 
     .dcrs-breadcrumb li + li::before {
         content: "/";
         margin-right: 0.5rem;
-        color: rgba(251, 249, 244, 0.4);
+        color: rgba(230, 230, 230, 0.4);
     }
 
     .dcrs-breadcrumb a {
-        color: rgba(251, 249, 244, 0.75);
+        color: rgba(230, 230, 230, 0.75);
         text-decoration: none;
     }
 
     .dcrs-breadcrumb a:hover {
-        color: var(--brass);
+        color: var(--brand-surface, #E6E6E6);
     }
 
     .dcrs-badge {
@@ -911,7 +892,7 @@ const pageSchema = {
         font-size: 0.78rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--brass);
+        color: var(--brand-white, #FFFFFF);
         font-weight: 600;
         margin-bottom: 0.6rem;
     }
@@ -930,7 +911,7 @@ const pageSchema = {
     .dcrs-hero-banner__lead {
         font-size: clamp(0.92rem, 2.6vw, 1.15rem);
         line-height: 1.65;
-        color: rgba(251, 249, 244, 0.85);
+        color: rgba(230, 230, 230, 0.85);
         word-break: break-word;
         overflow-wrap: break-word;
         margin: 0 0 2rem;
@@ -981,8 +962,8 @@ const pageSchema = {
         position: relative;
         border-radius: 8px;
         overflow: hidden;
-        box-shadow: 0 10px 30px rgba(16, 32, 31, 0.12);
-        background: #fff;
+        box-shadow: 0 10px 30px rgba(14, 14, 14, 0.12);
+        background: var(--brand-white, #FFFFFF);
         border: 1px solid var(--rule-on-paper);
     }
 
@@ -998,8 +979,8 @@ const pageSchema = {
         position: absolute;
         bottom: 1.25rem;
         right: 1.25rem;
-        background: var(--ink);
-        color: #fff;
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         padding: 0.6rem 1rem;
         border-radius: 6px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
@@ -1043,11 +1024,11 @@ const pageSchema = {
     }
 
     .dcrs-service-card {
-        background: #fff;
+        background: var(--brand-white, #FFFFFF);
         border-radius: 8px;
         padding: 1.4rem;
         border: 1px solid var(--rule-on-paper);
-        box-shadow: 0 2px 8px rgba(16, 32, 31, 0.04);
+        box-shadow: 0 2px 8px rgba(14, 14, 14, 0.04);
         display: flex;
         flex-direction: column;
         transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -1055,7 +1036,7 @@ const pageSchema = {
 
     .dcrs-service-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(16, 32, 31, 0.06);
+        box-shadow: 0 8px 20px rgba(14, 14, 14, 0.06);
     }
 
     .dcrs-service-card__header {
@@ -1069,8 +1050,8 @@ const pageSchema = {
         width: 40px;
         height: 40px;
         border-radius: 50%;
-        background: var(--brass);
-        color: var(--ink);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1162,20 +1143,20 @@ const pageSchema = {
     }
 
     .dcrs-step-card {
-        background: #fff;
+        background: var(--brand-white, #FFFFFF);
         border: 1px solid var(--rule-on-paper);
         border-radius: 8px;
         padding: 1.5rem;
         display: flex;
         flex-direction: column;
         gap: 0.65rem;
-        box-shadow: 0 2px 8px rgba(16, 32, 31, 0.04);
+        box-shadow: 0 2px 8px rgba(14, 14, 14, 0.04);
         transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .dcrs-step-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(16, 32, 31, 0.06);
+        box-shadow: 0 8px 20px rgba(14, 14, 14, 0.06);
     }
 
     .dcrs-step-card__num {
@@ -1184,8 +1165,8 @@ const pageSchema = {
         justify-content: center;
         width: 36px;
         height: 36px;
-        background: var(--brass);
-        color: var(--ink);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         border-radius: 50%;
         font-family: var(--font-mono, monospace);
         font-weight: 700;
@@ -1227,14 +1208,14 @@ const pageSchema = {
     }
 
     .dcrs-breakdown-card {
-        background: #fff;
+        background: var(--brand-white, #FFFFFF);
         border: 1px solid var(--rule-on-paper);
         border-radius: 8px;
         padding: 1.5rem;
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
-        box-shadow: 0 2px 8px rgba(16, 32, 31, 0.04);
+        box-shadow: 0 2px 8px rgba(14, 14, 14, 0.04);
     }
 
     .dcrs-breakdown-card__title {
@@ -1254,11 +1235,11 @@ const pageSchema = {
     /* 6. Hotspots & Safety Cards */
     .dcrs-hotspots-card,
     .dcrs-safety-card {
-        background: #fff;
+        background: var(--brand-white, #FFFFFF);
         border: 1px solid var(--rule-on-paper);
         border-radius: 8px;
         padding: 1.75rem;
-        box-shadow: 0 2px 8px rgba(16, 32, 31, 0.04);
+        box-shadow: 0 2px 8px rgba(14, 14, 14, 0.04);
     }
 
     .dcrs-hotspots-card__title,
@@ -1339,7 +1320,7 @@ const pageSchema = {
         font-size: 0.75rem;
         font-weight: 700;
         background: var(--brass-deep);
-        color: #fff;
+        color: var(--brand-white, #FFFFFF);
         padding: 0.25rem 0.55rem;
         border-radius: 4px;
         flex-shrink: 0;
@@ -1381,28 +1362,28 @@ const pageSchema = {
     }
 
     .dcrs-reason-card {
-        background: #fff;
+        background: var(--brand-white, #FFFFFF);
         border: 1px solid var(--rule-on-paper);
         border-radius: 6px;
         padding: 1.5rem;
         display: flex;
         gap: 1rem;
         align-items: flex-start;
-        box-shadow: 0 2px 8px rgba(16, 32, 31, 0.04);
+        box-shadow: 0 2px 8px rgba(14, 14, 14, 0.04);
         transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .dcrs-reason-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(16, 32, 31, 0.06);
+        box-shadow: 0 8px 20px rgba(14, 14, 14, 0.06);
     }
 
     .dcrs-reason-card__icon {
         width: 44px;
         height: 44px;
         border-radius: 50%;
-        background: var(--brass);
-        color: var(--ink);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1438,7 +1419,7 @@ const pageSchema = {
     }
 
     .dcrs-faq-item {
-        background: #fff;
+        background: var(--brand-white, #FFFFFF);
         border: 1px solid var(--rule-on-paper);
         border-radius: 6px;
         overflow: hidden;
@@ -1529,7 +1510,7 @@ const pageSchema = {
 
     .dcrs-related-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 24px rgba(16, 32, 31, 0.08);
+        box-shadow: 0 8px 24px rgba(14, 14, 14, 0.08);
         border-color: var(--brass);
     }
 
@@ -1539,9 +1520,9 @@ const pageSchema = {
         justify-content: center;
         width: 48px;
         height: 48px;
-        background: rgba(197, 160, 89, 0.14);
+        background: var(--brand-accent-soft, #EBF1F2);
         color: var(--brass-deep);
-        border: 1px solid rgba(197, 160, 89, 0.3);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 50%;
         margin-bottom: 0.85rem;
         flex-shrink: 0;
@@ -1570,8 +1551,8 @@ const pageSchema = {
 
     /* 10. CTA Banner */
     .dcrs-cta-banner {
-        background: var(--ink);
-        color: #fff;
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         padding: clamp(3rem, 6vw, 4.5rem) 0;
     }
 
@@ -1596,7 +1577,7 @@ const pageSchema = {
         font-size: 0.76rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: var(--brass);
+        color: var(--brand-surface, #E6E6E6);
         margin-bottom: 0.4rem;
         font-weight: 600;
     }
@@ -1604,7 +1585,7 @@ const pageSchema = {
     .dcrs-cta-banner__title {
         font-family: var(--font-display, serif);
         font-size: clamp(1.5rem, 4vw, 2.2rem);
-        color: #fff;
+        color: var(--brand-white, #FFFFFF);
         margin: 0 0 0.5rem;
         line-height: 1.25;
     }
@@ -1627,7 +1608,7 @@ const pageSchema = {
         bottom: 0;
         left: 0;
         right: 0;
-        background: var(--ink);
+        background: var(--brand-accent, #1B464C);
         padding: 0.65rem 1rem;
         display: flex;
         gap: 0.65rem;
@@ -1648,10 +1629,7 @@ const pageSchema = {
         min-height: 44px;
     }
 
-    .dcrs-stickybar__btn--wa {
-        background: #25d366;
-        color: #fff;
-    }
+    .dcrs-stickybar__btn--wa { background: transparent; color: var(--brand-white, #FFFFFF); border: 1.5px solid var(--brand-white, #FFFFFF); }
 
     /* Protection against flex/grid item blowout on mobile viewports */
     .dcrs-intro-content,

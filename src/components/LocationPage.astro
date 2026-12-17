@@ -562,8 +562,8 @@ const icons: Record<string, string> = {
 
 <style>
     .dcrs-location-page {
-        --rule-on-paper: rgba(16, 32, 31, 0.12);
-        --rule-on-ink: rgba(251, 249, 244, 0.12);
+        --rule-on-paper: var(--brand-border, #D1D3D2);
+        --rule-on-ink: rgba(230, 230, 230, 0.2);
     }
 
     .dcrs-container {
@@ -583,18 +583,18 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-section--paper {
-        background-color: var(--paper, #E8E4D8);
-        color: var(--ink, #10201F);
+        background-color: var(--brand-surface, #E6E6E6);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-section--white {
-        background-color: var(--white, #FBF9F4);
-        color: var(--ink, #10201F);
+        background-color: var(--brand-white, #FFFFFF);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-section--ink {
-        background-color: var(--ink, #10201F);
-        color: var(--white, #FBF9F4);
+        background-color: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
     }
 
     .dcrs-breadcrumb {
@@ -610,28 +610,29 @@ const icons: Record<string, string> = {
         padding: 0;
         margin: 0;
         font-size: 0.85rem;
-        color: rgba(251, 249, 244, 0.65);
+        color: var(--brand-surface, #E6E6E6);
     }
 
     .dcrs-breadcrumb li:not(:last-child)::after {
         content: "/";
         margin-left: 0.5rem;
-        opacity: 0.4;
+        opacity: 0.55;
     }
 
     .dcrs-breadcrumb a {
-        color: rgba(251, 249, 244, 0.85);
+        color: var(--brand-white, #FFFFFF);
         text-decoration: none;
     }
 
     .dcrs-breadcrumb a:hover {
-        color: var(--brass, #D48E33);
+        color: var(--brand-surface, #E6E6E6);
+        text-decoration: underline;
     }
 
     .dcrs-hero-banner {
         position: relative;
-        background-color: var(--ink, #10201F);
-        color: var(--white, #FBF9F4);
+        background-color: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 4.5rem);
         overflow: hidden;
     }
@@ -639,8 +640,7 @@ const icons: Record<string, string> = {
     .dcrs-hero-banner__scrim {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 80% 20%, rgba(212, 142, 51, 0.14), transparent 50%),
-                    linear-gradient(135deg, rgba(16, 32, 31, 1) 0%, rgba(27, 48, 46, 0.9) 100%);
+        background: linear-gradient(135deg, var(--brand-accent-hover, #133338) 0%, var(--brand-accent, #1B464C) 100%);
         pointer-events: none;
     }
 
@@ -654,9 +654,9 @@ const icons: Record<string, string> = {
         display: inline-block;
         padding: 0.35rem 0.85rem;
         border-radius: 999px;
-        border: 1px solid rgba(212, 142, 51, 0.4);
-        background: rgba(212, 142, 51, 0.12);
-        color: var(--brass, #D48E33);
+        border: 1px solid rgba(230, 230, 230, 0.35);
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--brand-white, #FFFFFF);
         font-family: var(--font-mono, monospace);
         font-size: 0.72rem;
         letter-spacing: 0.08em;
@@ -669,14 +669,14 @@ const icons: Record<string, string> = {
         font-size: clamp(2rem, 4.5vw, 3.15rem);
         line-height: 1.18;
         margin: 0 0 1.25rem;
-        color: var(--white);
+        color: var(--brand-white, #FFFFFF);
         font-weight: 600;
     }
 
     .dcrs-hero-banner__lead {
         font-size: clamp(1rem, 1.8vw, 1.14rem);
         line-height: 1.65;
-        color: rgba(251, 249, 244, 0.88);
+        color: var(--brand-surface, #E6E6E6);
         margin: 0 0 2rem;
     }
 
@@ -687,8 +687,8 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-strip {
-        background-color: var(--ink-soft, #1B302E);
-        color: var(--white);
+        background-color: var(--brand-accent-hover, #133338);
+        color: var(--brand-white, #FFFFFF);
         border-top: 1px solid var(--rule-on-ink);
         border-bottom: 1px solid var(--rule-on-ink);
         padding: 1.25rem 0;
@@ -714,7 +714,7 @@ const icons: Record<string, string> = {
 
     .dcrs-strip__icon {
         display: inline-flex;
-        color: var(--brass);
+        color: var(--brand-white, #FFFFFF);
         flex-shrink: 0;
     }
 
@@ -726,13 +726,13 @@ const icons: Record<string, string> = {
     .dcrs-strip__item strong {
         display: block;
         font-size: 0.95rem;
-        color: var(--white);
+        color: var(--brand-white, #FFFFFF);
     }
 
     .dcrs-strip__item span {
         display: block;
         font-size: 0.8rem;
-        color: rgba(251, 249, 244, 0.72);
+        color: var(--brand-surface, #E6E6E6);
     }
 
     .dcrs-heading {
@@ -752,13 +752,13 @@ const icons: Record<string, string> = {
         font-size: 0.75rem;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--brass-deep, #9C6423);
+        color: var(--brand-accent, #1B464C);
         margin-bottom: 0.5rem;
         font-weight: 600;
     }
 
     .dcrs-kicker--brass {
-        color: var(--brass, #D48E33);
+        color: var(--brand-surface, #E6E6E6);
     }
 
     .dcrs-heading__title {
@@ -766,22 +766,22 @@ const icons: Record<string, string> = {
         font-size: clamp(1.8rem, 3.5vw, 2.55rem);
         line-height: 1.22;
         margin: 0 0 0.85rem;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-heading--light .dcrs-heading__title {
-        color: var(--white);
+        color: var(--brand-white, #FFFFFF);
     }
 
     .dcrs-heading__desc {
         font-size: 1.05rem;
         line-height: 1.65;
-        color: var(--steel, #354D4B);
+        color: var(--brand-tertiary, #4D4F4E);
         margin: 0;
     }
 
     .dcrs-heading--light .dcrs-heading__desc {
-        color: rgba(251, 249, 244, 0.75);
+        color: var(--brand-surface, #E6E6E6);
     }
 
     .dcrs-grid-2col {
@@ -808,26 +808,26 @@ const icons: Record<string, string> = {
         font-size: 1.08rem;
         line-height: 1.7;
         font-weight: 500;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
         margin: 0 0 1rem;
     }
 
     .dcrs-body-text {
         font-size: 0.98rem;
         line-height: 1.75;
-        color: var(--steel);
+        color: var(--brand-tertiary, #4D4F4E);
         margin: 0 0 1rem;
     }
 
     :global(.dcrs-inline-link) {
-        color: var(--brass-deep, #9C6423);
+        color: var(--brand-accent, #1B464C);
         font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 3px;
     }
 
     :global(.dcrs-inline-link:hover) {
-        color: var(--ink, #10201F);
+        color: var(--brand-accent-hover, #133338);
     }
 
     .dcrs-features-inline {
@@ -842,13 +842,13 @@ const icons: Record<string, string> = {
         align-items: flex-start;
         gap: 0.65rem;
         font-size: 0.95rem;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
         font-weight: 500;
     }
 
     .dcrs-check-icon {
         display: inline-flex;
-        color: var(--brass-deep);
+        color: var(--brand-accent, #1B464C);
         margin-top: 2px;
         flex-shrink: 0;
     }
@@ -868,9 +868,9 @@ const icons: Record<string, string> = {
         position: relative;
         border-radius: 12px;
         overflow: hidden;
-        border: 1px solid var(--rule-on-paper);
-        background: var(--ink);
-        box-shadow: 0 16px 40px rgba(16, 32, 31, 0.1);
+        border: 1px solid var(--brand-border, #D1D3D2);
+        background: var(--brand-accent, #1B464C);
+        box-shadow: 0 16px 40px rgba(14, 14, 14, 0.1);
     }
 
     .dcrs-intro-media__frame img {
@@ -893,7 +893,7 @@ const icons: Record<string, string> = {
         border-radius: 6px;
         text-decoration: none;
         cursor: pointer;
-        transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
     }
 
     .dcrs-btn :global(svg) {
@@ -902,55 +902,57 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-btn--solid {
-        background: var(--brass, #D48E33);
-        color: var(--ink, #10201F);
-        border: 1px solid var(--brass, #D48E33);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
+        border: 1.5px solid var(--brand-accent, #1B464C);
     }
 
     .dcrs-btn--solid:hover {
-        background: var(--brass-deep, #9C6423);
-        color: var(--white);
+        background: var(--brand-accent-hover, #133338);
+        border-color: var(--brand-accent-hover, #133338);
+        color: var(--brand-white, #FFFFFF);
         transform: translateY(-2px);
     }
 
     .dcrs-btn--wa {
-        background: #25d366;
-        color: #fff;
-        border: 1px solid #25d366;
+        background: var(--brand-white, #FFFFFF);
+        color: var(--brand-accent, #1B464C);
+        border: 1.5px solid var(--brand-accent, #1B464C);
     }
 
     .dcrs-btn--wa:hover {
-        background: #1fb857;
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         transform: translateY(-2px);
     }
 
     .dcrs-btn--ghost {
         background: transparent;
-        color: var(--white, #FBF9F4);
-        border: 1px solid rgba(251, 249, 244, 0.35);
+        color: var(--brand-white, #FFFFFF);
+        border: 1.5px solid rgba(230, 230, 230, 0.55);
     }
 
     .dcrs-btn--ghost:hover {
-        background: rgba(251, 249, 244, 0.1);
-        border-color: var(--brass, #D48E33);
+        background: rgba(255, 255, 255, 0.12);
+        border-color: var(--brand-white, #FFFFFF);
     }
 
     .dcrs-btn--outline-ink {
-        background: transparent;
-        color: var(--ink);
-        border: 1px solid var(--ink);
+        background: var(--brand-white, #FFFFFF);
+        color: var(--brand-accent, #1B464C);
+        border: 1.5px solid var(--brand-accent, #1B464C);
     }
 
     .dcrs-btn--outline-ink:hover {
-        background: var(--ink);
-        color: var(--white);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
     }
 
     .dcrs-btn-sm {
         display: inline-block;
         padding: 0.45rem 0.9rem;
-        background: var(--ink);
-        color: var(--white);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         font-size: 0.82rem;
         font-weight: 600;
         border-radius: 4px;
@@ -960,7 +962,7 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-btn-sm:hover {
-        background: var(--brass-deep);
+        background: var(--brand-accent-hover, #133338);
     }
 
     .dcrs-services-grid {
@@ -985,16 +987,16 @@ const icons: Record<string, string> = {
         display: flex;
         flex-direction: column;
         padding: 1.75rem;
-        background: var(--white);
-        border: 1px solid var(--rule-on-paper);
+        background: var(--brand-surface, #E6E6E6);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 10px;
         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .dcrs-service-card:hover {
         transform: translateY(-4px);
-        border-color: var(--brass);
-        box-shadow: 0 12px 28px rgba(16, 32, 31, 0.08);
+        border-color: var(--brand-accent, #1B464C);
+        box-shadow: 0 12px 28px rgba(14, 14, 14, 0.08);
     }
 
     .dcrs-service-card__top {
@@ -1011,8 +1013,9 @@ const icons: Record<string, string> = {
         width: 44px;
         height: 44px;
         border-radius: 8px;
-        background: var(--paper);
-        color: var(--brass-deep);
+        background: var(--brand-white, #FFFFFF);
+        color: var(--brand-accent, #1B464C);
+        border: 1px solid var(--brand-border, #D1D3D2);
     }
 
     .dcrs-service-card__icon :global(svg) {
@@ -1025,22 +1028,23 @@ const icons: Record<string, string> = {
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: var(--steel);
-        background: var(--paper);
+        color: var(--brand-accent, #1B464C);
+        background: var(--brand-accent-soft, #EBF1F2);
         padding: 0.25rem 0.5rem;
         border-radius: 4px;
+        font-weight: 600;
     }
 
     .dcrs-service-card__title {
         font-size: 1.1rem;
         margin: 0 0 0.65rem;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-service-card__desc {
         font-size: 0.88rem;
         line-height: 1.55;
-        color: var(--steel);
+        color: var(--brand-tertiary, #4D4F4E);
         margin: 0 0 1.25rem;
         flex-grow: 1;
     }
@@ -1051,12 +1055,12 @@ const icons: Record<string, string> = {
         gap: 0.35rem;
         font-size: 0.88rem;
         font-weight: 600;
-        color: var(--brass-deep);
+        color: var(--brand-accent, #1B464C);
         text-decoration: none;
     }
 
     .dcrs-service-card__link:hover {
-        color: var(--ink);
+        color: var(--brand-accent-hover, #133338);
     }
 
     .dcrs-service-card__link :global(svg) {
@@ -1081,7 +1085,7 @@ const icons: Record<string, string> = {
     .dcrs-location-bullets {
         margin: 0;
         padding-left: 1.25rem;
-        color: var(--steel);
+        color: var(--brand-tertiary, #4D4F4E);
         font-size: 0.95rem;
         line-height: 1.7;
     }
@@ -1091,7 +1095,7 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-location-bullets strong {
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-reality-stack {
@@ -1102,23 +1106,23 @@ const icons: Record<string, string> = {
 
     .dcrs-reality-card {
         padding: 1.25rem 1.4rem;
-        background: var(--white, #FBF9F4);
-        border: 1px solid var(--rule-on-paper);
-        border-left: 3px solid var(--brass, #D48E33);
+        background: var(--brand-white, #FFFFFF);
+        border: 1px solid var(--brand-border, #D1D3D2);
+        border-left: 3px solid var(--brand-accent, #1B464C);
         border-radius: 8px;
     }
 
     .dcrs-reality-card__title {
         font-size: 1rem;
         font-weight: 600;
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
         margin: 0 0 0.35rem;
     }
 
     .dcrs-reality-card__desc {
         font-size: 0.88rem;
         line-height: 1.55;
-        color: var(--steel, #354D4B);
+        color: var(--brand-tertiary, #4D4F4E);
         margin: 0;
     }
 
@@ -1146,8 +1150,8 @@ const icons: Record<string, string> = {
         flex-direction: column;
         justify-content: space-between;
         padding: 1.25rem 1.35rem;
-        background: var(--paper, #E8E4D8);
-        border: 1px solid var(--rule-on-paper);
+        background: var(--brand-surface, #E6E6E6);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 10px;
         text-decoration: none;
         transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1155,8 +1159,8 @@ const icons: Record<string, string> = {
 
     .dcrs-price-card:hover {
         transform: translateY(-2px);
-        border-color: var(--brass, #D48E33);
-        box-shadow: 0 8px 20px rgba(16, 32, 31, 0.06);
+        border-color: var(--brand-accent, #1B464C);
+        box-shadow: 0 8px 20px rgba(14, 14, 14, 0.06);
     }
 
     .dcrs-price-card__top {
@@ -1170,21 +1174,24 @@ const icons: Record<string, string> = {
     .dcrs-price-card__title {
         font-size: 1rem;
         font-weight: 600;
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
         margin: 0;
     }
 
     .dcrs-price-card__price {
         font-family: var(--font-mono, monospace);
-        font-size: 0.86rem;
+        font-size: 0.82rem;
         font-weight: 700;
-        color: var(--brass-deep, #9C6423);
+        color: var(--brand-accent, #1B464C);
+        background: var(--brand-accent-soft, #EBF1F2);
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
         white-space: nowrap;
     }
 
     .dcrs-price-card__note {
         font-size: 0.84rem;
-        color: var(--steel, #354D4B);
+        color: var(--brand-tertiary, #4D4F4E);
         margin: 0;
     }
 
@@ -1193,9 +1200,9 @@ const icons: Record<string, string> = {
         -webkit-overflow-scrolling: touch;
         width: 100%;
         border-radius: 8px;
-        border: 1px solid var(--rule-on-paper);
-        background: var(--white);
-        box-shadow: 0 6px 18px rgba(16, 32, 31, 0.04);
+        border: 1px solid var(--brand-border, #D1D3D2);
+        background: var(--brand-white, #FFFFFF);
+        box-shadow: 0 6px 18px rgba(14, 14, 14, 0.04);
     }
 
     .dcrs-price-table {
@@ -1207,17 +1214,18 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-price-table th {
-        background: var(--paper);
-        color: var(--ink);
+        background: var(--brand-surface, #E6E6E6);
+        color: var(--brand-text, #0E0E0E);
         padding: 0.95rem 1.25rem;
         font-weight: 600;
-        border-bottom: 1px solid var(--rule-on-paper);
+        border-bottom: 1px solid var(--brand-border, #D1D3D2);
     }
 
     .dcrs-price-table td {
         padding: 1rem 1.25rem;
-        border-bottom: 1px solid var(--rule-on-paper);
+        border-bottom: 1px solid var(--brand-border, #D1D3D2);
         vertical-align: middle;
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-price-table tr:last-child td {
@@ -1227,25 +1235,26 @@ const icons: Record<string, string> = {
     .dcrs-price-tag {
         font-family: var(--font-mono, monospace);
         font-weight: 600;
-        color: var(--brass-deep);
+        color: var(--brand-accent, #1B464C);
     }
 
     .dcrs-time-tag {
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
-        color: var(--steel);
+        color: var(--brand-tertiary, #4D4F4E);
         font-size: 0.88rem;
     }
 
     .dcrs-time-tag :global(svg) {
         width: 15px;
         height: 15px;
+        color: var(--brand-accent, #1B464C);
     }
 
     .dcrs-table-note {
         font-size: 0.85rem;
-        color: var(--steel);
+        color: var(--brand-tertiary, #4D4F4E);
         margin-top: 1rem;
         line-height: 1.6;
     }
@@ -1264,7 +1273,7 @@ const icons: Record<string, string> = {
 
     .dcrs-reason-card {
         padding: 2rem;
-        background: var(--ink-soft, #1B302E);
+        background: var(--brand-accent-hover, #133338);
         border: 1px solid var(--rule-on-ink);
         border-radius: 10px;
     }
@@ -1274,20 +1283,20 @@ const icons: Record<string, string> = {
         font-family: var(--font-mono, monospace);
         font-size: 0.85rem;
         font-weight: 700;
-        color: var(--brass);
+        color: var(--brand-white, #FFFFFF);
         margin-bottom: 0.75rem;
     }
 
     .dcrs-reason-card__title {
         font-size: 1.15rem;
-        color: var(--white);
+        color: var(--brand-white, #FFFFFF);
         margin: 0 0 0.65rem;
     }
 
     .dcrs-reason-card__desc {
         font-size: 0.92rem;
         line-height: 1.65;
-        color: rgba(251, 249, 244, 0.78);
+        color: var(--brand-surface, #E6E6E6);
         margin: 0;
     }
 
@@ -1311,8 +1320,8 @@ const icons: Record<string, string> = {
 
     .dcrs-step-card {
         padding: 1.75rem;
-        background: var(--paper);
-        border: 1px solid var(--rule-on-paper);
+        background: var(--brand-surface, #E6E6E6);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 10px;
     }
 
@@ -1323,8 +1332,8 @@ const icons: Record<string, string> = {
         width: 34px;
         height: 34px;
         border-radius: 50%;
-        background: var(--ink);
-        color: var(--brass);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         font-family: var(--font-mono, monospace);
         font-weight: 700;
         font-size: 0.9rem;
@@ -1334,13 +1343,13 @@ const icons: Record<string, string> = {
     .dcrs-step-card__title {
         font-size: 1.05rem;
         margin: 0 0 0.5rem;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-step-card__desc {
         font-size: 0.88rem;
         line-height: 1.6;
-        color: var(--steel);
+        color: var(--brand-tertiary, #4D4F4E);
         margin: 0;
     }
 
@@ -1351,8 +1360,8 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-faq-item {
-        background: var(--white);
-        border: 1px solid var(--rule-on-paper);
+        background: var(--brand-white, #FFFFFF);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 8px;
         overflow: hidden;
     }
@@ -1365,7 +1374,7 @@ const icons: Record<string, string> = {
         padding: 1.15rem 1.35rem;
         font-weight: 600;
         font-size: 1rem;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
         cursor: pointer;
         list-style: none;
     }
@@ -1376,7 +1385,7 @@ const icons: Record<string, string> = {
 
     .dcrs-faq-item__toggle {
         display: inline-flex;
-        color: var(--brass-deep);
+        color: var(--brand-accent, #1B464C);
         transition: transform 0.2s ease;
         flex-shrink: 0;
     }
@@ -1394,8 +1403,8 @@ const icons: Record<string, string> = {
         padding: 0 1.35rem 1.25rem;
         font-size: 0.93rem;
         line-height: 1.7;
-        color: var(--steel);
-        border-top: 1px solid var(--rule-on-paper);
+        color: var(--brand-tertiary, #4D4F4E);
+        border-top: 1px solid var(--brand-border, #D1D3D2);
     }
 
     .dcrs-faq-item__answer p {
@@ -1423,8 +1432,8 @@ const icons: Record<string, string> = {
     .dcrs-related-card {
         display: block;
         padding: 1.5rem;
-        background: var(--paper);
-        border: 1px solid var(--rule-on-paper);
+        background: var(--brand-surface, #E6E6E6);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 10px;
         text-decoration: none;
         transition: transform 0.2s ease, border-color 0.2s ease;
@@ -1432,12 +1441,12 @@ const icons: Record<string, string> = {
 
     .dcrs-related-card:hover {
         transform: translateY(-3px);
-        border-color: var(--brass);
+        border-color: var(--brand-accent, #1B464C);
     }
 
     .dcrs-related-card__icon {
         display: inline-flex;
-        color: var(--brass-deep);
+        color: var(--brand-accent, #1B464C);
         margin-bottom: 0.75rem;
     }
 
@@ -1448,13 +1457,13 @@ const icons: Record<string, string> = {
 
     .dcrs-related-card__title {
         font-size: 1rem;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
         margin: 0 0 0.35rem;
     }
 
     .dcrs-related-card__desc {
         font-size: 0.85rem;
-        color: var(--steel);
+        color: var(--brand-tertiary, #4D4F4E);
         margin: 0;
         line-height: 1.5;
     }
@@ -1482,8 +1491,8 @@ const icons: Record<string, string> = {
         align-items: center;
         gap: 0.85rem;
         padding: 1rem 1.2rem;
-        background: var(--white, #FBF9F4);
-        border: 1px solid var(--rule-on-paper);
+        background: var(--brand-white, #FFFFFF);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 10px;
         text-decoration: none;
         transition: transform 0.2s ease, border-color 0.2s ease;
@@ -1491,7 +1500,7 @@ const icons: Record<string, string> = {
 
     .dcrs-nearby-card:hover {
         transform: translateY(-2px);
-        border-color: var(--brass, #D48E33);
+        border-color: var(--brand-accent, #1B464C);
     }
 
     .dcrs-nearby-card__icon {
@@ -1501,8 +1510,8 @@ const icons: Record<string, string> = {
         width: 38px;
         height: 38px;
         border-radius: 8px;
-        background: var(--paper, #E8E4D8);
-        color: var(--brass-deep, #9C6423);
+        background: var(--brand-accent-soft, #EBF1F2);
+        color: var(--brand-accent, #1B464C);
         flex-shrink: 0;
     }
 
@@ -1514,19 +1523,19 @@ const icons: Record<string, string> = {
     .dcrs-nearby-card__title {
         display: block;
         font-size: 0.95rem;
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
         margin-bottom: 0.15rem;
     }
 
     .dcrs-nearby-card__meta {
         display: block;
         font-size: 0.8rem;
-        color: var(--steel, #354D4B);
+        color: var(--brand-tertiary, #4D4F4E);
     }
 
     .dcrs-cta-banner {
-        background: var(--ink);
-        color: var(--white);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         padding: clamp(3rem, 6vw, 4.5rem) 0;
         border-top: 1px solid var(--rule-on-ink);
     }
@@ -1551,7 +1560,7 @@ const icons: Record<string, string> = {
         font-size: 0.75rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--brass);
+        color: var(--brand-surface, #E6E6E6);
         font-weight: 600;
         margin-bottom: 0.5rem;
     }
@@ -1559,13 +1568,13 @@ const icons: Record<string, string> = {
     .dcrs-cta-banner__title {
         font-family: var(--font-display, serif);
         font-size: clamp(1.6rem, 3.8vw, 2.2rem);
-        color: var(--white);
+        color: var(--brand-white, #FFFFFF);
         margin: 0 0 0.5rem;
         line-height: 1.25;
     }
 
     .dcrs-cta-banner__sub {
-        color: rgba(251, 249, 244, 0.78);
+        color: var(--brand-surface, #E6E6E6);
         font-size: 0.98rem;
         margin: 0;
     }
@@ -1585,7 +1594,7 @@ const icons: Record<string, string> = {
         display: flex;
         gap: 0.5rem;
         padding: 0.6rem 0.75rem;
-        background: var(--ink);
+        background: var(--brand-accent, #1B464C);
         border-top: 1px solid var(--rule-on-ink);
         z-index: 99;
     }
@@ -1604,8 +1613,9 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-stickybar__btn--wa {
-        background: #25d366;
-        color: #fff;
+        background: transparent;
+        color: var(--brand-white, #FFFFFF);
+        border: 1.5px solid var(--brand-white, #FFFFFF);
     }
 
     @media (max-width: 540px) {

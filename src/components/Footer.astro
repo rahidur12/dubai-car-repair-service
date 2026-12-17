@@ -147,49 +147,41 @@ const icons: Record<string, string> = {
 
 <style>
     .dftr {
-        --ink: #10201F;
-        --ink-soft: #1B302E;
-        --paper: #E8E4D8;
-        --white: #FBF9F4;
-        --brass: #D48E33;
-        --brass-deep: #9C6423;
-        --steel: #354D4B;
-        --rule: rgba(251, 249, 244, 0.14);
+        --rule: rgba(230, 230, 230, 0.2);
         --font-display: "Fraunces", Georgia, serif;
         --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
         --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-        background: var(--ink);
-        color: rgba(251, 249, 244, 0.72);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-surface, #E6E6E6);
         font-family: var(--font-body);
     }
     .dftr * { box-sizing: border-box; }
     .dftr a { color: inherit; text-decoration: none; }
-    .dftr :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    .dftr :focus-visible { outline: 2px solid var(--brand-white, #FFFFFF); outline-offset: 2px; }
 
     .dftr-container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
 
-    .dftr-top { padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 3.5rem); border-top: 3px solid var(--brass); }
+    .dftr-top { padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 3.5rem); border-top: 3px solid var(--brand-accent-hover, #133338); }
 
     .dftr-grid { display: grid; gap: 2.75rem; grid-template-columns: 1fr; }
 
     .dftr-heading {
-        font-family: var(--font-display); font-weight: 600; color: var(--white);
+        font-family: var(--font-display); font-weight: 600; color: var(--brand-white, #FFFFFF);
         font-size: 1.15rem; margin: 0 0 1.35rem; position: relative; padding-bottom: 0.75rem;
     }
     .dftr-heading::after {
-        content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 2px; background: var(--brass);
+        content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 2px; background: var(--brand-surface, #E6E6E6);
     }
 
     /* Icons ------------------------------------------------------------ */
-    .dftr-icon { display: inline-flex; width: 17px; height: 17px; flex-shrink: 0; color: var(--brass); }
+    .dftr-icon { display: inline-flex; width: 17px; height: 17px; flex-shrink: 0; color: var(--brand-white, #FFFFFF); }
     .dftr-icon svg { width: 100%; height: 100%; display: block; }
-    .dftr-icon--chevron { width: 12px; height: 12px; transition: transform 0.15s ease; }
+    .dftr-icon--chevron { width: 12px; height: 12px; transition: transform 0.15s ease; color: var(--brand-surface, #E6E6E6); }
 
     /* Map ------------------------------------------------------------ */
     .dftr-map__frame {
         border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
-        filter: grayscale(0.35) contrast(1.05);
     }
     .dftr-map__frame iframe { display: block; }
 
@@ -197,42 +189,44 @@ const icons: Record<string, string> = {
     .dftr-contact { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 1rem; }
     .dftr-contact li {
         display: flex; align-items: flex-start; gap: 0.75rem;
-        font-size: 0.92rem; line-height: 1.5;
+        font-size: 0.92rem; line-height: 1.5; color: var(--brand-surface, #E6E6E6);
     }
-    .dftr-contact li a { display: flex; align-items: flex-start; gap: 0.75rem; }
-    .dftr-contact li a:hover { color: var(--white); }
+    .dftr-contact li a { display: flex; align-items: flex-start; gap: 0.75rem; color: var(--brand-white, #FFFFFF); }
+    .dftr-contact li a:hover { color: var(--brand-surface, #E6E6E6); text-decoration: underline; text-underline-offset: 3px; }
 
     .dftr-socials { display: flex; gap: 0.6rem; }
     .dftr-social {
         display: inline-flex; align-items: center; justify-content: center;
         width: 38px; height: 38px; border-radius: 50%;
-        border: 1px solid rgba(251,249,244,0.3);
-        color: var(--white);
+        border: 1px solid var(--rule);
+        color: var(--brand-white, #FFFFFF);
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .dftr-social svg { width: 16px; height: 16px; }
-    .dftr-social:hover { background: var(--brass); border-color: var(--brass); color: var(--ink); }
+    .dftr-social:hover { background: var(--brand-white, #FFFFFF); border-color: var(--brand-white, #FFFFFF); color: var(--brand-accent, #1B464C); }
 
     /* Service & Location links ------------------------------------------- */
     .dftr-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
     .dftr-links a {
         display: inline-flex; align-items: center; gap: 0.55rem;
-        font-size: 0.9rem; transition: color 0.15s ease, padding-left 0.15s ease;
+        font-size: 0.9rem; color: var(--brand-white, #FFFFFF);
+        transition: color 0.15s ease, padding-left 0.15s ease;
     }
-    .dftr-links a:hover { color: var(--white); padding-left: 0.15rem; }
-    .dftr-links a:hover .dftr-icon--chevron { transform: translateX(2px); color: var(--brass); }
+    .dftr-links a:hover { color: var(--brand-surface, #E6E6E6); padding-left: 0.15rem; }
+    .dftr-links a:hover .dftr-icon--chevron { transform: translateX(2px); color: var(--brand-white, #FFFFFF); }
 
     /* Bottom bar ------------------------------------------------------------ */
-    .dftr-bottom { border-top: 1px solid var(--rule); background: var(--ink-soft); }
+    .dftr-bottom { border-top: 1px solid var(--rule); background: var(--brand-accent-hover, #133338); }
     .dftr-bottom__inner {
         display: flex; flex-direction: column; gap: 0.6rem;
         align-items: center; text-align: center;
         padding: 1.25rem 1.25rem; font-size: 0.8rem;
         font-family: var(--font-mono);
     }
-    .dftr-bottom__text { margin: 0; color: rgba(251,249,244,0.55); }
-    .dftr-bottom__links { display: flex; align-items: center; gap: 0.5rem; color: rgba(251,249,244,0.55); }
-    .dftr-bottom__links a:hover { color: var(--brass); }
-    .dftr-bottom__dot { opacity: 0.5; }
+    .dftr-bottom__text { margin: 0; color: var(--brand-surface, #E6E6E6); }
+    .dftr-bottom__links { display: flex; align-items: center; gap: 0.5rem; color: var(--brand-surface, #E6E6E6); }
+    .dftr-bottom__links a:hover { color: var(--brand-white, #FFFFFF); text-decoration: underline; text-underline-offset: 3px; }
+    .dftr-bottom__dot { opacity: 0.6; }
 
     /* --------------------------------------------------------------------
        Breakpoints

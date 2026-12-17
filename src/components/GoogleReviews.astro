@@ -116,20 +116,20 @@ const sectionBgClass =
 <style>
     .dcrs-gr-section {
         padding: clamp(3rem, 6vw, 4.75rem) 0;
-        color: var(--ink, #10201F);
-        border-top: 1px solid rgba(16, 32, 31, 0.08);
+        color: var(--brand-text, #0E0E0E);
+        border-top: 1px solid var(--brand-border, #D1D3D2);
     }
 
     .dcrs-gr-section--paper {
-        background-color: var(--paper, #E8E4D8);
+        background-color: var(--brand-surface, #E6E6E6);
     }
 
     .dcrs-gr-section--white {
-        background-color: var(--white, #FBF9F4);
+        background-color: var(--brand-white, #FFFFFF);
     }
 
     .dcrs-gr-section--tint {
-        background-color: #F3EFE4;
+        background-color: var(--brand-accent-soft, #EBF1F2);
     }
 
     .dcrs-gr-container {
@@ -171,8 +171,8 @@ const sectionBgClass =
         width: 30px;
         height: 30px;
         border-radius: 50%;
-        background: #fff;
-        border: 1px solid rgba(16, 32, 31, 0.12);
+        background: var(--brand-white, #FFFFFF);
+        border: 1px solid var(--brand-border, #D1D3D2);
         flex-shrink: 0;
     }
 
@@ -180,20 +180,20 @@ const sectionBgClass =
         font-family: var(--font-mono, monospace);
         font-weight: 700;
         font-size: 1rem;
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-gr-stars {
         display: inline-flex;
         align-items: center;
         gap: 2px;
-        color: #E09128;
+        color: var(--brand-gold, #F59E0B);
     }
 
     .dcrs-gr-count {
         font-size: 0.88rem;
         font-weight: 600;
-        color: var(--brass-deep, #9C6423);
+        color: var(--brand-tertiary, #4D4F4E);
     }
 
     .dcrs-gr-title {
@@ -201,7 +201,7 @@ const sectionBgClass =
         font-size: clamp(1.65rem, 3.2vw, 2.35rem);
         line-height: 1.2;
         margin: 0;
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-gr-cta {
@@ -210,9 +210,9 @@ const sectionBgClass =
         gap: 0.5rem;
         padding: 0.75rem 1.25rem;
         border-radius: 6px;
-        border: 1px solid var(--ink, #10201F);
-        background: transparent;
-        color: var(--ink, #10201F);
+        border: 1.5px solid var(--brand-accent, #1B464C);
+        background: var(--brand-white, #FFFFFF);
+        color: var(--brand-accent, #1B464C);
         font-size: 0.9rem;
         font-weight: 600;
         text-decoration: none;
@@ -221,8 +221,8 @@ const sectionBgClass =
     }
 
     .dcrs-gr-cta:hover {
-        background: var(--ink, #10201F);
-        color: var(--white, #FBF9F4);
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         transform: translateY(-1px);
     }
 
@@ -256,10 +256,10 @@ const sectionBgClass =
         flex-direction: column;
         justify-content: space-between;
         padding: 1.5rem;
-        background: #FFFFFF;
-        border: 1px solid rgba(16, 32, 31, 0.12);
+        background: var(--brand-white, #FFFFFF);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 10px;
-        box-shadow: 0 6px 18px rgba(16, 32, 31, 0.04);
+        box-shadow: 0 6px 18px rgba(14, 14, 14, 0.04);
     }
 
     .dcrs-gr-card__top {
@@ -276,7 +276,7 @@ const sectionBgClass =
     }
 
     .dcrs-gr-card__stars {
-        color: #E09128;
+        color: var(--brand-gold, #F59E0B);
         font-size: 0.95rem;
         letter-spacing: 0.06em;
         line-height: 1;
@@ -286,8 +286,8 @@ const sectionBgClass =
         font-family: var(--font-mono, monospace);
         font-size: 0.72rem;
         font-weight: 600;
-        color: var(--steel, #354D4B);
-        background: var(--paper, #E8E4D8);
+        color: var(--brand-accent, #1B464C);
+        background: var(--brand-accent-soft, #EBF1F2);
         padding: 0.25rem 0.6rem;
         border-radius: 999px;
     }
@@ -301,20 +301,20 @@ const sectionBgClass =
 
     .dcrs-gr-card__name {
         font-size: 0.98rem;
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .dcrs-gr-card__badge {
         font-size: 0.75rem;
-        color: var(--steel, #354D4B);
+        color: var(--brand-tertiary, #4D4F4E);
     }
 
     .dcrs-gr-card__badge--guide {
         padding: 0.16rem 0.55rem;
         border-radius: 999px;
-        background: rgba(212, 142, 51, 0.14);
-        border: 1px solid rgba(212, 142, 51, 0.4);
-        color: var(--brass-deep, #9C6423);
+        background: var(--brand-accent-soft, #EBF1F2);
+        border: 1px solid var(--brand-border, #D1D3D2);
+        color: var(--brand-accent, #1B464C);
         font-weight: 600;
     }
 
@@ -322,7 +322,7 @@ const sectionBgClass =
         margin: 0 0 1.15rem;
         font-size: 0.93rem;
         line-height: 1.68;
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
         flex-grow: 1;
     }
 
@@ -331,9 +331,9 @@ const sectionBgClass =
         align-items: center;
         gap: 0.45rem;
         padding-top: 0.85rem;
-        border-top: 1px solid rgba(16, 32, 31, 0.08);
+        border-top: 1px solid var(--brand-border, #D1D3D2);
         font-size: 0.78rem;
         font-weight: 500;
-        color: var(--steel, #354D4B);
+        color: var(--brand-tertiary, #4D4F4E);
     }
 </style>

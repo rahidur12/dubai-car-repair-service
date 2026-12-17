@@ -136,20 +136,12 @@ const lastUpdated = "November 2, 2026";
 
 <style>
     .legal-page {
-        --ink: #10201F;
-        --ink-soft: #1B302E;
-        --paper: #E8E4D8;
-        --paper-light: #F4F1EA;
-        --white: #FFFFFF;
-        --brass: #D48E33;
-        --brass-deep: #9C6423;
-        --steel: #354D4B;
-        --line: rgba(16, 32, 31, 0.12);
+        --line: var(--brand-border, #D1D3D2);
         --font-serif: "Fraunces", Georgia, serif;
         --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
         --font-mono: "IBM Plex Mono", monospace;
-        background: var(--paper-light);
-        color: var(--ink);
+        background: var(--brand-surface, #E6E6E6);
+        color: var(--brand-text, #0E0E0E);
         font-family: var(--font-sans);
         padding-bottom: 5rem;
     }
@@ -161,10 +153,10 @@ const lastUpdated = "November 2, 2026";
     }
 
     .legal-header {
-        background: var(--ink);
-        color: #FBF9F4;
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         padding: 3.5rem 0 3rem;
-        border-bottom: 3px solid var(--brass);
+        border-bottom: 3px solid var(--brand-accent-hover, #133338);
     }
 
     .legal-breadcrumb ol {
@@ -178,18 +170,18 @@ const lastUpdated = "November 2, 2026";
     }
 
     .legal-breadcrumb a {
-        color: rgba(251, 249, 244, 0.7);
+        color: var(--brand-surface, #E6E6E6);
         text-decoration: none;
     }
 
     .legal-breadcrumb li + li::before {
         content: "/";
         margin-right: 0.5rem;
-        color: rgba(251, 249, 244, 0.4);
+        color: rgba(230, 230, 230, 0.55);
     }
 
     .legal-breadcrumb [aria-current="page"] {
-        color: var(--brass);
+        color: var(--brand-white, #FFFFFF);
     }
 
     .legal-badge {
@@ -198,9 +190,9 @@ const lastUpdated = "November 2, 2026";
         font-size: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        background: rgba(193, 128, 46, 0.2);
-        color: var(--brass);
-        border: 1px solid var(--brass);
+        background: rgba(255, 255, 255, 0.14);
+        color: var(--brand-white, #FFFFFF);
+        border: 1px solid rgba(230, 230, 230, 0.4);
         padding: 0.25rem 0.75rem;
         border-radius: 4px;
         margin-bottom: 1rem;
@@ -211,13 +203,13 @@ const lastUpdated = "November 2, 2026";
         font-size: 2.75rem;
         line-height: 1.15;
         margin: 0 0 0.75rem 0;
-        color: #FBF9F4;
+        color: var(--brand-white, #FFFFFF);
     }
 
     .legal-subtitle {
         font-family: var(--font-mono);
         font-size: 0.85rem;
-        color: rgba(251, 249, 244, 0.65);
+        color: var(--brand-surface, #E6E6E6);
         margin: 0;
     }
 
@@ -238,17 +230,17 @@ const lastUpdated = "November 2, 2026";
     }
 
     .legal-content {
-        background: var(--white);
+        background: var(--brand-white, #FFFFFF);
         padding: 2.5rem 2rem;
         border-radius: 8px;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 4px 14px rgba(14, 14, 14, 0.04);
         border: 1px solid var(--line);
         line-height: 1.7;
     }
 
     .legal-lead {
         font-size: 1.1rem;
-        color: var(--ink-soft);
+        color: var(--brand-text, #0E0E0E);
         font-weight: 500;
         margin-bottom: 2rem;
         border-bottom: 1px solid var(--line);
@@ -258,14 +250,14 @@ const lastUpdated = "November 2, 2026";
     .legal-content h2 {
         font-family: var(--font-serif);
         font-size: 1.5rem;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
         margin: 2.25rem 0 1rem;
         padding-top: 0.5rem;
     }
 
     .legal-content p, .legal-content li {
         font-size: 0.95rem;
-        color: #334443;
+        color: var(--brand-tertiary, #4D4F4E);
     }
 
     .legal-content ul {
@@ -278,13 +270,13 @@ const lastUpdated = "November 2, 2026";
     }
 
     .legal-content a {
-        color: var(--brass-deep);
+        color: var(--brand-accent, #1B464C);
         text-decoration: underline;
     }
 
     .legal-card {
-        background: var(--paper-light);
-        border-left: 4px solid var(--brass);
+        background: var(--brand-accent-soft, #EBF1F2);
+        border-left: 4px solid var(--brand-accent, #1B464C);
         padding: 1.25rem 1.5rem;
         border-radius: 4px;
         margin-top: 1.5rem;
@@ -293,6 +285,7 @@ const lastUpdated = "November 2, 2026";
     .legal-card p {
         margin: 0.35rem 0;
         font-size: 0.9rem;
+        color: var(--brand-text, #0E0E0E);
     }
 
     /* Sidebar */
@@ -303,7 +296,7 @@ const lastUpdated = "November 2, 2026";
     }
 
     .legal-sidebar__box {
-        background: var(--white);
+        background: var(--brand-white, #FFFFFF);
         padding: 1.75rem;
         border-radius: 8px;
         border: 1px solid var(--line);
@@ -313,7 +306,7 @@ const lastUpdated = "November 2, 2026";
         font-family: var(--font-serif);
         font-size: 1.2rem;
         margin: 0 0 1rem;
-        color: var(--ink);
+        color: var(--brand-text, #0E0E0E);
     }
 
     .legal-sidebar__links {
@@ -328,7 +321,7 @@ const lastUpdated = "November 2, 2026";
     .legal-sidebar__links a {
         display: block;
         padding: 0.5rem 0.75rem;
-        color: var(--steel);
+        color: var(--brand-tertiary, #4D4F4E);
         text-decoration: none;
         border-radius: 4px;
         font-size: 0.9rem;
@@ -337,14 +330,14 @@ const lastUpdated = "November 2, 2026";
 
     .legal-sidebar__links a:hover,
     .legal-sidebar__links a.active {
-        background: var(--paper-light);
-        color: var(--brass-deep);
+        background: var(--brand-accent-soft, #EBF1F2);
+        color: var(--brand-accent, #1B464C);
         font-weight: 600;
     }
 
     .legal-sidebar__cta {
-        background: var(--ink);
-        color: #FBF9F4;
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
         padding: 1.75rem;
         border-radius: 8px;
     }
@@ -353,11 +346,12 @@ const lastUpdated = "November 2, 2026";
         font-family: var(--font-serif);
         font-size: 1.2rem;
         margin: 0 0 0.5rem;
+        color: var(--brand-white, #FFFFFF);
     }
 
     .legal-sidebar__cta p {
         font-size: 0.85rem;
-        color: rgba(251, 249, 244, 0.75);
+        color: var(--brand-surface, #E6E6E6);
         margin: 0 0 1.25rem;
         line-height: 1.5;
     }
@@ -365,8 +359,8 @@ const lastUpdated = "November 2, 2026";
     .legal-btn {
         display: block;
         text-align: center;
-        background: var(--brass);
-        color: var(--ink);
+        background: var(--brand-white, #FFFFFF);
+        color: var(--brand-accent, #1B464C);
         padding: 0.75rem 1rem;
         border-radius: 4px;
         font-weight: 700;
@@ -377,7 +371,8 @@ const lastUpdated = "November 2, 2026";
     }
 
     .legal-btn:hover {
-        background: #D89438;
+        background: var(--brand-accent-soft, #EBF1F2);
+        color: var(--brand-accent-hover, #133338);
     }
 </style>
 

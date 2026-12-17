@@ -136,8 +136,8 @@ const icons: Record<string, string> = {
 
 <style>
     .dcrs-resources-page {
-        color: var(--ink, #10201F);
-        background-color: var(--chalk, #FAF8F5);
+        color: var(--brand-text, #0E0E0E);
+        background-color: var(--brand-surface, #E6E6E6);
     }
     .dcrs-container {
         max-width: 1240px;
@@ -146,8 +146,8 @@ const icons: Record<string, string> = {
     }
     .dcrs-hero-banner {
         position: relative;
-        background: linear-gradient(135deg, #001516 0%, #002a2a 100%);
-        color: #fff;
+        background: linear-gradient(135deg, var(--brand-accent-hover, #133338) 0%, var(--brand-accent, #1B464C) 100%);
+        color: var(--brand-white, #FFFFFF);
         min-height: 480px;
         display: flex;
         align-items: center;
@@ -163,18 +163,18 @@ const icons: Record<string, string> = {
         justify-content: center;
         gap: 0.5rem;
         font-size: 0.85rem;
-        color: rgba(255,255,255,0.6);
+        color: var(--brand-surface, #E6E6E6);
     }
-    .dcrs-breadcrumb a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    .dcrs-breadcrumb a { color: var(--brand-white, #FFFFFF); text-decoration: none; }
     .dcrs-breadcrumb li:not(:last-child)::after { content: "/"; margin-left: 0.5rem; }
-    .dcrs-breadcrumb li[aria-current="page"] { color: #fff; }
+    .dcrs-breadcrumb li[aria-current="page"] { color: var(--brand-surface, #E6E6E6); }
     .dcrs-badge {
         display: inline-block;
         padding: 0.35rem 1rem;
-        background: rgba(193, 128, 46, 0.15);
-        border: 1px solid rgba(193, 128, 46, 0.4);
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(230, 230, 230, 0.4);
         border-radius: 9999px;
-        color: var(--brass-light, #E3A354);
+        color: var(--brand-white, #FFFFFF);
         font-size: 0.8rem;
         font-weight: 600;
         letter-spacing: 0.08em;
@@ -182,15 +182,15 @@ const icons: Record<string, string> = {
         margin-bottom: 1.25rem;
     }
     .dcrs-hero-banner__title {
-        font-family: 'Cinzel', serif;
+        font-family: var(--font-display, serif);
         font-size: clamp(1.85rem, 4vw, 2.85rem);
-        color: #fff;
+        color: var(--brand-white, #FFFFFF);
         margin: 0 0 1.25rem;
         line-height: 1.25;
     }
     .dcrs-hero-banner__lead {
         font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-        color: rgba(255,255,255,0.85);
+        color: var(--brand-surface, #E6E6E6);
         line-height: 1.7;
         margin: 0 auto 2rem;
         max-width: 680px;
@@ -214,8 +214,9 @@ const icons: Record<string, string> = {
         transition: all 0.2s;
     }
     .dcrs-btn :global(svg) { width: 18px; height: 18px; }
-    .dcrs-btn--solid { background: var(--brass, #D48E33); color: var(--ink, #10201F) !important; }
-    .dcrs-btn--wa { background: #25d366; color: #fff !important; }
+    .dcrs-btn--solid { background: var(--brand-white, #FFFFFF); color: var(--brand-accent, #1B464C) !important; border: 1.5px solid var(--brand-white, #FFFFFF); }
+    .dcrs-btn--wa { background: transparent; color: var(--brand-white, #FFFFFF) !important; border: 1.5px solid var(--brand-white, #FFFFFF); }
+    .dcrs-btn--wa:hover { background: var(--brand-white, #FFFFFF); color: var(--brand-accent, #1B464C) !important; }
 
     .dcrs-section { padding: clamp(3rem, 6vw, 4.5rem) 0; }
     .dcrs-kicker {
@@ -224,20 +225,21 @@ const icons: Record<string, string> = {
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--brass, #D48E33);
-        border: 1px solid rgba(193, 128, 46, 0.35);
+        color: var(--brand-accent, #1B464C);
+        background: var(--brand-accent-soft, #EBF1F2);
+        border: 1px solid var(--brand-border, #D1D3D2);
         padding: 0.25rem 0.75rem;
         border-radius: 4px;
         margin-bottom: 0.8rem;
     }
     .dcrs-heading--center { text-align: center; max-width: 680px; margin: 0 auto 3rem; }
     .dcrs-heading__title {
-        font-family: 'Cinzel', serif;
+        font-family: var(--font-display, serif);
         font-size: clamp(1.6rem, 3.2vw, 2.25rem);
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
         margin: 0 0 0.75rem;
     }
-    .dcrs-heading__sub { color: #666; font-size: 0.95rem; margin: 0; }
+    .dcrs-heading__sub { color: var(--brand-tertiary, #4D4F4E); font-size: 0.95rem; margin: 0; }
 
     .dcrs-guides-grid {
         display: grid;
@@ -247,26 +249,26 @@ const icons: Record<string, string> = {
     }
 
     .dcrs-article-card {
-        background: #fff;
-        border: 1px solid #e4e8ec;
+        background: var(--brand-white, #FFFFFF);
+        border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 10px;
         padding: 1.6rem;
         display: flex;
         flex-direction: column;
         transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        box-shadow: 0 4px 12px rgba(14, 14, 14, 0.04);
     }
     .dcrs-article-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(0,0,0,0.08);
-        border-color: var(--brass, #D48E33);
+        box-shadow: 0 10px 24px rgba(14, 14, 14, 0.08);
+        border-color: var(--brand-accent, #1B464C);
     }
     .dcrs-article-card__img-wrap {
         display: block;
         margin: -1.6rem -1.6rem 1.25rem;
         overflow: hidden;
         border-radius: 10px 10px 0 0;
-        border-bottom: 1px solid #eceff2;
+        border-bottom: 1px solid var(--brand-border, #D1D3D2);
     }
     .dcrs-article-card__img-wrap img {
         display: block;
@@ -284,7 +286,7 @@ const icons: Record<string, string> = {
         text-decoration: none;
     }
     .dcrs-article-card__title-link:hover {
-        color: var(--brass-deep, #9a6016);
+        color: var(--brand-accent, #1B464C);
     }
     .dcrs-article-card__meta {
         display: flex;
@@ -297,22 +299,22 @@ const icons: Record<string, string> = {
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: var(--brass, #D48E33);
+        color: var(--brand-accent, #1B464C);
     }
     .dcrs-article-card__read {
         font-size: 0.75rem;
-        color: #888;
+        color: var(--brand-tertiary, #4D4F4E);
     }
     .dcrs-article-card__title {
         font-size: 1.05rem;
         font-weight: 700;
-        color: var(--ink, #10201F);
+        color: var(--brand-text, #0E0E0E);
         margin: 0 0 0.75rem;
         line-height: 1.38;
     }
     .dcrs-article-card__desc {
         font-size: 0.88rem;
-        color: #555;
+        color: var(--brand-tertiary, #4D4F4E);
         line-height: 1.65;
         margin: 0 0 1.25rem;
         flex-grow: 1;
@@ -321,26 +323,26 @@ const icons: Record<string, string> = {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-top: 1px solid #f0f2f4;
+        border-top: 1px solid var(--brand-border, #D1D3D2);
         padding-top: 0.85rem;
         font-size: 0.82rem;
     }
-    .dcrs-article-card__date { color: #888; }
+    .dcrs-article-card__date { color: var(--brand-tertiary, #4D4F4E); }
     .dcrs-article-card__link {
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
         font-weight: 600;
-        color: var(--brass, #D48E33);
+        color: var(--brand-accent, #1B464C);
         text-decoration: none;
     }
     .dcrs-article-card__link :global(svg) { width: 13px; height: 13px; }
-    .dcrs-article-card__link:hover { text-decoration: underline; }
+    .dcrs-article-card__link:hover { color: var(--brand-accent-hover, #133338); text-decoration: underline; }
 
     .dcrs-cta-banner {
-        background: linear-gradient(135deg, #001516 0%, #002a2a 100%);
+        background: linear-gradient(135deg, var(--brand-accent-hover, #133338) 0%, var(--brand-accent, #1B464C) 100%);
         padding: clamp(3rem, 6vw, 4.5rem) 0;
-        color: #fff;
+        color: var(--brand-white, #FFFFFF);
     }
     .dcrs-cta-banner__inner {
         display: flex;
@@ -357,12 +359,12 @@ const icons: Record<string, string> = {
         }
     }
     .dcrs-cta-banner__title {
-        font-family: 'Cinzel', serif;
+        font-family: var(--font-display, serif);
         font-size: clamp(1.4rem, 2.8vw, 2rem);
-        color: #fff;
+        color: var(--brand-white, #FFFFFF);
         margin: 0 0 0.5rem;
     }
-    .dcrs-cta-banner__sub { color: rgba(255,255,255,0.7); margin: 0; font-size: 0.95rem; }
+    .dcrs-cta-banner__sub { color: var(--brand-surface, #E6E6E6); margin: 0; font-size: 0.95rem; }
     .dcrs-cta-banner__actions { display: flex; gap: 1rem; flex-wrap: wrap; }
 </style>
 

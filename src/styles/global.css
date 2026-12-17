@@ -1,18 +1,30 @@
 :root {
-    /* Core palette — matches Header / Footer / Home components */
-    --ink: #10201F;
-    --ink-soft: #1B302E;
-    --paper: #E8E4D8;
-    --paper-alt: #DFDACB;
-    --white: #FBF9F4;
-    --brass: #D48E33;
-    --brass-deep: #A36418;
-    --steel: #354745;
+    /* Official Logo Palette */
+    --brand-surface: #E6E6E6;        /* Primary light gray surface */
+    --brand-accent: #1B464C;         /* Secondary deep teal (main brand & CTA color) */
+    --brand-accent-hover: #133338;   /* Darker teal for hover/active states */
+    --brand-accent-soft: #EBF1F2;    /* Subtle teal tint for light highlights/pills */
+    --brand-tertiary: #4D4F4E;       /* Charcoal gray for secondary text & borders */
+    --brand-text: #0E0E0E;           /* Near-black for headings & primary text */
+    --brand-white: #FFFFFF;          /* Pure white for cards & text on dark surfaces */
+    --brand-border: #D1D3D2;         /* Clean neutral border */
+    --brand-gold: #F59E0B;           /* Classic gold for Google star ratings */
+
+    /* Semantic Theme Aliases */
+    --ink: var(--brand-text);
+    --ink-dark: var(--brand-accent);
+    --ink-soft: var(--brand-accent-hover);
+    --paper: var(--brand-surface);
+    --paper-alt: var(--brand-border);
+    --white: var(--brand-white);
+    --brass: var(--brand-accent);
+    --brass-deep: var(--brand-accent-hover);
+    --steel: var(--brand-tertiary);
 
     /* Legacy aliases kept so older markup referencing these still resolves */
-    --main-color: var(--white);
-    --secondary-color: var(--ink);
-    --text-color: var(--ink);
+    --main-color: var(--brand-white);
+    --secondary-color: var(--brand-accent);
+    --text-color: var(--brand-text);
 
     /* Fonts — same trio used across Header / Footer / Home */
     --font-display: 'Fraunces', Georgia, serif;
@@ -32,8 +44,8 @@ html, body {
     overflow-x: clip;
     margin: 0;
     padding: 0;
-    background-color: var(--main-color);
-    color: var(--text-color);
+    background-color: var(--brand-white);
+    color: var(--brand-text);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
 }
@@ -56,11 +68,11 @@ a {
 }
 
 ::selection {
-    background: var(--brass);
-    color: var(--ink);
+    background: var(--brand-accent);
+    color: var(--brand-white);
 }
 
-/* Service Pages Standard Buttons (Car Battery Replacement standard) */
+/* Standard CTA Buttons */
 .dcrs-btn {
     display: inline-flex;
     align-items: center;
@@ -71,7 +83,7 @@ a {
     font-size: 0.95rem;
     padding: 0.85rem 1.4rem;
     border-radius: 4px;
-    border: 1px solid transparent;
+    border: 1.5px solid transparent;
     text-decoration: none;
     line-height: 1;
     cursor: pointer;
@@ -87,30 +99,79 @@ a {
 }
 
 .dcrs-btn--solid {
-    background-color: #d88f28 !important;
-    color: #040908 !important;
-    font-weight: 700 !important;
+    background-color: var(--brand-accent) !important;
+    color: var(--brand-white) !important;
+    border: 1.5px solid var(--brand-accent) !important;
+    font-weight: 600 !important;
 }
 
 .dcrs-btn--solid:hover {
-    background-color: var(--brass-deep, #9C6423);
-    color: #fff;
+    background-color: var(--brand-accent-hover) !important;
+    border-color: var(--brand-accent-hover) !important;
+    color: var(--brand-white) !important;
 }
 
 .dcrs-btn--wa {
-    background-color: #25d366;
-    color: #fff;
+    background-color: var(--brand-white);
+    color: var(--brand-accent);
+    border: 1.5px solid var(--brand-accent);
 }
 
 .dcrs-btn--wa:hover {
-    background-color: #1ebc59;
+    background-color: var(--brand-accent);
+    color: var(--brand-white);
+    border-color: var(--brand-accent);
 }
 
-/* Service Pages Standard Hero Banner (Car Maintenance Dubai standard) */
+/* High-contrast CTA treatment inside dark teal (#1B464C) surfaces */
+.dcrs-hero .dcrs-btn--solid,
+.dcrs-hero-banner .dcrs-btn--solid,
+.dcrs-cta-banner .dcrs-btn--solid,
+.dcrs-band--dark .dcrs-btn--solid,
+.dcrs-section--ink .dcrs-btn--solid,
+.dcrs-stickybar .dcrs-btn--solid {
+    background-color: var(--brand-white) !important;
+    color: var(--brand-accent) !important;
+    border-color: var(--brand-white) !important;
+}
+
+.dcrs-hero .dcrs-btn--solid:hover,
+.dcrs-hero-banner .dcrs-btn--solid:hover,
+.dcrs-cta-banner .dcrs-btn--solid:hover,
+.dcrs-band--dark .dcrs-btn--solid:hover,
+.dcrs-section--ink .dcrs-btn--solid:hover,
+.dcrs-stickybar .dcrs-btn--solid:hover {
+    background-color: var(--brand-accent-soft) !important;
+    color: var(--brand-accent-hover) !important;
+    border-color: var(--brand-accent-soft) !important;
+}
+
+.dcrs-hero .dcrs-btn--wa,
+.dcrs-hero-banner .dcrs-btn--wa,
+.dcrs-cta-banner .dcrs-btn--wa,
+.dcrs-band--dark .dcrs-btn--wa,
+.dcrs-section--ink .dcrs-btn--wa,
+.dcrs-stickybar .dcrs-btn--wa {
+    background-color: transparent;
+    color: var(--brand-white);
+    border: 1.5px solid var(--brand-white);
+}
+
+.dcrs-hero .dcrs-btn--wa:hover,
+.dcrs-hero-banner .dcrs-btn--wa:hover,
+.dcrs-cta-banner .dcrs-btn--wa:hover,
+.dcrs-band--dark .dcrs-btn--wa:hover,
+.dcrs-section--ink .dcrs-btn--wa:hover,
+.dcrs-stickybar .dcrs-btn--wa:hover {
+    background-color: var(--brand-white);
+    color: var(--brand-accent);
+}
+
+/* Service Pages Standard Hero Banner */
 .dcrs-hero-banner {
     position: relative;
-    background-color: var(--ink);
-    color: var(--white);
+    background-color: var(--brand-accent);
+    color: var(--brand-white);
     padding: clamp(3.5rem, 8vw, 5.5rem) 0;
     overflow: hidden;
     min-height: 500px;
@@ -148,8 +209,9 @@ a {
         height: 58px;
         bottom: 32px;
         right: 32px;
-        background-color: #25d366;
-        color: #fff;
+        background-color: var(--brand-accent);
+        color: var(--brand-white);
+        border: 2px solid var(--brand-white);
         border-radius: 50%;
         text-align: center;
         z-index: 1000;
@@ -157,13 +219,14 @@ a {
         align-items: center;
         justify-content: center;
         text-decoration: none;
-        box-shadow: 0 10px 24px rgba(16, 32, 31, 0.28);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        box-shadow: 0 10px 24px rgba(14, 14, 14, 0.25);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .float:hover {
         transform: translateY(-2px);
-        box-shadow: 0 14px 30px rgba(16, 32, 31, 0.34);
+        background-color: var(--brand-accent-hover);
+        box-shadow: 0 14px 30px rgba(14, 14, 14, 0.34);
     }
 }
 
@@ -291,8 +354,6 @@ html, body {
     }
 }
 
-
-
 @media (max-width: 640px) {
     .dcrs-response-box {
         padding: 1.15rem 0.95rem !important;
@@ -309,7 +370,7 @@ html, body {
     .dcrs-response-row__area {
         font-size: 0.88rem !important;
         font-weight: 500 !important;
-        color: #fff !important;
+        color: var(--brand-white) !important;
         line-height: 1.4 !important;
         width: 100% !important;
     }
@@ -334,7 +395,6 @@ html, body {
         line-height: 1.35 !important;
     }
 }
-
 
 /* Ensure zero white gap between main page content and footer on mobile */
 .dcrs-service-page,
