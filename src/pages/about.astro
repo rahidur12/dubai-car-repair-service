@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import aboutImage1 from '../assets/images/ab1.webp';
 import aboutImage2 from '../assets/images/about 2.webp';
 
@@ -121,24 +122,6 @@ const brands = [
     { name: "Chevrolet", origin: "American" },
     { name: "Jeep", origin: "American" },
     { name: "Land Rover", origin: "British" }
-];
-
-const reviews = [
-    {
-        name: "Vivek Kumar Gautam",
-        area: "Al Barsha",
-        text: "Top-notch service! My car battery was replaced in no time. The team was professional, quick, and the price matched the quote exactly."
-    },
-    {
-        name: "Mohammad Ashek",
-        area: "Business Bay",
-        text: "Efficient and reliable! They handled my car engine service professionally with a full breakdown before starting."
-    },
-    {
-        name: "Muhammad Isa",
-        area: "Karama",
-        text: "Great experience. Called them for car AC repair and they fixed the cooling problem fast. Will use them again."
-    }
 ];
 
 const faqs = [
@@ -484,42 +467,8 @@ const pageSchema = {
             </div>
         </section>
 
-        <!-- SECTION 7: CUSTOMER TESTIMONIALS --------------------------------->
-        <section class="dcrs-section dcrs-section--paper" id="reviews">
-            <div class="dcrs-container">
-                <div class="dcrs-heading dcrs-heading--center">
-                    <div class="dcrs-kicker">Customer Reviews</div>
-                    <h2 class="dcrs-heading__title">Verified Feedback from Dubai Drivers</h2>
-                    <div class="dcrs-rating-summary">
-                        <span class="dcrs-stars">★★★★★</span>
-                        <strong class="dcrs-score">4.8</strong>
-                        <span class="dcrs-rating-sub">· 25+ Verified Google Reviews</span>
-                    </div>
-                </div>
-
-                <div class="dcrs-reviews-grid">
-                    {reviews.map((rev) => (
-                        <div class="dcrs-review-card">
-                            <div class="dcrs-review-card__stars">★★★★★</div>
-                            <blockquote class="dcrs-review-card__text">
-                                "{rev.text}"
-                            </blockquote>
-                            <div class="dcrs-review-card__author">
-                                <div class="dcrs-author-avatar">
-                                    {rev.name.charAt(0)}
-                                </div>
-                                <div class="dcrs-author-info">
-                                    <strong class="dcrs-author-name">{rev.name}</strong>
-                                    <span class="dcrs-author-area">
-                                        <Fragment set:html={icons.mapPin} /> {rev.area}, Dubai
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <!-- SECTION 7: CUSTOMER REVIEWS (SHARED HOMEPAGE DESIGN) ------------->
+        <GoogleReviews filterTag="home" variant="paper" heading="Verified Feedback from Dubai Drivers" />
 
         <!-- SECTION 8: FREQUENTLY ASKED QUESTIONS (FAQ) ----------------------->
         <section class="dcrs-section dcrs-section--tint" id="faq">
@@ -1179,118 +1128,6 @@ const pageSchema = {
         font-size: 0.72rem;
         color: var(--brand-tertiary, #4D4F4E);
         font-family: var(--font-mono, monospace);
-    }
-
-    /* Reviews */
-    .dcrs-rating-summary {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        margin-top: 0.5rem;
-    }
-
-    .dcrs-stars {
-        color: #f59e0b;
-        font-size: 1.15rem;
-        letter-spacing: 0.1em;
-    }
-
-    .dcrs-score {
-        font-family: var(--font-mono, monospace);
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: var(--brand-text, #0E0E0E);
-    }
-
-    .dcrs-rating-sub {
-        color: var(--brand-tertiary, #4D4F4E);
-        font-size: 0.9rem;
-    }
-
-    .dcrs-reviews-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-    }
-
-    @media (min-width: 640px) {
-        .dcrs-reviews-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media (min-width: 1024px) {
-        .dcrs-reviews-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-    }
-
-    .dcrs-review-card {
-        background: var(--brand-surface, #E6E6E6);
-        border: 1px solid var(--brand-border, #D1D3D2);
-        border-radius: 8px;
-        padding: 1.6rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-
-    .dcrs-review-card__stars {
-        color: #f59e0b;
-        font-size: 0.95rem;
-        margin-bottom: 0.85rem;
-        letter-spacing: 0.1em;
-    }
-
-    .dcrs-review-card__text {
-        margin: 0 0 1.25rem;
-        font-size: 0.92rem;
-        line-height: 1.7;
-        color: var(--brand-text, #0E0E0E);
-        font-style: italic;
-    }
-
-    .dcrs-review-card__author {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--brand-border, #D1D3D2);
-    }
-
-    .dcrs-author-avatar {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: var(--brand-accent, #1B464C);
-        color: var(--brand-white, #FFFFFF);
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.9rem;
-        flex-shrink: 0;
-    }
-
-    .dcrs-author-name {
-        display: block;
-        font-size: 0.88rem;
-        color: var(--brand-text, #0E0E0E);
-    }
-
-    .dcrs-author-area {
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-        font-size: 0.76rem;
-        color: var(--brand-tertiary, #4D4F4E);
-    }
-
-    .dcrs-author-area :global(svg) {
-        width: 12px;
-        height: 12px;
-        color: var(--brand-accent, #1B464C);
     }
 
     /* FAQ Accordion */

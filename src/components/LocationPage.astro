@@ -450,12 +450,10 @@ const icons: Record<string, string> = {
         </section>
 
         <!-- 8B. VERIFIED GOOGLE REVIEWS ------------------------------------->
-        {reviewsFilterTag && (
-            <GoogleReviews filterTag={reviewsFilterTag} variant="tint" heading="Verified Google Reviews from Dubai Drivers" />
-        )}
+        <GoogleReviews filterTag={reviewsFilterTag ?? "home"} variant="paper" heading="Verified Google Reviews from Dubai Drivers" />
 
         <!-- 9. FAQ SECTION --------------------------------------------------->
-        <section class="dcrs-section dcrs-section--paper" id="faq">
+        <section class="dcrs-section dcrs-section--white" id="faq">
             <div class="dcrs-container dcrs-container--narrow">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Got Questions?</span>
@@ -482,7 +480,7 @@ const icons: Record<string, string> = {
         </section>
 
         <!-- 10. RELATED CAR REPAIR SERVICES ---------------------------------->
-        <section class="dcrs-section dcrs-section--white" id="related-services">
+        <section class="dcrs-section dcrs-section--paper" id="related-services">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Explore More</span>
@@ -504,7 +502,7 @@ const icons: Record<string, string> = {
         </section>
 
         <!-- 11. NEARBY AREAS CROSS-LINK STRIP -------------------------------->
-        <section class="dcrs-section dcrs-section--paper" id="nearby-areas">
+        <section class="dcrs-section dcrs-section--white" id="nearby-areas">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Dubai Neighborhood Coverage</span>

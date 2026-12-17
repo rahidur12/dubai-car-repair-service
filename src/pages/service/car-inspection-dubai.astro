@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GoogleReviews from '../../components/GoogleReviews.astro';
 import service1Image from '../../assets/images/service1.webp';
 
 // ---------------------------------------------------------------------------
@@ -218,22 +219,22 @@ const rtaFails = [
 const pricingRows = [
     {
         service: "RTA Pre-Test Inspection",
-        price: "AED 99 â€“ 150",
+        price: "AED 99 – 150",
         includes: "Roadworthiness pre-check: exterior lights, wipers, horn, tyres, brakes, steering, seatbelts & written report"
     },
     {
         service: "Pre-Purchase Used Car Check",
-        price: "AED 150 â€“ 250",
+        price: "AED 150 – 250",
         includes: "Lift inspection, OBD-II diagnostic scan, fluid condition, underbody check, road test evaluation & written findings"
     },
     {
         service: "Annual Safety & Health Check",
-        price: "AED 120 â€“ 180",
+        price: "AED 120 – 180",
         includes: "Multi-point safety assessment: battery, brakes, suspension, cooling system & AC performance summary"
     },
     {
         service: "OBD-II Diagnostic Scan (Add-on)",
-        price: "AED 50 â€“ 80",
+        price: "AED 50 – 80",
         includes: "Full computer scan of engine, transmission & safety modules with fault code summary"
     },
     {
@@ -412,7 +413,7 @@ const pageSchema = {
                         <li aria-current="page">Car Inspection Dubai</li>
                     </ol>
                 </nav>
-                <span class="dcrs-badge">From AED 99 Â· 45â€“60 Mins Â· 50-Point Pre-Purchase &amp; RTA Check</span>
+                <span class="dcrs-badge">From AED 99 · 45–60 Mins · 50-Point Pre-Purchase &amp; RTA Check</span>
                 <h1 class="dcrs-hero-banner__title">
                     Car Inspection Dubai - Pre-Purchase Check &amp; RTA Testing
                 </h1>
@@ -444,7 +445,7 @@ const pageSchema = {
                             In Dubai's demanding driving climate, regular vehicle inspections help motorists maintain safety and prevent costly mechanical failures. High ambient heat, sand exposure, and prolonged highway driving accelerate wear on cooling systems, batteries, rubber bushings, and tyres. Whether buying a pre-owned vehicle, preparing for annual registration renewal, or monitoring your car's general health, a workshop inspection provides an objective assessment of your vehicle's condition.
                         </p>
                         <p class="dcrs-body-text">
-                            For used-car buyers, an independent pre-purchase inspection helps identify previous body repairs, fluid leaks, and electronic fault codes that may not be apparent during a casual test drive. For vehicle owners preparing for registration renewal, our workshop pre-inspection checks essential roadworthiness itemsâ€”including lighting, braking performance, steering linkages, and windscreen conditionâ€”helping you address issues before your official test. When inspections reveal mechanical wear or overdue servicing, our workshop can arrange <a href="/car-engine-service-dubai" class="dcrs-inline-link">car engine service</a>, carry out an <a href="/engine-oil-change-dubai" class="dcrs-inline-link">engine oil change</a>, or schedule comprehensive <a href="/car-maintenance-dubai" class="dcrs-inline-link">periodic car maintenance</a>.
+                            For used-car buyers, an independent pre-purchase inspection helps identify previous body repairs, fluid leaks, and electronic fault codes that may not be apparent during a casual test drive. For vehicle owners preparing for registration renewal, our workshop pre-inspection checks essential roadworthiness items—including lighting, braking performance, steering linkages, and windscreen condition—helping you address issues before your official test. When inspections reveal mechanical wear or overdue servicing, our workshop can arrange <a href="/car-engine-service-dubai" class="dcrs-inline-link">car engine service</a>, carry out an <a href="/engine-oil-change-dubai" class="dcrs-inline-link">engine oil change</a>, or schedule comprehensive <a href="/car-maintenance-dubai" class="dcrs-inline-link">periodic car maintenance</a>.
                         </p>
                         <p class="dcrs-body-text">
                             Our inspections are performed at our Al Satwa workshop on hydraulic vehicle lifts, giving technicians clear access to evaluate underbody structural components, suspension assemblies, and driveline seals. We use OBD-II diagnostic scanners to check for electronic fault codes and digital paint depth gauges to inspect body panels where requested. While an inspection cannot uncover every hidden or intermittent defect, customers receive an itemized written report detailing observed conditions and recommended repairs so they can make informed decisions.
@@ -727,6 +728,9 @@ const pageSchema = {
             </div>
         </section>
 
+        <!-- 9B. VERIFIED GOOGLE REVIEWS ------------------------------------->
+        <GoogleReviews filterTag="inspection" variant="paper" heading="Verified Car Inspection Reviews in Dubai" />
+
         <!-- 10. FINAL CTA ---------------------------------------------------->
         <section class="dcrs-cta-banner">
             <div class="dcrs-container">
@@ -969,7 +973,7 @@ const pageSchema = {
     .dcrs-hero-banner__scrim {
         position: absolute;
         inset: 0;
-        background: ;
+        background: transparent;
         pointer-events: none;
     }
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GoogleReviews from '../../components/GoogleReviews.astro';
 import diagnosticImage from '../../assets/images/loc2.webp';
 
 // ---------------------------------------------------------------------------
@@ -638,8 +639,11 @@ const relatedServices = [
             </div>
         </section>
 
+        <!-- 9B. VERIFIED GOOGLE REVIEWS ------------------------------------->
+        <GoogleReviews filterTag="szr" variant="paper" heading="Verified Google Reviews from Dubai Drivers" />
+
         <!-- 10. FAQ SECTION --------------------------------------------------->
-        <section class="dcrs-section dcrs-section--paper" id="faq">
+        <section class="dcrs-section dcrs-section--white" id="faq">
             <div class="dcrs-container dcrs-container--narrow">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Got Questions?</span>
@@ -670,7 +674,7 @@ const relatedServices = [
         </section>
 
         <!-- 11. RELATED SERVICES ---------------------------------------------->
-        <section class="dcrs-section dcrs-section--white" id="related-services">
+        <section class="dcrs-section dcrs-section--paper" id="related-services">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Explore More</span>
@@ -692,7 +696,7 @@ const relatedServices = [
         </section>
 
         <!-- 11B. NEARBY AREAS CROSS-LINK STRIP -------------------------------->
-        <section class="dcrs-section dcrs-section--paper" id="nearby-areas">
+        <section class="dcrs-section dcrs-section--white" id="nearby-areas">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Nearby Dubai Districts</span>
@@ -829,7 +833,7 @@ const relatedServices = [
     .dcrs-hero-banner__scrim {
         position: absolute;
         inset: 0;
-        background: ;
+        background: transparent;
         pointer-events: none;
     }
 

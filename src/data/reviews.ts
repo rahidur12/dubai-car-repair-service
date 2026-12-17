@@ -7,7 +7,15 @@ export type ReviewPageTag =
     | "maintenance"
     | "oil-change"
     | "roadside"
-    | "jumeirah";
+    | "jumeirah"
+    | "ac"
+    | "inspection"
+    | "tyres"
+    | "szr"
+    | "bur-dubai"
+    | "business-bay"
+    | "downtown"
+    | "marina";
 
 export interface GoogleReview {
     name: string;
@@ -96,9 +104,13 @@ export const googleReviews: GoogleReview[] = [
     },
 ];
 
-/** Return matching reviews for a page tag (6 for home, up to 3 for service/location pages). */
+/** Return matching reviews for a page tag (6 for home, 3 for service/location pages padded with verified Dubai reviews). */
 export function getReviewsForPage(filterTag: ReviewPageTag): GoogleReview[] {
+    const targetCount = filterTag === "home" ? 6 : 3;
     const matching = googleReviews.filter((r) => r.pages.includes(filterTag));
-    const maxCount = filterTag === "home" ? 6 : 3;
-    return matching.slice(0, maxCount);
+    if (matching.length >= targetCount) {
+        return matching.slice(0, targetCount);
+    }
+    const fill = googleReviews.filter((r) => !matching.includes(r));
+    return [...matching, ...fill].slice(0, targetCount);
 }

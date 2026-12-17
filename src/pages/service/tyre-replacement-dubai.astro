@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GoogleReviews from '../../components/GoogleReviews.astro';
 import service3Image from '../../assets/images/service3.webp';
 
 // ---------------------------------------------------------------------------
@@ -53,7 +54,7 @@ const signs = [
         icon: "ruler",
         urgency: "Safety Recommendation",
         title: "Tread Depth Approaching Wear Limits",
-        desc: "The UAE legal minimum tread depth is 1.6 mm across the central three-quarters of the tread. However, for highway driving in Dubai, automotive safety experts recommend considering replacement at 2.5 mmâ€“3.0 mm, as shallower tread reduces dry road grip and significantly increases braking distances.",
+        desc: "The UAE legal minimum tread depth is 1.6 mm across the central three-quarters of the tread. However, for highway driving in Dubai, automotive safety experts recommend considering replacement at 2.5 mm–3.0 mm, as shallower tread reduces dry road grip and significantly increases braking distances.",
         action: "Have your tread depth measured with a calibrated gauge and plan tyre replacement before reaching the legal limit."
     },
     {
@@ -238,37 +239,37 @@ const pricingRows = [
     },
     {
         service: "Tyre Mounting (Customer-Supplied)",
-        price: "AED 35 â€“ 60 / tyre",
+        price: "AED 35 – 60 / tyre",
         included: "Labour for demounting old tyre and mounting customer-supplied tyre onto rim. Balancing quoted separately."
     },
     {
         service: "Wheel Balancing (Dynamic)",
-        price: "AED 20 â€“ 35 / wheel",
+        price: "AED 20 – 35 / wheel",
         included: "Wheel unbalance assessment and installation of precision counter-balancing weights."
     },
     {
         service: "Four-Wheel Alignment",
-        price: "AED 100 â€“ 180",
+        price: "AED 100 – 180",
         included: "Front and rear camber, caster, and toe angle measurement and adjustment where adjustable."
     },
     {
         service: "Tyre Rotation",
-        price: "AED 50 â€“ 80 (set of 4)",
+        price: "AED 50 – 80 (set of 4)",
         included: "4-wheel position rotation according to vehicle drive layout to promote even tread wear."
     },
     {
         service: "Puncture Repair",
-        price: "AED 35 â€“ 60",
+        price: "AED 35 – 60",
         included: "Tread crown puncture inspection, demounting, and internal puncture repair where tyre safety permits."
     },
     {
         service: "Valve Stem Replacement",
-        price: "AED 15 â€“ 30 / wheel",
+        price: "AED 15 – 30 / wheel",
         included: "Replacement rubber or metal valve stem to prevent air leakage around the valve seat."
     },
     {
         service: "TPMS Diagnostics & Service",
-        price: "AED 75 â€“ 150",
+        price: "AED 75 – 150",
         included: "Electronic TPMS sensor diagnostic scan, battery/sensor condition check, and system reset."
     }
 ];
@@ -441,7 +442,7 @@ const pageSchema = {
                         <li aria-current="page">Tyre Replacement Dubai</li>
                     </ol>
                 </nav>
-                <span class="dcrs-badge">From AED 120 Â· Fresh DOT-Verified Brands Â· 3D Laser Alignment &amp; Balancing</span>
+                <span class="dcrs-badge">From AED 120 · Fresh DOT-Verified Brands · 3D Laser Alignment &amp; Balancing</span>
                 <h1 class="dcrs-hero-banner__title">
                     Tyre Replacement &amp; Fitting Dubai - Balancing &amp; Alignment
                 </h1>
@@ -727,17 +728,20 @@ const pageSchema = {
             </div>
         </section>
 
+        <!-- 9B. VERIFIED GOOGLE REVIEWS ------------------------------------->
+        <GoogleReviews filterTag="tyres" variant="paper" heading="Verified Tyre Replacement Reviews in Dubai" />
+
         <!-- 10. FINAL CTA ---------------------------------------------------->
         <section class="dcrs-cta-banner">
             <div class="dcrs-container">
                 <div class="dcrs-cta-banner__inner">
                     <div class="dcrs-cta-banner__copy">
-                        <span class="dcrs-cta-banner__badge">Al Satwa Workshop Â· All Makes &amp; Models</span>
+                        <span class="dcrs-cta-banner__badge">Al Satwa Workshop · All Makes &amp; Models</span>
                         <h2 class="dcrs-cta-banner__title">
                             Book Your Tyre Replacement in Dubai Today
                         </h2>
                         <p class="dcrs-cta-banner__sub">
-                            Affordable pricing from AED 150 per tyre. Open daily 7:00 AM â€“ 10:00 PM at 222 Al Satwa Road, Dubai. Drive in or contact us for prompt tyre size availability.
+                            Affordable pricing from AED 150 per tyre. Open daily 7:00 AM – 10:00 PM at 222 Al Satwa Road, Dubai. Drive in or contact us for prompt tyre size availability.
                         </p>
                     </div>
                     <div class="dcrs-cta-banner__actions">
@@ -820,7 +824,7 @@ const pageSchema = {
     .dcrs-hero-banner__scrim {
         position: absolute;
         inset: 0;
-        background: ;
+        background: transparent;
         pointer-events: none;
     }
 

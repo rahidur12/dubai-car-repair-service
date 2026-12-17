@@ -286,7 +286,7 @@ const isResourceActive = currentPath === '/resource' || currentPath === '/resour
         background: var(--brand-white, #FFFFFF);
     }
     .dhdr * { box-sizing: border-box; }
-    .dhdr a { text-decoration: none; color: inherit; }
+    .dhdr a:not(.dhdr-btn) { text-decoration: none; color: inherit; }
     .dhdr button { font: inherit; background: none; border: none; cursor: pointer; color: inherit; }
     .dhdr :focus-visible { outline: 2px solid var(--brand-accent, #1B464C); outline-offset: 2px; }
 
@@ -431,7 +431,9 @@ const isResourceActive = currentPath === '/resource' || currentPath === '/resour
         white-space: nowrap;
     }
     .dhdr-btn .dhdr-icon { width: 16px; height: 16px; }
+    .dhdr .dhdr-btn--solid,
     .dhdr-btn--solid { background: var(--brand-accent, #1B464C); color: var(--brand-white, #FFFFFF); border-color: var(--brand-accent, #1B464C); }
+    .dhdr .dhdr-btn--solid:hover,
     .dhdr-btn--solid:hover { background: var(--brand-accent-hover, #133338); border-color: var(--brand-accent-hover, #133338); color: var(--brand-white, #FFFFFF); }
     .dhdr-btn--ghost { padding: 0.6rem; min-width: 44px; border: 1.5px solid var(--brand-border, #D1D3D2); color: var(--brand-text, #0E0E0E); }
     .dhdr-btn--ghost:hover { border-color: var(--brand-accent, #1B464C); color: var(--brand-accent, #1B464C); background: var(--brand-accent-soft, #EBF1F2); }

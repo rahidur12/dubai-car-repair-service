@@ -568,15 +568,6 @@ const icons: Record<string, string> = {
                             <dd>Open Daily, 7:00 AM – 10:00 PM</dd>
                         </div>
                     </dl>
-
-                    <a
-                        href={waHeroHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="dcrs-btn dcrs-hero-card__btn"
-                    >
-                        <Fragment set:html={icons.chat} /> Message on WhatsApp
-                    </a>
                 </aside>
             </div>
         </section>
@@ -627,7 +618,7 @@ const icons: Record<string, string> = {
                                     )}
                                     <a
                                         href={`${waBase}&text=${encodeURIComponent(`Hi, I would like a quote for ${service.title} in Dubai.`)}`}
-                                        class="dcrs-btn dcrs-btn--block"
+                                        class="dcrs-btn dcrs-btn--solid dcrs-btn--block"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -668,7 +659,7 @@ const icons: Record<string, string> = {
                             </ul>
                             <a
                                 href={`${waBase}&text=${encodeURIComponent(`Hi, I want to book the ${pkg.title} package in Dubai.`)}`}
-                                class={`dcrs-btn dcrs-btn--block ${pkg.featured ? 'dcrs-btn--solid' : ''}`}
+                                class="dcrs-btn dcrs-btn--solid dcrs-btn--block"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
@@ -1163,18 +1154,6 @@ const icons: Record<string, string> = {
     .dcrs-hero-card__icon :global(svg) {
         width: 100%;
         height: 100%;
-    }
-    .dcrs-hero-card__btn {
-        width: 100%;
-        background-color: var(--brand-accent, #1B464C);
-        color: var(--brand-white, #FFFFFF);
-        border: 1.5px solid var(--brand-accent, #1B464C);
-        margin-top: 0.2rem;
-    }
-    .dcrs-hero-card__btn:hover {
-        background-color: var(--brand-accent-hover, #133338);
-        border-color: var(--brand-accent-hover, #133338);
-        color: var(--brand-white, #FFFFFF);
     }
 
     /* 2. Services 9-Card Grid -------------------------------------------- */

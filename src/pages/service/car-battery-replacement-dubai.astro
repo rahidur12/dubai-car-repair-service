@@ -126,10 +126,10 @@ const processSteps = [
 ];
 
 const pricingRows = [
-    { type: "Standard Flooded (SLI)", price: "AED 150 â€“ 250", warranty: "12-month manufacturer warranty card + 6-month / 10,000 km workmanship" },
-    { type: "EFB (Enhanced Flooded)", price: "AED 250 â€“ 380", warranty: "12â€“18 month manufacturer warranty card + 6-month / 10,000 km workmanship" },
-    { type: "AGM (Start-Stop & European)", price: "AED 380 â€“ 650", warranty: "12â€“18 month manufacturer warranty card + BMS/ECU coding quoted upfront" },
-    { type: "Digital Load & Alternator Test", price: "Free with battery replacement", warranty: "AED 30â€“50 standalone diagnostic if replacement isn't needed" }
+    { type: "Standard Flooded (SLI)", price: "AED 150 – 250", warranty: "12-month manufacturer warranty card + 6-month / 10,000 km workmanship" },
+    { type: "EFB (Enhanced Flooded)", price: "AED 250 – 380", warranty: "12–18 month manufacturer warranty card + 6-month / 10,000 km workmanship" },
+    { type: "AGM (Start-Stop & European)", price: "AED 380 – 650", warranty: "12–18 month manufacturer warranty card + BMS/ECU coding quoted upfront" },
+    { type: "Digital Load & Alternator Test", price: "Free with battery replacement", warranty: "AED 30–50 standalone diagnostic if replacement isn't needed" }
 ];
 
 const makes = [
@@ -191,7 +191,7 @@ const reasons = [
 const faqs = [
     {
         q: "How much does car battery replacement cost in Dubai?",
-        a: "At Dubai Car Repair Service, standard flooded (SLI) batteries start from AED 150â€“250, EFB batteries cost AED 250â€“380, and AGM batteries for start-stop and European vehicles range from AED 380â€“650 depending on Ah capacity and brand. Standard installation, terminal cleaning, digital load/alternator testing, and old-battery recycling are included."
+        a: "At Dubai Car Repair Service, standard flooded (SLI) batteries start from AED 150–250, EFB batteries cost AED 250–380, and AGM batteries for start-stop and European vehicles range from AED 380–650 depending on Ah capacity and brand. Standard installation, terminal cleaning, digital load/alternator testing, and old-battery recycling are included."
     },
     {
         q: "What warranty is included with a replacement car battery?",
@@ -199,7 +199,7 @@ const faqs = [
     },
     {
         q: "How quickly can a mobile technician arrive and fit my battery?",
-        a: "Once our mobile mechanic arrives at your location (subject to Dubai area, traffic, and technician availability), battery testing and replacement typically take around 30 minutesâ€”including terminal cleaning, charging check, and BMS registration where required."
+        a: "Once our mobile mechanic arrives at your location (subject to Dubai area, traffic, and technician availability), battery testing and replacement typically take around 30 minutes—including terminal cleaning, charging check, and BMS registration where required."
     },
     {
         q: "Do European and Start-Stop cars need AGM batteries and BMS/ECU coding?",
@@ -315,7 +315,7 @@ const pageSchema = {
                         <li aria-current="page">Car Battery Replacement Dubai</li>
                     </ol>
                 </nav>
-                <span class="dcrs-badge">Al Satwa, Dubai Â· Workshop &amp; Mobile Service Â· All Makes &amp; Models</span>
+                <span class="dcrs-badge">Al Satwa, Dubai · Workshop &amp; Mobile Service · All Makes &amp; Models</span>
                 <h1 class="dcrs-hero-banner__title">
                     Car Battery Replacement Dubai - Mobile &amp; Workshop Fitting
                 </h1>
@@ -323,10 +323,10 @@ const pageSchema = {
                     Car battery replacement in Dubai involves checking your existing battery, testing the vehicle's charging system, and installing a suitable replacement when necessary. Dubai Car Repair Service provides battery testing and replacement for different vehicle makes and models. You can visit our Al Satwa workshop or request mobile battery replacement at your home, office, or roadside location, subject to availability.
                 </p>
                 <div class="dcrs-hero-facts" aria-label="Battery service quick facts">
-                    <span>âœ“ From AED 150</span>
-                    <span>âœ“ 30-Min Fitting</span>
-                    <span>âœ“ Free Load &amp; Alternator Test</span>
-                    <span>âœ“ Manufacturer Warranty Card Included</span>
+                    <span>✓ From AED 150</span>
+                    <span>✓ 30-Min Fitting</span>
+                    <span>✓ Free Load &amp; Alternator Test</span>
+                    <span>✓ Manufacturer Warranty Card Included</span>
                 </div>
                 <div class="dcrs-hero-banner__actions">
                     <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
@@ -479,7 +479,7 @@ const pageSchema = {
                             {batteryBrands.map((b) => (
                                 <div class="dcrs-brand-item">
                                     <div class="dcrs-brand-item__name">{b.name}</div>
-                                    <div class="dcrs-brand-item__note">âœ“ {b.note}</div>
+                                    <div class="dcrs-brand-item__note">✓ {b.note}</div>
                                 </div>
                             ))}
                         </div>
@@ -500,7 +500,7 @@ const pageSchema = {
                         </div>
                         <div class="dcrs-notice-box">
                             <span class="dcrs-notice-box__icon"><Fragment set:html={icons.info} /></span>
-                            <p>For Start-Stop and European vehicles (BMW, Mercedes-Benz, Audi, VW, Porsche, Land Rover), we perform computerized <strong>BMS/ECU battery registration</strong> so your alternator calibrates its charging profile properlyâ€”plus complimentary old-battery eco recycling.</p>
+                            <p>For Start-Stop and European vehicles (BMW, Mercedes-Benz, Audi, VW, Porsche, Land Rover), we perform computerized <strong>BMS/ECU battery registration</strong> so your alternator calibrates its charging profile properly—plus complimentary old-battery eco recycling.</p>
                         </div>
                     </div>
 
@@ -604,9 +604,6 @@ const pageSchema = {
             </div>
         </section>
 
-        <!-- 8B. VERIFIED GOOGLE REVIEWS ------------------------------------->
-        <GoogleReviews filterTag="battery" variant="white" heading="Verified Car Battery Replacement Reviews in Dubai" />
-
         <!-- 9. FAQS ---------------------------------------------------------->
         <section class="dcrs-section dcrs-section--tint" id="faq">
             <div class="dcrs-container">
@@ -632,6 +629,9 @@ const pageSchema = {
                 </div>
             </div>
         </section>
+
+        <!-- 9B. VERIFIED GOOGLE REVIEWS ------------------------------------->
+        <GoogleReviews filterTag="battery" variant="paper" heading="Verified Car Battery Replacement Reviews in Dubai" />
 
         <!-- 10. RELATED SERVICES --------------------------------------------->
         <section class="dcrs-section dcrs-section--tint" id="related-services">
@@ -880,7 +880,7 @@ const pageSchema = {
     .dcrs-hero-banner__scrim {
         position: absolute;
         inset: 0;
-        background: ;
+        background: transparent;
         pointer-events: none;
     }
 

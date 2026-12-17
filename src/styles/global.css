@@ -98,14 +98,16 @@ a {
     flex-shrink: 0;
 }
 
-.dcrs-btn--solid {
+.dcrs-btn.dcrs-btn--solid,
+.dcrs-btn.dcrs-btn--block {
     background-color: var(--brand-accent);
     color: var(--brand-white);
     border: 1.5px solid var(--brand-accent);
     font-weight: 600;
 }
 
-.dcrs-btn--solid:hover {
+.dcrs-btn.dcrs-btn--solid:hover,
+.dcrs-btn.dcrs-btn--block:hover {
     background-color: var(--brand-accent-hover);
     border-color: var(--brand-accent-hover);
     color: var(--brand-white);
