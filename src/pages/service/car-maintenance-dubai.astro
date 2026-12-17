@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GoogleReviews from '../../components/GoogleReviews.astro';
 import service9Image from '../../assets/images/service9.webp';
 
 // ---------------------------------------------------------------------------
@@ -660,6 +661,9 @@ const pageSchema = {
                 </div>
             </div>
         </section>
+
+        <!-- 7B. VERIFIED GOOGLE REVIEWS ------------------------------------->
+        <GoogleReviews filterTag="maintenance" variant="white" heading="Verified Car Maintenance Reviews in Dubai" />
 
         <!-- 8. FREQUENTLY ASKED QUESTIONS (FAQ) ----------------------------->
         <section class="dcrs-section dcrs-section--paper" id="faq">

@@ -1,0 +1,339 @@
+---
+import { GOOGLE_PROFILE_URL, getReviewsForPage, type ReviewPageTag } from '../data/reviews';
+
+export interface Props {
+    filterTag: ReviewPageTag;
+    variant?: 'paper' | 'white' | 'tint';
+    heading?: string;
+    sectionId?: string;
+}
+
+const {
+    filterTag,
+    variant = 'white',
+    heading = 'What Our Dubai Customers Say',
+    sectionId = 'reviews',
+} = Astro.props;
+
+const items = getReviewsForPage(filterTag);
+const countClass =
+    items.length === 1
+        ? 'dcrs-gr-grid--1'
+        : items.length === 2
+          ? 'dcrs-gr-grid--2'
+          : 'dcrs-gr-grid--3';
+const sectionBgClass =
+    variant === 'paper'
+        ? 'dcrs-gr-section--paper'
+        : variant === 'tint'
+          ? 'dcrs-gr-section--tint'
+          : 'dcrs-gr-section--white';
+---
+
+{items.length > 0 && (
+    <section class={`dcrs-gr-section ${sectionBgClass}`} id={sectionId} aria-labelledby={`${sectionId}-title`}>
+        <div class="dcrs-gr-container">
+            <div class="dcrs-gr-header">
+                <div class="dcrs-gr-summary">
+                    <div class="dcrs-gr-google-row">
+                        <span class="dcrs-gr-g-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22">
+                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65Z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.09A12 12 0 0 0 12 24Z"/>
+                                <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.63H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l4-3.09Z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.63l4 3.09C6.23 6.86 8.88 4.75 12 4.75Z"/>
+                            </svg>
+                        </span>
+                        <span class="dcrs-gr-score">4.8★</span>
+                        <span class="dcrs-gr-stars" aria-label="4.8 out of 5 stars on Google">
+                            {[1, 2, 3, 4, 5].map(() => (
+                                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                    <path d="M10 1.5l2.57 5.21 5.75.84-4.16 4.05.98 5.72L10 14.62l-5.14 2.7.98-5.72L1.68 7.55l5.75-.84L10 1.5z"/>
+                                </svg>
+                            ))}
+                        </span>
+                        <span class="dcrs-gr-count">Based on 25+ Verified Google Reviews</span>
+                    </div>
+                    <h2 class="dcrs-gr-title" id={`${sectionId}-title`}>{heading}</h2>
+                </div>
+
+                <a
+                    href={GOOGLE_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="dcrs-gr-cta"
+                >
+                    Read All Reviews on Google
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class={`dcrs-gr-grid ${countClass}`}>
+                {items.map((rev) => {
+                    const isLocalGuide = rev.badge.toLowerCase().includes('local guide');
+                    return (
+                        <article class="dcrs-gr-card">
+                            <div class="dcrs-gr-card__top">
+                                <div class="dcrs-gr-card__meta">
+                                    <span class="dcrs-gr-card__stars" aria-label={`${rev.rating} out of 5 stars`}>
+                                        ★★★★★
+                                    </span>
+                                    <span class="dcrs-gr-card__tag">{rev.serviceTag}</span>
+                                </div>
+                                <div class="dcrs-gr-card__reviewer">
+                                    <strong class="dcrs-gr-card__name">{rev.name}</strong>
+                                    <span class={`dcrs-gr-card__badge ${isLocalGuide ? 'dcrs-gr-card__badge--guide' : ''}`}>
+                                        {rev.badge}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <blockquote class="dcrs-gr-card__quote">
+                                “{rev.text}”
+                            </blockquote>
+
+                            <footer class="dcrs-gr-card__footer">
+                                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.56-5.15 3.56-8.65Z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.09A12 12 0 0 0 12 24Z"/>
+                                    <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.63H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l4-3.09Z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.63l4 3.09C6.23 6.86 8.88 4.75 12 4.75Z"/>
+                                </svg>
+                                <span>Verified Google Review</span>
+                            </footer>
+                        </article>
+                    );
+                })}
+            </div>
+        </div>
+    </section>
+)}
+
+<style>
+    .dcrs-gr-section {
+        padding: clamp(3rem, 6vw, 4.75rem) 0;
+        color: var(--ink, #10201F);
+        border-top: 1px solid rgba(16, 32, 31, 0.08);
+    }
+
+    .dcrs-gr-section--paper {
+        background-color: var(--paper, #E8E4D8);
+    }
+
+    .dcrs-gr-section--white {
+        background-color: var(--white, #FBF9F4);
+    }
+
+    .dcrs-gr-section--tint {
+        background-color: #F3EFE4;
+    }
+
+    .dcrs-gr-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+        box-sizing: border-box;
+    }
+
+    .dcrs-gr-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+        .dcrs-gr-header {
+            flex-direction: row;
+            align-items: flex-end;
+        }
+    }
+
+    .dcrs-gr-google-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+        margin-bottom: 0.55rem;
+    }
+
+    .dcrs-gr-g-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid rgba(16, 32, 31, 0.12);
+        flex-shrink: 0;
+    }
+
+    .dcrs-gr-score {
+        font-family: var(--font-mono, monospace);
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-gr-stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        color: #E09128;
+    }
+
+    .dcrs-gr-count {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--brass-deep, #9C6423);
+    }
+
+    .dcrs-gr-title {
+        font-family: var(--font-display, Georgia, serif);
+        font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+        line-height: 1.2;
+        margin: 0;
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-gr-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: 6px;
+        border: 1px solid var(--ink, #10201F);
+        background: transparent;
+        color: var(--ink, #10201F);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .dcrs-gr-cta:hover {
+        background: var(--ink, #10201F);
+        color: var(--white, #FBF9F4);
+        transform: translateY(-1px);
+    }
+
+    .dcrs-gr-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    @media (min-width: 720px) {
+        .dcrs-gr-grid--2,
+        .dcrs-gr-grid--3 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .dcrs-gr-grid--3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .dcrs-gr-grid--2 {
+            max-width: 920px;
+        }
+        .dcrs-gr-grid--1 {
+            max-width: 680px;
+        }
+    }
+
+    .dcrs-gr-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.5rem;
+        background: #FFFFFF;
+        border: 1px solid rgba(16, 32, 31, 0.12);
+        border-radius: 10px;
+        box-shadow: 0 6px 18px rgba(16, 32, 31, 0.04);
+    }
+
+    .dcrs-gr-card__top {
+        margin-bottom: 0.95rem;
+    }
+
+    .dcrs-gr-card__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .dcrs-gr-card__stars {
+        color: #E09128;
+        font-size: 0.95rem;
+        letter-spacing: 0.06em;
+        line-height: 1;
+    }
+
+    .dcrs-gr-card__tag {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--steel, #354D4B);
+        background: var(--paper, #E8E4D8);
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+    }
+
+    .dcrs-gr-card__reviewer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .dcrs-gr-card__name {
+        font-size: 0.98rem;
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-gr-card__badge {
+        font-size: 0.75rem;
+        color: var(--steel, #354D4B);
+    }
+
+    .dcrs-gr-card__badge--guide {
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        background: rgba(212, 142, 51, 0.14);
+        border: 1px solid rgba(212, 142, 51, 0.4);
+        color: var(--brass-deep, #9C6423);
+        font-weight: 600;
+    }
+
+    .dcrs-gr-card__quote {
+        margin: 0 0 1.15rem;
+        font-size: 0.93rem;
+        line-height: 1.68;
+        color: var(--ink, #10201F);
+        flex-grow: 1;
+    }
+
+    .dcrs-gr-card__footer {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid rgba(16, 32, 31, 0.08);
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--steel, #354D4B);
+    }
+</style>

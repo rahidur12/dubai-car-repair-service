@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
+import { getReviewsForPage } from '../data/reviews';
 
 // ---------------------------------------------------------------------------
 // Homepage SEO Metadata (Strict Length & Keyword Targets)
@@ -305,23 +307,7 @@ const areas = [
     { name: "Oud Metha", href: "/car-repair-bur-dubai" },
 ];
 
-const reviews = [
-    {
-        name: "Vivek Kumar Gautam",
-        area: "Al Barsha · Verified Google Review",
-        text: "Top-notch service! My car battery was replaced in no time. The team was professional, quick, and the price matched the quote exactly."
-    },
-    {
-        name: "Mohammad Ashek",
-        area: "Business Bay · Verified Google Review",
-        text: "Efficient and reliable! They handled my car engine service professionally with a full breakdown before starting."
-    },
-    {
-        name: "Muhammad Isa",
-        area: "Karama · Verified Google Review",
-        text: "Great experience. Called them for car AC repair and they fixed the cooling problem fast. Will use them again."
-    }
-];
+const homeReviews = getReviewsForPage("home");
 
 const faqs = [
     {
@@ -419,6 +405,20 @@ const homeSchema = {
                 "ratingValue": "4.8",
                 "reviewCount": "25"
             },
+            "review": homeReviews.map((r) => ({
+                "@type": "Review",
+                "author": {
+                    "@type": "Person",
+                    "name": r.name
+                },
+                "datePublished": r.date,
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": String(r.rating),
+                    "bestRating": "5"
+                },
+                "reviewBody": r.text
+            })),
             "sameAs": [
                 "https://maps.google.com/?cid=9651383983944090188",
                 "https://www.facebook.com/share/17eHKHA45x/",
@@ -756,32 +756,7 @@ const icons: Record<string, string> = {
         </section>
 
         <!-- 8. VERIFIED CUSTOMER REVIEWS ------------------------------------>
-        <section class="dcrs-section dcrs-section--paper" id="reviews">
-            <div class="dcrs-container">
-                <div class="dcrs-reviews-head">
-                    <div class="dcrs-heading" style="margin-bottom: 0;">
-                        <div class="dcrs-kicker">4.8★ Google Rating (25+ Verified Reviews)</div>
-                        <h2 class="dcrs-heading__title">What Our Dubai Customers Say</h2>
-                    </div>
-                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--outline-ink">
-                        Read All Google Reviews <Fragment set:html={icons.external} />
-                    </a>
-                </div>
-
-                <div class="dcrs-reviews-grid">
-                    {reviews.map((rev) => (
-                        <article class="dcrs-review-card">
-                            <div class="dcrs-review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
-                            <blockquote class="dcrs-review-card__text">"{rev.text}"</blockquote>
-                            <div class="dcrs-review-card__author">
-                                <strong>{rev.name}</strong>
-                                <span>{rev.area}</span>
-                            </div>
-                        </article>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <GoogleReviews filterTag="home" variant="paper" />
 
         <!-- 9. WORKSHOP LOCATION, HOURS & DIRECTIONS ------------------------>
         <section class="dcrs-section dcrs-section--ink" id="location">
@@ -1376,36 +1351,7 @@ const icons: Record<string, string> = {
         transform: translateY(-1px);
     }
 
-    /* 8. Reviews --------------------------------------------------------- */
-    .dcrs-reviews-head {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1.25rem;
-        margin-bottom: 2rem;
-    }
-    @media (min-width: 768px) {
-        .dcrs-reviews-head { flex-direction: row; align-items: flex-end; }
-    }
-    .dcrs-reviews-grid {
-        display: grid;
-        gap: 1.25rem;
-        grid-template-columns: 1fr;
-    }
-    @media (min-width: 768px) { .dcrs-reviews-grid { grid-template-columns: repeat(3, 1fr); } }
-    .dcrs-review-card {
-        background: var(--white);
-        border: 1px solid var(--rule-on-paper);
-        border-radius: 6px;
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-    }
-    .dcrs-review-card__stars { color: var(--brass-deep); font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
-    .dcrs-review-card__text { margin: 0 0 1.2rem; font-size: 0.94rem; line-height: 1.65; color: var(--ink-soft); flex: 1; }
-    .dcrs-review-card__author strong { display: block; font-size: 0.92rem; }
-    .dcrs-review-card__author span { display: block; font-size: 0.8rem; color: var(--steel); margin-top: 0.15rem; }
+    /* 8. Reviews rendered via GoogleReviews.astro component ---------------- */
 
     /* 9. Location & Directions ------------------------------------------- */
     .dcrs-location-grid {
