@@ -5,8 +5,8 @@ import service4Image from '../../assets/images/service4.webp';
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Car Oil Change Dubai | Engine Oil & Filter Service – From AED 89";
-const pageDescription = "Car oil change in Dubai from AED 89. Engine oil & filter replacement at 222 Al Satwa Road. Synthetic, semi-synthetic & mineral oil for all makes. Call or WhatsApp.";
+const pageTitle = "Engine Oil Change Dubai | Synthetic Oil & Filter (AED 89+)";
+const pageDescription = "30-minute engine oil & OEM filter change in Dubai from AED 89. Manufacturer-spec synthetic oil + free safety check at our Al Satwa workshop or doorstep.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
@@ -331,6 +331,12 @@ const schemaGraph = {
                 {
                     "@type": "ListItem",
                     "position": 2,
+                    "name": "Services",
+                    "item": "https://dubaicarrepairservice.com/#services"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
                     "name": "Engine Oil Change Dubai",
                     "item": "https://dubaicarrepairservice.com/engine-oil-change-dubai"
                 }
@@ -355,9 +361,10 @@ const schemaGraph = {
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/service4.webp"
 >
     <!-- Schema Injection -->
-    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
 
     <main class="dcrs-service-page">
 
@@ -368,11 +375,11 @@ const schemaGraph = {
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Services</a></li>
-                        <li aria-current="page">Car Oil Change Dubai</li>
+                        <li><a href="/#services">Services</a></li>
+                        <li aria-current="page">Engine Oil Change Dubai</li>
                     </ol>
                 </nav>
-                <span class="dcrs-badge">Al Satwa, Dubai · Engine Oil &amp; Filter Service · All Makes &amp; Models</span>
+                <span class="dcrs-badge">From AED 89 · ~30-Min Service · Free Safety Inspection · Al Satwa &amp; Mobile</span>
                 <h1 class="dcrs-hero-banner__title">
                     Car Oil Change Dubai - Engine Oil &amp; Filter Replacement in Al Satwa
                 </h1>
@@ -636,7 +643,7 @@ const schemaGraph = {
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <div class="dcrs-kicker">More Services</div>
-                    <h2 class="dcrs-heading__title">Related Services You May Need</h2>
+                    <h2 class="dcrs-heading__title">Related Car Repair Services</h2>
                 </div>
 
                 <div class="dcrs-related-grid">

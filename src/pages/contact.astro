@@ -4,8 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Contact Us | Dubai Car Repair Service — Al Satwa Workshop";
-const pageDescription = "Contact Dubai Car Repair Service at 222 Al Satwa Rd, Dubai. Call or WhatsApp +971 56 612 1423 for workshop bookings or mobile mechanic assistance. Open daily 7AM–10PM.";
+const pageTitle = "Contact Us | Dubai Car Repair Service — Al Satwa, Dubai";
+const pageDescription = "Book car repair in Dubai or request a mobile mechanic. Visit 222 Al Satwa Rd or call/WhatsApp +971 56 612 1423. Open 7 days a week, 7:00 AM – 10:00 PM.";
 
 // ---------------------------------------------------------------------------
 // Contact Info & Data
@@ -73,17 +73,28 @@ const pageSchema = {
             "url": "https://dubaicarrepairservice.com/contact",
             "telephone": "+971566121423",
             "image": "https://dubaicarrepairservice.com/img/logo.webp",
-            "priceRange": "AED 80 - AED 2,500",
+            "priceRange": "AED 89 - AED 5000",
             "currenciesAccepted": "AED",
             "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "222 Al Satwa Rd - Al Satwa",
+                "streetAddress": "222 Al Satwa Rd, Al Satwa",
                 "addressLocality": "Dubai",
                 "addressRegion": "Dubai",
                 "postalCode": "00000",
                 "addressCountry": "AE"
             },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 25.231218,
+                "longitude": 55.277187
+            },
+            "sameAs": [
+                "https://maps.google.com/?cid=9651383983944090188",
+                "https://www.facebook.com/share/17eHKHA45x/",
+                "https://www.instagram.com/dubaicarrepairservice",
+                "https://www.pinterest.com/dubaicarrepairservice/"
+            ],
             "openingHoursSpecification": [{
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -129,9 +140,10 @@ const pageSchema = {
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    omitDefaultSchema={true}
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-contact-page">
 

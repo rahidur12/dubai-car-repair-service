@@ -5,8 +5,8 @@ import service5Image from '../../assets/images/service5.webp';
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Car Battery Replacement Dubai | Mobile Battery Service";
-const pageDescription = "Car battery replacement in Dubai from AED 150. Battery testing, charging system checks & mobile fitting across Dubai. Call or WhatsApp 7AM-10PM.";
+const pageTitle = "Car Battery Replacement Dubai | 30-Min Fitting (AED 150+)";
+const pageDescription = "Fast car battery replacement in Dubai from AED 150. Free load & alternator test, genuine Bosch, Varta & Amaron batteries with warranty. Workshop or mobile.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
@@ -125,10 +125,10 @@ const processSteps = [
 ];
 
 const pricingRows = [
-    { type: "Standard Flooded (SLI)", price: "AED 150 – 250", warranty: "Warranty available" },
-    { type: "EFB (Enhanced Flooded)", price: "AED 250 – 380", warranty: "Warranty available" },
-    { type: "AGM (Premium)", price: "AED 380 – 650", warranty: "Warranty available" },
-    { type: "Battery Health & System Test", price: "AED 30 – 50", warranty: "N/A" }
+    { type: "Standard Flooded (SLI)", price: "AED 150 – 250", warranty: "12-month manufacturer warranty card + 6-month / 10,000 km workmanship" },
+    { type: "EFB (Enhanced Flooded)", price: "AED 250 – 380", warranty: "12–18 month manufacturer warranty card + 6-month / 10,000 km workmanship" },
+    { type: "AGM (Start-Stop & European)", price: "AED 380 – 650", warranty: "12–18 month manufacturer warranty card + BMS/ECU coding quoted upfront" },
+    { type: "Digital Load & Alternator Test", price: "Free with battery replacement", warranty: "AED 30–50 standalone diagnostic if replacement isn't needed" }
 ];
 
 const makes = [
@@ -189,32 +189,24 @@ const reasons = [
 
 const faqs = [
     {
-        q: "How long does a car battery last in Dubai?",
-        a: "In Dubai's warm climate, most car batteries last between two and three years. High ambient temperatures accelerate chemical reactions and fluid loss within the battery. Having your battery tested during regular service once it reaches two years helps you catch deterioration before an unexpected starting failure."
+        q: "How much does car battery replacement cost in Dubai?",
+        a: "At Dubai Car Repair Service, standard flooded (SLI) batteries start from AED 150–250, EFB batteries cost AED 250–380, and AGM batteries for start-stop and European vehicles range from AED 380–650 depending on Ah capacity and brand. Standard installation, terminal cleaning, digital load/alternator testing, and old-battery recycling are included."
     },
     {
-        q: "Can you replace my car battery at my home or office in Dubai?",
-        a: "Yes, we offer mobile battery replacement across Dubai, subject to technician availability and location. A technician can come to your home, office parking, or roadside to test your existing battery and install a replacement on-site."
+        q: "What warranty is included with a replacement car battery?",
+        a: "All replacement batteries come with a stamped manufacturer warranty card (typically 12 to 18 months depending on battery brand and tier), backed by our 6-month / 10,000 km workmanship guarantee on fitting and connections."
     },
     {
-        q: "How do I know if my battery needs replacing or just recharging?",
-        a: "A digital battery test measures voltage, internal resistance, and cranking power under load. If the test shows that internal cells are damaged or the battery cannot hold sufficient charge, replacement is necessary. If the battery is healthy and was only discharged (for example, by leaving lights on), recharging it may be sufficient."
+        q: "How quickly can a mobile technician arrive and fit my battery?",
+        a: "Once our mobile mechanic arrives at your location (subject to Dubai area, traffic, and technician availability), battery testing and replacement typically take around 30 minutes—including terminal cleaning, charging check, and BMS registration where required."
     },
     {
-        q: "What battery brands do you supply in Dubai?",
-        a: "Subject to vehicle specifications and supplier availability, common brands include Bosch, Exide, Varta, Amaron, and ACDelco. Our technicians recommend a battery that matches your car manufacturer's technical requirements."
+        q: "Do European and Start-Stop cars need AGM batteries and BMS/ECU coding?",
+        a: "Yes. Vehicles with Start-Stop systems, regenerative braking, or Intelligent Battery Sensors (common on BMW, Mercedes-Benz, Audi, Volkswagen, Porsche, and Land Rover) require EFB or AGM batteries plus computerized BMS/ECU registration so the alternator charges the new battery at the correct voltage profile."
     },
     {
-        q: "Does my car require an AGM battery?",
-        a: "Vehicles with automatic stop-start technology, regenerative braking, or heavy electrical equipment generally require an AGM or EFB battery. Fitting a standard flooded battery to an AGM-specified vehicle can cause rapid battery wear and electrical faults. We check your vehicle's factory specifications before installing a replacement."
-    },
-    {
-        q: "What factors determine car battery replacement costs in Dubai?",
-        a: "Battery replacement cost depends primarily on battery type (standard flooded, EFB, or AGM), capacity (Ah rating), physical size, and brand. Standard installation and basic charging testing are included, while specialized computer registration for certain vehicles is confirmed upfront."
-    },
-    {
-        q: "Could my starting problem be caused by something other than the battery?",
-        a: "Yes. A worn starter motor, a failing alternator, loose or corroded battery cables, or a parasitic electrical drain can cause similar symptoms to a dead battery. Our technicians test the charging and starting system to confirm the true cause before replacing any parts."
+        q: "How do I know if I need a jump start or a full battery replacement?",
+        a: "We follow a test-before-replace policy: our technician checks both your battery's Cold Cranking Amps (CCA)/internal resistance and your alternator's charging output before fitting a new unit. If the battery only drained from leaving lights on and tests healthy, a boost or recharge is recommended instead of replacement."
     }
 ];
 
@@ -274,6 +266,12 @@ const pageSchema = {
                 {
                     "@type": "ListItem",
                     "position": 2,
+                    "name": "Services",
+                    "item": "https://dubaicarrepairservice.com/#services"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
                     "name": "Car Battery Replacement Dubai",
                     "item": "https://dubaicarrepairservice.com/car-battery-replacement-dubai"
                 }
@@ -298,9 +296,10 @@ const pageSchema = {
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/service5.webp"
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-service-page">
 
@@ -311,7 +310,7 @@ const pageSchema = {
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Services</a></li>
+                        <li><a href="/#services">Services</a></li>
                         <li aria-current="page">Car Battery Replacement Dubai</li>
                     </ol>
                 </nav>
@@ -320,8 +319,14 @@ const pageSchema = {
                     Car Battery Replacement Dubai - Mobile &amp; Workshop Fitting
                 </h1>
                 <p class="dcrs-hero-banner__lead">
-                    Car battery replacement in Dubai involves checking your existing battery, testing the vehicle's charging system, and installing a suitable replacement when necessary. Dubai Car Repair Service provides battery testing and replacement for different vehicle makes and models. You can visit our Al Satwa workshop or request mobile battery replacement at your home, office, or roadside location, subject to availability. Our technicians check the battery specifications and installation requirements to help ensure reliable starting performance.
+                    Car battery replacement in Dubai involves checking your existing battery, testing the vehicle's charging system, and installing a suitable replacement when necessary. Dubai Car Repair Service provides battery testing and replacement for different vehicle makes and models. You can visit our Al Satwa workshop or request mobile battery replacement at your home, office, or roadside location, subject to availability.
                 </p>
+                <div class="dcrs-hero-facts" aria-label="Battery service quick facts">
+                    <span>✓ From AED 150</span>
+                    <span>✓ 30-Min Fitting</span>
+                    <span>✓ Free Load &amp; Alternator Test</span>
+                    <span>✓ Manufacturer Warranty Card Included</span>
+                </div>
                 <div class="dcrs-hero-banner__actions">
                     <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
                         <Fragment set:html={icons.phone} /> Call {phoneDisplay}
@@ -422,7 +427,7 @@ const pageSchema = {
                 </div>
 
                 <p class="dcrs-pricing-disclaimer">
-                    <Fragment set:html={icons.info} /> Battery testing and charging-system checks are included with every battery replacement purchase. Standalone battery health and charging tests are AED 30–50 if replacement is not required. Standard installation is included in the quoted battery replacement price. Specialized battery registration via scan tool for certain modern vehicles is quoted upfront when required by manufacturer specifications.
+                    <Fragment set:html={icons.info} /> <strong>Test-Before-Replace Promise &amp; Eco Disposal:</strong> We always test both your battery (CCA/resistance) and alternator before recommending replacement, and safely recycle your old lead-acid battery at no extra cost. Standard fitting is included; BMS/ECU registration for equipped vehicles is confirmed upfront.
                 </p>
             </div>
         </section>
@@ -481,7 +486,7 @@ const pageSchema = {
 
                     <!-- Right: Types Explained -->
                     <div class="dcrs-types-card">
-                        <h3 class="dcrs-types-card__title">Battery Types Explained</h3>
+                        <h3 class="dcrs-types-card__title">Battery Types &amp; BMS/ECU Coding</h3>
                         <div class="dcrs-types-list">
                             {batteryTypes.map((bt) => (
                                 <div class="dcrs-type-item">
@@ -494,7 +499,7 @@ const pageSchema = {
                         </div>
                         <div class="dcrs-notice-box">
                             <span class="dcrs-notice-box__icon"><Fragment set:html={icons.info} /></span>
-                            <p>No single battery type is universally best for every car. Our mechanics check your vehicle's factory requirements to install the appropriate specification.</p>
+                            <p>For Start-Stop and European vehicles (BMW, Mercedes-Benz, Audi, VW, Porsche, Land Rover), we perform computerized <strong>BMS/ECU battery registration</strong> so your alternator calibrates its charging profile properly—plus complimentary old-battery eco recycling.</p>
                         </div>
                     </div>
 
@@ -629,7 +634,7 @@ const pageSchema = {
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <div class="dcrs-kicker">More Services</div>
-                    <h2 class="dcrs-heading__title">Related Services You May Need</h2>
+                    <h2 class="dcrs-heading__title">Related Car Repair Services</h2>
                 </div>
 
                 <div class="dcrs-related-grid">
@@ -958,6 +963,25 @@ const pageSchema = {
         margin: 0 0 2rem;
     }
 
+    .dcrs-hero-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 0 0 1.65rem;
+    }
+
+    .dcrs-hero-facts span {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(251, 249, 244, 0.1);
+        border: 1px solid rgba(212, 142, 51, 0.45);
+        color: var(--white);
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 0.42rem 0.8rem;
+        border-radius: 4px;
+    }
+
     .dcrs-hero-banner__actions {
         display: flex;
         flex-wrap: wrap;
@@ -967,7 +991,26 @@ const pageSchema = {
     }
 
     @media (max-width: 480px) {
-        .dcrs-hero-banner__actions {
+        .dcrs-hero-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 0 0 1.65rem;
+    }
+
+    .dcrs-hero-facts span {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(251, 249, 244, 0.1);
+        border: 1px solid rgba(212, 142, 51, 0.45);
+        color: var(--white);
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 0.42rem 0.8rem;
+        border-radius: 4px;
+    }
+
+    .dcrs-hero-banner__actions {
             flex-direction: column;
             align-items: stretch;
         }

@@ -5,8 +5,8 @@ import service2Image from '../../assets/images/service2.webp';
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Car Engine Repair Dubai | Diagnostics & Overhaul Service";
-const pageDescription = "Car engine repair in Dubai from AED 100. Professional computer diagnostics, timing belt replacement, head gasket repairs & overhauls at 222 Al Satwa Road. Call or WhatsApp.";
+const pageTitle = "Car Engine Repair Dubai | OBD-II Diagnostics & Overhaul";
+const pageDescription = "Diagnostic-first car engine repair in Dubai. Check-engine light scanning, timing belts, head gaskets, oil leaks & overhauls in Al Satwa. Upfront quotes.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
@@ -197,16 +197,16 @@ const faqs = [
         a: "In Dubai's intense summer climate, ambient temperatures exceeding 45°C place heavy demand on the engine's cooling system. Common causes of overheating include coolant leaks from brittle hoses or radiator end tanks, a failed thermostat stuck closed, a worn water pump, an inoperative cooling fan or relay, or a leaking cylinder head gasket. Driving an overheating vehicle can cause rapid cylinder head warpage, so the engine should be switched off promptly."
     },
     {
+        q: "What triggers a Check Engine Light, and can I keep driving?",
+        a: "A solid Check Engine Light can stem from ignition misfires, faulty oxygen or MAF sensors, EVAP leaks, or catalytic converter issues. If the light is steady and the engine runs smoothly, drive gently and book an OBD-II scan soon. If the Check Engine Light is flashing, the engine is actively misfiring—pull over safely and switch it off to avoid catalytic converter or internal engine damage."
+    },
+    {
         q: "How much does car engine repair or an overhaul cost in Dubai?",
-        a: "Engine repair costs vary widely based on vehicle make, engine layout, and the extent of the issue. Diagnostic scans generally start from AED 100–200, minor tune-ups range from AED 150–450, and timing belt replacements range from AED 600–1,800. Major mechanical repairs such as cylinder head gasket replacement start from AED 1,200, while complete engine overhauls typically start from AED 3,500 depending on parts and machining requirements. A written estimate is always provided after initial diagnosis."
+        a: "OBD-II engine diagnostics start from AED 100–200, engine tune-ups range from AED 150–450, oil leak repairs start from AED 150, and timing belt replacements start from AED 600. Major mechanical work such as head gasket replacement starts from AED 1,200, while complete engine overhauls start from AED 3,500. You receive a written quote after inspection."
     },
     {
-        q: "Why is my engine consuming oil between service intervals?",
-        a: "Sustained high operating temperatures in Dubai accelerate oil thinning and evaporation. However, noticeable oil consumption (requiring frequent top-ups between scheduled services) typically indicates either external leaks from hardened valve cover gaskets, oil pan seals, or crankshaft seals, or internal consumption caused by worn valve stem seals or sticking piston rings. A workshop inspection and compression check help identify the exact source."
-    },
-    {
-        q: "Can engine repairs be done at my location, or is workshop service required?",
-        a: "Initial computer diagnostic scans, battery jumps, and select external sensor replacements can be performed on-site. However, major mechanical engine work-including timing belt replacements, cylinder head gasket repairs, internal diagnostics requiring vehicle hoists, and full engine overhauls-must be completed at our Al Satwa workshop, where lifting equipment, specialized tooling, and clean assembly bays are available."
+        q: "Do your engine repairs come with a warranty?",
+        a: "Yes. Completed engine repairs and OEM-specification replacement parts at Dubai Car Repair Service are backed by our 6-month / 10,000 km workmanship and parts warranty."
     }
 ];
 
@@ -267,6 +267,12 @@ const pageSchema = {
                 {
                     "@type": "ListItem",
                     "position": 2,
+                    "name": "Services",
+                    "item": "https://dubaicarrepairservice.com/#services"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
                     "name": "Car Engine Service Dubai",
                     "item": "https://dubaicarrepairservice.com/car-engine-service-dubai"
                 }
@@ -291,9 +297,10 @@ const pageSchema = {
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/service2.webp"
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-service-page">
 
@@ -304,7 +311,7 @@ const pageSchema = {
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Services</a></li>
+                        <li><a href="/#services">Services</a></li>
                         <li aria-current="page">Car Engine Service Dubai</li>
                     </ol>
                 </nav>
@@ -384,11 +391,29 @@ const pageSchema = {
         <section class="dcrs-section dcrs-section--tint" id="pricing">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
-                    <div class="dcrs-kicker">Fast and Affordable Pricing</div>
+                    <div class="dcrs-kicker">Indicative Pricing &amp; Turnaround</div>
                     <h2 class="dcrs-heading__title">Car Engine Repair &amp; Overhaul Pricing Guide</h2>
                     <p class="dcrs-heading__sub">
                         Transparent written estimates confirmed following diagnostic evaluation. Costs depend on engine displacement, cylinder count, component accessibility, and required parts.
                     </p>
+                </div>
+
+                <div class="dcrs-engine-strip" aria-label="Indicative engine pricing and turnaround">
+                    <div class="dcrs-engine-strip__item">
+                        <span class="dcrs-engine-strip__label">OBD-II Engine Diagnostics</span>
+                        <strong>From AED 100</strong>
+                        <span>30–45 mins</span>
+                    </div>
+                    <div class="dcrs-engine-strip__item">
+                        <span class="dcrs-engine-strip__label">Engine Tune-Up</span>
+                        <strong>From AED 150</strong>
+                        <span>1–2 hrs</span>
+                    </div>
+                    <div class="dcrs-engine-strip__item">
+                        <span class="dcrs-engine-strip__label">Oil / Coolant Leak &amp; Timing Belt</span>
+                        <strong>Written Quote</strong>
+                        <span>After workshop inspection</span>
+                    </div>
                 </div>
 
                 <div class="dcrs-table-wrapper">
@@ -578,7 +603,7 @@ const pageSchema = {
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <div class="dcrs-kicker">More Services</div>
-                    <h2 class="dcrs-heading__title">Related Services You May Need</h2>
+                    <h2 class="dcrs-heading__title">Related Car Repair Services</h2>
                 </div>
 
                 <div class="dcrs-related-grid">
@@ -1243,6 +1268,47 @@ const pageSchema = {
         color: var(--steel);
         margin: 0;
         line-height: 1.5;
+    }
+
+    .dcrs-engine-strip {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin: 0 auto 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .dcrs-engine-strip {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .dcrs-engine-strip__item {
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-top: 3px solid var(--brass);
+        border-radius: 6px;
+        padding: 1.15rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .dcrs-engine-strip__label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    .dcrs-engine-strip__item strong {
+        font-family: var(--font-mono, monospace);
+        font-size: 1.15rem;
+        color: var(--brass-deep);
+    }
+
+    .dcrs-engine-strip__item span:last-child {
+        font-size: 0.8rem;
+        color: var(--steel);
     }
 
     .dcrs-table-wrapper {

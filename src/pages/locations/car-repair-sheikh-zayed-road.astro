@@ -112,7 +112,7 @@ const pageSchema = {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Locations",
-                    "item": "https://dubaicarrepairservice.com/#service"
+                    "item": "https://dubaicarrepairservice.com/#services"
                 },
                 {
                     "@type": "ListItem",
@@ -217,9 +217,11 @@ const relatedServices = [
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/loc2.webp"
+    omitDefaultSchema={true}
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-location-page">
 
@@ -230,7 +232,7 @@ const relatedServices = [
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Locations</a></li>
+                        <li><a href="/#services">Locations</a></li>
                         <li aria-current="page">Car Repair Sheikh Zayed Road</li>
                     </ol>
                 </nav>
@@ -454,11 +456,11 @@ const relatedServices = [
                         Key coverage areas for mobile dispatches, corporate towers, and residential call-outs include:
                     </p>
                     <ul class="dcrs-location-bullets">
-                        <li><strong>DIFC &amp; Trade Centre:</strong> Quick access to commercial towers, exhibition gates, and multi-level parking decks.</li>
-                        <li><strong>Downtown Dubai &amp; Business Bay:</strong> Convenient on-site assistance at residential towers, office garages, and nearby arterial routes.</li>
-                        <li><strong>Al Quoz &amp; Al Safa:</strong> Prompt mobile dispatch near central interchanges, service roads, and commercial areas.</li>
-                        <li><strong>Dubai Marina &amp; JLT:</strong> Southern corridor coverage for high-rise residential basements and highway slip roads.</li>
-                        <li><strong>Barsha &amp; Mall of the Emirates:</strong> Central roadside support along major E11 flyovers, service lanes, and retail parking areas.</li>
+                        <li><strong>Trade Centre Roundabout &amp; DIFC:</strong> Just ~5 minutes (~3 km) from our 222 Al Satwa Rd workshop—rapid mobile access to commercial towers, exhibition gates, and multi-level parking decks.</li>
+                        <li><strong>City Walk, Downtown Dubai &amp; Business Bay:</strong> ~7–10 minutes from our Al Satwa base for on-site assistance in residential towers, mall garages, and corporate parking bays.</li>
+                        <li><strong>Al Quoz, Al Wasl &amp; Al Safa:</strong> Prompt mobile dispatch along central E11 interchanges, service roads, and industrial corridors.</li>
+                        <li><strong>Al Barsha &amp; Mall of the Emirates:</strong> Roadside and covered parking coverage along central Sheikh Zayed Road flyovers and service lanes.</li>
+                        <li><strong>Dubai Marina &amp; JLT:</strong> Southern E11 corridor coverage for high-rise residential basements and nearby service roads.</li>
                     </ul>
                     <p class="dcrs-body-text">
                         Whether you need a scheduled mobile inspection at your office tower or urgent assistance in a permitted roadside space, our mobile mechanics provide dependable support. Arrival times depend on real-time traffic flow and current technician availability.

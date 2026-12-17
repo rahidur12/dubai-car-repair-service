@@ -5,8 +5,8 @@ import service6Image from '../../assets/images/service6.webp';
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Car AC Repair Dubai | Gas Refill & Compressor Service";
-const pageDescription = "Car AC repair in Dubai from AED 100. Professional AC diagnostics, gas refilling, leak detection & compressor repairs at our Al Satwa workshop. Open daily 7AM-10PM.";
+const pageTitle = "Car AC Repair Dubai | Gas Refill & Compressor Fix (AED 100+)";
+const pageDescription = "Expert car AC repair in Dubai from AED 100. Leak detection, R134a/R1234yf gas refill, compressor & condenser repair at our Al Satwa workshop or mobile.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
@@ -124,44 +124,34 @@ const serviceSteps = [
 
 const pricingRows = [
     {
-        service: "AC Gas Refill (R134a)",
-        price: "AED 100 – 180",
-        includes: "System evacuation, R134a refrigerant recharge by weight & operating pressure check"
+        service: "AC Performance Check & Leak Diagnosis",
+        price: "From AED 100",
+        time: "30–45 mins",
+        includes: "Manifold gauge pressure test, electronic/UV leak detection & written diagnostic assessment before adding gas"
     },
     {
-        service: "AC Gas Refill (R1234yf)",
-        price: "AED 200 – 350",
-        includes: "Dedicated R1234yf recovery, vacuum evacuation & precision recharge by weight"
+        service: "R134a / R1234yf AC Gas Refill (Weighed Recharge)",
+        price: "AED 130 – 380",
+        time: "30–60 mins",
+        includes: "System evacuation, vacuum moisture removal & gram-accurate R134a or R1234yf refrigerant recharge with compatible compressor oil"
     },
     {
-        service: "Comprehensive AC Service",
-        price: "AED 250 – 450",
-        includes: "Full system check, refrigerant recharge, basic leak check, condenser rinse & vent test"
+        service: "Cabin AC Filter Replacement",
+        price: "AED 50 – 150",
+        time: "15–20 mins",
+        includes: "OEM-specification cabin microfilter replacement & housing debris clean-out"
     },
     {
-        service: "AC Compressor Replacement",
-        price: "AED 600 – 1,800",
-        includes: "Compressor removal & fitment labour; unit price, refrigerant & oil quoted by vehicle spec"
+        service: "AC Leak Repair (Seals, O-Rings, Hoses)",
+        price: "AED 250 – 750",
+        time: "1–3 hrs",
+        includes: "Replacement of leaking O-rings, valve cores, seals, or pressure hoses with system pressure retest"
     },
     {
-        service: "AC Condenser Replacement",
-        price: "AED 400 – 900",
-        includes: "Condenser fitment & line inspection; refrigerant evacuation & recharge quoted as required"
-    },
-    {
-        service: "Expansion Valve Replacement",
-        price: "AED 250 – 500",
-        includes: "Valve installation & system pressure retest; refrigerant service quoted separately"
-    },
-    {
-        service: "Cabin Air Filter Replacement",
-        price: "AED 80 – 150",
-        includes: "OEM-specification cabin filter replacement & housing inspection"
-    },
-    {
-        service: "AC Diagnostic & Leak Inspection",
-        price: "AED 50 – 100",
-        includes: "Manifold pressure scan, electronic/UV dye leak testing & written assessment"
+        service: "AC Condenser / Evaporator / Compressor Replacement",
+        price: "Quoted after diagnosis",
+        time: "Based on vehicle",
+        includes: "OEM or OEM-spec unit fitment backed by our 6-month / 10,000 km workmanship & parts warranty; vacuum & recharge itemized upfront"
     }
 ];
 
@@ -200,36 +190,32 @@ const reasons = [
 
 const faqs = [
     {
-        q: "Why is my car AC blowing warm air in Dubai?",
-        a: "Car air conditioning can blow warm air for several reasons, including low refrigerant caused by a leak, a failing compressor or clutch, a blocked condenser, an electrical relay fault, or a clogged cabin air filter. Because multiple issues cause similar symptoms, technicians connect manifold gauges and perform a leak check to determine the exact fault before recommending repairs."
+        q: "How much does car AC repair cost in Dubai?",
+        a: "An AC performance check and leak diagnosis starts from AED 100, weighed R134a or R1234yf AC gas refills range from AED 130 to AED 380, cabin AC filter replacements cost AED 50 to AED 150, and AC leak repairs (seals, O-rings, or hoses) range from AED 250 to AED 750. Condenser, evaporator, or compressor replacements are quoted in writing after inspection and backed by our 6-month / 10,000 km workmanship and parts warranty."
     },
     {
-        q: "Can I simply refill AC gas without fixing a leak?",
-        a: "Refilling refrigerant without repairing an active leak is only a temporary fix. Refrigerant will escape again over days or weeks, and operating a leaking system allows air and moisture to enter, which can damage the compressor and internal lubricants. We recommend locating and repairing the leak before recharging the system."
+        q: "What is the difference between R134a and R1234yf refrigerant compatibility?",
+        a: "R134a and R1234yf are distinct automotive refrigerants engineered for different compressors, pressures, and PAG/POE oils. Most vehicles built up to the mid-2010s use R134a, while many newer European, American, and late-model vehicles specify R1234yf. They require separate recovery machines and couplers and must never be mixed—our technicians verify your under-hood specification label first."
     },
     {
-        q: "How often should I have my car AC serviced in Dubai?",
-        a: "Given Dubai's extreme summer heat, we recommend having your car's AC system checked once a year, preferably in spring before peak temperatures arrive. An annual inspection includes checking operating pressures, inspecting the cabin filter, checking condenser fins for debris, and verifying overall cooling performance."
+        q: "How long does a car AC service or gas refill take?",
+        a: "A complete AC performance check, manifold pressure test, and UV leak diagnosis typically takes 30 to 45 minutes. A vacuum evacuation and weighed refrigerant recharge takes 30 to 60 minutes, while seal, O-ring, or hose leak repairs take 1 to 3 hours depending on vehicle layout."
     },
     {
-        q: "What is the difference between R134a and R1234yf refrigerant?",
-        a: "R134a and R1234yf are different chemical refrigerants engineered for specific AC systems. R134a is found in many older and select modern vehicles, while R1234yf is used in many newer vehicles to comply with lower environmental emissions standards. They require different service fittings, recovery machines, and compatible oils, and they must never be mixed."
+        q: "Why does my car AC blow warm air when stopped in Dubai traffic?",
+        a: "Warm air at idle that cools down while cruising usually points to weak condenser cooling fan operation, dust-clogged condenser fins restricting airflow, low refrigerant pressure, or an expansion valve struggling at low engine RPM. Our diagnostic pressure test isolates the exact cause before recommending any repair."
     },
     {
-        q: "How much does a car AC compressor repair or replacement cost in Dubai?",
-        a: "AC compressor replacement costs typically range from AED 600 to AED 1,800 depending on vehicle make, model, engine size, and whether an OEM or aftermarket unit is selected. European and luxury vehicles generally have higher component costs than Japanese or Korean models. We provide a clear, itemized quote after inspecting the vehicle."
-    },
-    {
-        q: "Do you provide mobile car AC repair in Dubai?",
-        a: "We offer mobile assistance across Dubai for initial AC diagnostics and basic refrigerant top-ups where site conditions allow. However, extensive repairs involving component replacement, system flushing, or deep vacuum evacuation are best performed at our Al Satwa workshop, where dedicated recovery equipment is installed."
+        q: "Should I book mobile car AC repair or visit your Al Satwa workshop?",
+        a: "Our mobile mechanics can perform initial AC pressure diagnostics and straightforward refrigerant top-ups at your home or office where the system holds pressure. However, if leak repairs, deep vacuum evacuation, or compressor and condenser replacements are needed, our Al Satwa workshop has dedicated recovery stations and lift bays to resolve the fault permanently."
     }
 ];
 
 const relatedServices = [
-    { icon: "tools", name: "Annual Car Maintenance Dubai", desc: "Comprehensive scheduled service packages for UAE driving", href: "/car-maintenance-dubai" },
-    { icon: "car", name: "Mobile Car Repair Dubai", desc: "On-site diagnostic, battery & basic AC support", href: "/mobile-car-repair-dubai" },
-    { icon: "search", name: "Full Car Check Up", desc: "Pre-purchase, electrical, and cooling system inspections", href: "/car-inspection-dubai" },
-    { icon: "mapPin", name: "Car AC Repair Satwa", desc: "Fast neighborhood AC diagnostics at 222 Al Satwa Road", href: "/car-repair-al-satwa" }
+    { icon: "battery", name: "Car Battery Replacement Dubai", desc: "Free load & alternator testing with genuine Bosch, Varta & Amaron batteries", href: "/car-battery-replacement-dubai" },
+    { icon: "oilCan", name: "Engine Oil Change Dubai", desc: "Synthetic motor oil, OEM filter & complimentary safety check", href: "/engine-oil-change-dubai" },
+    { icon: "car", name: "Mobile Car Repair Dubai", desc: "On-site diagnostics, battery fitting & basic AC support across Dubai", href: "/mobile-car-repair-dubai" },
+    { icon: "tools", name: "Car Maintenance Dubai", desc: "Minor & major scheduled servicing packages with AC checks", href: "/car-maintenance-dubai" }
 ];
 
 // ---------------------------------------------------------------------------
@@ -276,6 +262,12 @@ const pageSchema = {
                 {
                     "@type": "ListItem",
                     "position": 2,
+                    "name": "Services",
+                    "item": "https://dubaicarrepairservice.com/#services"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
                     "name": "Car AC Repair Dubai",
                     "item": "https://dubaicarrepairservice.com/car-ac-repair-dubai"
                 }
@@ -300,9 +292,10 @@ const pageSchema = {
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/service6.webp"
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-service-page">
 
@@ -313,7 +306,7 @@ const pageSchema = {
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Services</a></li>
+                        <li><a href="/#services">Services</a></li>
                         <li aria-current="page">Car AC Repair Dubai</li>
                     </ol>
                 </nav>
@@ -393,10 +386,10 @@ const pageSchema = {
         <section class="dcrs-section dcrs-section--tint" id="pricing">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
-                    <div class="dcrs-kicker">Fast and Affordable Pricing</div>
-                    <h2 class="dcrs-heading__title">Car AC Repair &amp; Gas Refill Pricing Guide</h2>
+                    <div class="dcrs-kicker">Diagnostic-First Pricing</div>
+                    <h2 class="dcrs-heading__title">Car AC Repair Cost in Dubai</h2>
                     <p class="dcrs-heading__sub">
-                        Clear, transparent estimates before work begins. Prices vary by refrigerant specification (R134a vs. R1234yf), vehicle make, and system condition.
+                        We run manifold gauge pressure tests and electronic/UV leak detection <strong>before</strong> adding gas—so you never waste money gassing a leaking system.
                     </p>
                 </div>
 
@@ -405,7 +398,8 @@ const pageSchema = {
                         <thead>
                             <tr>
                                 <th>Service / Repair</th>
-                                <th>Starting Price</th>
+                                <th>Cost (AED)</th>
+                                <th>Est. Time</th>
                                 <th>Inclusions &amp; Scope</th>
                             </tr>
                         </thead>
@@ -414,6 +408,7 @@ const pageSchema = {
                                 <tr>
                                     <td class="dcrs-table-service">{r.service}</td>
                                     <td class="dcrs-table-price">{r.price}</td>
+                                    <td class="dcrs-table-time">{r.time}</td>
                                     <td class="dcrs-table-includes">{r.includes}</td>
                                 </tr>
                             ))}
@@ -632,7 +627,7 @@ const pageSchema = {
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <div class="dcrs-kicker">More Services</div>
-                    <h2 class="dcrs-heading__title">Related Services You May Need</h2>
+                    <h2 class="dcrs-heading__title">Related Car Repair Services</h2>
                 </div>
 
                 <div class="dcrs-related-grid">
@@ -1443,6 +1438,13 @@ const pageSchema = {
         color: var(--brass-deep);
         word-break: normal;
         overflow-wrap: break-word;
+    }
+
+    .dcrs-table-time {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.84rem;
+        color: var(--steel);
+        white-space: nowrap;
     }
 
     .dcrs-table-includes {

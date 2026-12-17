@@ -5,8 +5,8 @@ import service7Image from '../../assets/images/service7.webp';
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Mobile Car Repair Dubai – On-Site Mechanic Across Dubai | From AED 30";
-const pageDescription = "Professional mobile car repair across all areas of Dubai. On-site mechanic for battery replacement, jump starts, diagnostics, oil changes & minor repairs. Call-out from AED 30. Call or WhatsApp.";
+const pageTitle = "Mobile Car Repair Dubai | Mechanic at Your Door (AED 55+)";
+const pageDescription = "Certified mobile mechanic in Dubai at your home, office, or roadside. Battery change, oil change, AC gas refill, diagnostics & puncture repair. Call now.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
@@ -185,10 +185,10 @@ const locationGroups = [
     },
     {
         title: "Eastern & Northern Dubai",
-        badge: "13 Areas",
-        desc: "On-site vehicle support across eastern communities, airport corridors, creek developments, and northern Dubai districts.",
+        badge: "14 Areas",
+        desc: "On-site vehicle support across eastern communities, airport corridors, Deira, creek developments, and northern Dubai districts.",
         areas: [
-            "Mirdif", "Al Nahda", "International City", "Dubai Silicon Oasis",
+            "Deira", "Mirdif", "Al Nahda", "International City", "Dubai Silicon Oasis",
             "Academic City", "Nad Al Hamar", "Al Warqa", "Al Qusais",
             "Muhaisnah", "Al Twar", "Dubai Festival City", "Dubai Creek Harbour",
             "Ras Al Khor"
@@ -342,7 +342,7 @@ const pageSchema = {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Services",
-                    "item": "https://dubaicarrepairservice.com/#service"
+                    "item": "https://dubaicarrepairservice.com/#services"
                 },
                 {
                     "@type": "ListItem",
@@ -371,9 +371,10 @@ const pageSchema = {
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/service7.webp"
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-service-page">
 
@@ -384,7 +385,7 @@ const pageSchema = {
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Services</a></li>
+                        <li><a href="/#services">Services</a></li>
                         <li aria-current="page">Mobile Car Repair Dubai</li>
                     </ol>
                 </nav>
@@ -675,7 +676,7 @@ const pageSchema = {
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <div class="dcrs-kicker">More Services</div>
-                    <h2 class="dcrs-heading__title">Related Services You May Need</h2>
+                    <h2 class="dcrs-heading__title">Related Car Repair Services</h2>
                 </div>
 
                 <div class="dcrs-related-grid">

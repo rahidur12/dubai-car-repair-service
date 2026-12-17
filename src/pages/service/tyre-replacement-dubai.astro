@@ -5,8 +5,8 @@ import service3Image from '../../assets/images/service3.webp';
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Tyre Replacement Dubai | Supply, Fitting, Balancing & Alignment";
-const pageDescription = "Tyre replacement and fitting in Dubai from AED 150 per tyre. Tyre supply, wheel mounting, dynamic balancing & 4-wheel alignment at 222 Al Satwa Road. Call or WhatsApp.";
+const pageTitle = "Tyre Replacement & Wheel Alignment Dubai | From AED 120";
+const pageDescription = "Car tyre change, 3D laser wheel alignment & balancing in Dubai from AED 120. Fresh DOT-verified major tyre brands fitted at our Al Satwa workshop.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
@@ -375,7 +375,7 @@ const pageSchema = {
             },
             "offers": {
                 "@type": "Offer",
-                "price": 150,
+                "price": 120,
                 "priceCurrency": "AED",
                 "availability": "https://schema.org/InStock"
             }
@@ -393,6 +393,12 @@ const pageSchema = {
                 {
                     "@type": "ListItem",
                     "position": 2,
+                    "name": "Services",
+                    "item": "https://dubaicarrepairservice.com/#services"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
                     "name": "Tyre Replacement Dubai",
                     "item": "https://dubaicarrepairservice.com/tyre-replacement-dubai"
                 }
@@ -417,9 +423,10 @@ const pageSchema = {
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/service3.webp"
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-service-page">
 
@@ -430,16 +437,16 @@ const pageSchema = {
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Services</a></li>
+                        <li><a href="/#services">Services</a></li>
                         <li aria-current="page">Tyre Replacement Dubai</li>
                     </ol>
                 </nav>
-                <span class="dcrs-badge">Al Satwa, Dubai · All Tyre Brands · Alignment &amp; Balancing</span>
+                <span class="dcrs-badge">From AED 120 · Fresh DOT-Verified Brands · 3D Laser Alignment &amp; Balancing</span>
                 <h1 class="dcrs-hero-banner__title">
                     Tyre Replacement &amp; Fitting Dubai - Balancing &amp; Alignment
                 </h1>
                 <p class="dcrs-hero-banner__lead">
-                    Need a tyre change or replacement in Dubai? At Dubai Car Repair Service in Al Satwa, we supply and fit brand-new tyres for all passenger cars, SUVs, and 4x4s. Every tyre replacement is backed by expert wheel mounting, dynamic balancing, and wheel alignment checks to ensure maximum grip, safe braking, and smooth highway handling. From AED 150 per tyre.
+                    Need a tyre change or wheel alignment in Dubai? At Dubai Car Repair Service in Al Satwa, we supply and fit fresh DOT-verified tyres for all passenger cars, SUVs, and 4x4s. Every tyre replacement is backed by precision wheel mounting, dynamic balancing, and 3D laser wheel alignment checks to ensure safe braking and smooth highway handling. Wheel balancing and alignment services start from AED 120, with new tyre supply and fitting from AED 150 per tyre.
                 </p>
                 <div class="dcrs-hero-banner__actions">
                     <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
@@ -703,7 +710,7 @@ const pageSchema = {
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <div class="dcrs-kicker">More Services</div>
-                    <h2 class="dcrs-heading__title">Related Services You May Need</h2>
+                    <h2 class="dcrs-heading__title">Related Car Repair Services</h2>
                 </div>
 
                 <div class="dcrs-related-grid">

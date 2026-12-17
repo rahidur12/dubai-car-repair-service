@@ -63,8 +63,13 @@ const pageSchema = {
             },
             "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": 25.23121,
-                "longitude": 55.27718
+                "latitude": 25.231218,
+                "longitude": 55.277187
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "25"
             },
             "openingHoursSpecification": [{
                 "@type": "OpeningHoursSpecification",
@@ -97,7 +102,7 @@ const pageSchema = {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Locations",
-                    "item": "https://dubaicarrepairservice.com/#service"
+                    "item": "https://dubaicarrepairservice.com/#services"
                 },
                 {
                     "@type": "ListItem",
@@ -262,9 +267,11 @@ const relatedServices = [
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/loc1.webp"
+    omitDefaultSchema={true}
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-location-page">
 
@@ -275,7 +282,7 @@ const relatedServices = [
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Locations</a></li>
+                        <li><a href="/#services">Locations</a></li>
                         <li aria-current="page">Car Repair Al Satwa</li>
                     </ol>
                 </nav>
@@ -499,14 +506,14 @@ const relatedServices = [
                         The workshop offers straightforward access from major local landmarks and surrounding areas:
                     </p>
                     <ul class="dcrs-location-bullets">
-                        <li><strong>2nd December Street (Al Diyafah):</strong> Located just off this central corridor, providing a direct link from Bur Dubai and Jumeirah.</li>
-                        <li><strong>Satwa Roundabout &amp; Iranian Hospital:</strong> Minutes away within the immediate neighborhood, convenient for local residents.</li>
-                        <li><strong>Al Bada'a &amp; Al Wasl:</strong> Easily accessible for drivers from nearby residential communities and schools.</li>
-                        <li><strong>Jumeirah 1:</strong> A short drive across Al Wasl Road and Jumeirah Beach Road.</li>
-                        <li><strong>Trade Centre &amp; Downtown Dubai:</strong> Conveniently connected via Financial Centre Road and Sheikh Zayed Road exits.</li>
+                        <li><strong>Satwa Roundabout &amp; Iranian Hospital:</strong> ~2 minutes (~800 m) along Al Satwa Road, convenient for immediate neighborhood drop-offs.</li>
+                        <li><strong>2nd December Street (Al Diyafah):</strong> ~2–3 minutes (~1 km) off this main corridor linking Bur Dubai and Jumeirah.</li>
+                        <li><strong>Jumeirah 1 &amp; Al Wasl:</strong> ~5 minutes (~2.5 km) via Al Wasl Road and Jumeirah Beach Road.</li>
+                        <li><strong>Trade Centre Roundabout &amp; DIFC:</strong> ~5–7 minutes (~3 km) directly via Sheikh Zayed Road exits and 2nd December Street.</li>
+                        <li><strong>City Walk, Al Bada'a &amp; Downtown Dubai:</strong> ~6–10 minutes (~3.5–5 km) via Al Wasl Road and Financial Centre Road.</li>
                     </ul>
                     <p class="dcrs-body-text">
-                        Customer parking space is accessible outside the workshop, and dedicated service bays allow our mechanics to begin inspections promptly.
+                        Customer parking space is accessible outside the workshop at <strong>222 Al Satwa Rd</strong>, and our mobile mechanic van also dispatches across nearby Al Satwa, Al Bada'a, Al Wasl, and Jumeirah roads if your car cannot be driven.
                     </p>
                 </div>
             </div>

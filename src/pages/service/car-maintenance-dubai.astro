@@ -5,8 +5,8 @@ import service9Image from '../../assets/images/service9.webp';
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Car Maintenance Dubai | Scheduled Car Service Packages";
-const pageDescription = "Car maintenance in Dubai from AED 200. Basic, full & major scheduled car service at 222 Al Satwa Road. Manufacturer-approved lubricants & OEM filters. Call or WhatsApp.";
+const pageTitle = "Car Maintenance & Service Packages Dubai | Minor & Major";
+const pageDescription = "Scheduled minor & major car servicing in Dubai from AED 89. OEM parts, synthetic oil, brake & AC checks with upfront written pricing. Open daily 7AM–10PM.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
@@ -355,6 +355,12 @@ const pageSchema = {
                 {
                     "@type": "ListItem",
                     "position": 2,
+                    "name": "Services",
+                    "item": "https://dubaicarrepairservice.com/#services"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
                     "name": "Car Maintenance Dubai",
                     "item": "https://dubaicarrepairservice.com/car-maintenance-dubai"
                 }
@@ -379,9 +385,10 @@ const pageSchema = {
 <BaseLayout
     title={pageTitle}
     description={pageDescription}
+    ogImage="/img/service9.webp"
 >
     <!-- Structured JSON-LD Schema Graph -->
-    <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
 
     <main class="dcrs-service-page">
 
@@ -392,7 +399,7 @@ const pageSchema = {
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#service">Services</a></li>
+                        <li><a href="/#services">Services</a></li>
                         <li aria-current="page">Car Maintenance Dubai</li>
                     </ol>
                 </nav>
@@ -685,7 +692,7 @@ const pageSchema = {
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <div class="dcrs-kicker">More Services</div>
-                    <h2 class="dcrs-heading__title">Related Services You May Need</h2>
+                    <h2 class="dcrs-heading__title">Related Car Repair Services</h2>
                 </div>
 
                 <div class="dcrs-related-grid">
