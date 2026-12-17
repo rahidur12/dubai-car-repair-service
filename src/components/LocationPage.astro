@@ -1,0 +1,1642 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export interface StripItem {
+    icon: string;
+    title: string;
+    sub: string;
+}
+
+export interface ServiceCard {
+    icon: string;
+    title: string;
+    badge: string;
+    desc: string;
+    link: string;
+}
+
+export interface RealityPoint {
+    title: string;
+    desc: string;
+}
+
+export interface StartingPrice {
+    name: string;
+    price: string;
+    note: string;
+    href: string;
+}
+
+export interface PriceRow {
+    service: string;
+    price: string;
+    time: string;
+}
+
+export interface ReasonItem {
+    title: string;
+    desc: string;
+}
+
+export interface ProcessStep {
+    title: string;
+    desc: string;
+}
+
+export interface FaqItem {
+    q: string;
+    a: string;
+}
+
+export interface RelatedService {
+    icon: string;
+    name: string;
+    desc: string;
+    href: string;
+}
+
+export interface NearbyArea {
+    name: string;
+    time: string;
+    href: string;
+}
+
+export interface Props {
+    pageTitle: string;
+    pageDescription: string;
+    ogImage: string;
+    pageSchema: Record<string, unknown>;
+    breadcrumbCurrent: string;
+    heroBadge: string;
+    heroTitle: string;
+    heroLead: string;
+    stripAriaLabel: string;
+    stripItems: StripItem[];
+    overviewId: string;
+    overviewKicker: string;
+    overviewTitle: string;
+    overviewLead: string;
+    overviewParagraphs: string[];
+    overviewChecks: string[];
+    overviewImageSrc: string;
+    overviewImageAlt: string;
+    servicesKicker: string;
+    servicesTitle: string;
+    servicesDesc: string;
+    services: ServiceCard[];
+    localKicker: string;
+    localTitle: string;
+    localLead: string;
+    localParagraphs: string[];
+    localBullets: { label: string; text: string }[];
+    localRealityCards: RealityPoint[];
+    pricingKicker: string;
+    pricingTitle: string;
+    pricingDesc: string;
+    startingPrices: StartingPrice[];
+    priceList: PriceRow[];
+    pricingNote: string;
+    reasonsTitle: string;
+    reasonsDesc: string;
+    reasons: ReasonItem[];
+    processTitle: string;
+    processDesc: string;
+    steps: ProcessStep[];
+    faqTitle: string;
+    faqDesc: string;
+    faqs: FaqItem[];
+    relatedTitle: string;
+    relatedServices: RelatedService[];
+    nearbyAreas: NearbyArea[];
+    ctaBadge: string;
+    ctaTitle: string;
+    ctaSub: string;
+}
+
+const {
+    pageTitle,
+    pageDescription,
+    ogImage,
+    pageSchema,
+    breadcrumbCurrent,
+    heroBadge,
+    heroTitle,
+    heroLead,
+    stripAriaLabel,
+    stripItems,
+    overviewId,
+    overviewKicker,
+    overviewTitle,
+    overviewLead,
+    overviewParagraphs,
+    overviewChecks,
+    overviewImageSrc,
+    overviewImageAlt,
+    servicesKicker,
+    servicesTitle,
+    servicesDesc,
+    services,
+    localKicker,
+    localTitle,
+    localLead,
+    localParagraphs,
+    localBullets,
+    localRealityCards,
+    pricingKicker,
+    pricingTitle,
+    pricingDesc,
+    startingPrices,
+    priceList,
+    pricingNote,
+    reasonsTitle,
+    reasonsDesc,
+    reasons,
+    processTitle,
+    processDesc,
+    steps,
+    faqTitle,
+    faqDesc,
+    faqs,
+    relatedTitle,
+    relatedServices,
+    nearbyAreas,
+    ctaBadge,
+    ctaTitle,
+    ctaSub,
+} = Astro.props;
+
+const phoneDisplay = "+971 56 612 1423";
+const phoneHref = "tel:+971566121423";
+const waHref = "https://api.whatsapp.com/send?phone=971566121423";
+const directionsHref = "https://maps.google.com/?cid=9651383983944090188";
+
+const icons: Record<string, string> = {
+    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
+    chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
+    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+    mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12A7 7 0 0 0 5 9.5c0 5.4 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+    tools: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+    wrench: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2a5 5 0 0 0-4.5 7.2L3 15.7a2.1 2.1 0 0 0 3 3l6.5-6.5A5 5 0 0 0 20 7.7V4l-3.5 1.5L14 2Z"/></svg>`,
+    award: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>`,
+    shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>`,
+    car: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2.1 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`,
+    bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+    battery: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>`,
+    snowflake: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="20" y1="12" x2="4" y2="12"/><line x1="17.6" y1="6.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="17.6" x2="6.4" y2="6.4"/></svg>`,
+    disc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`,
+    oilCan: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="M5 10l3-5h8l3 5"/><line x1="12" y1="2" x2="12" y2="5"/></svg>`,
+    check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`
+};
+---
+
+<BaseLayout
+    title={pageTitle}
+    description={pageDescription}
+    ogImage={ogImage}
+    omitDefaultSchema={true}
+>
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+
+    <main class="dcrs-location-page">
+
+        <!-- 1. HERO BANNER --------------------------------------------------->
+        <header class="dcrs-hero-banner">
+            <div class="dcrs-hero-banner__scrim"></div>
+            <div class="dcrs-container dcrs-hero-banner__inner">
+                <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/#areas">Locations</a></li>
+                        <li aria-current="page">{breadcrumbCurrent}</li>
+                    </ol>
+                </nav>
+                <span class="dcrs-badge">{heroBadge}</span>
+                <h1 class="dcrs-hero-banner__title">{heroTitle}</h1>
+                <p class="dcrs-hero-banner__lead" set:html={heroLead} />
+                <div class="dcrs-hero-banner__actions">
+                    <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                        <Fragment set:html={icons.phone} /> Call {phoneDisplay}
+                    </a>
+                    <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                        <Fragment set:html={icons.chat} /> WhatsApp Us
+                    </a>
+                    <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--ghost">
+                        <Fragment set:html={icons.mapPin} /> Al Satwa Workshop Map
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. QUICK-FACTS / HIGHLIGHT STRIP --------------------------------->
+        <section class="dcrs-strip" aria-label={stripAriaLabel}>
+            <div class="dcrs-container">
+                <div class="dcrs-strip__grid">
+                    {stripItems.map((item) => (
+                        <div class="dcrs-strip__item">
+                            <span class="dcrs-strip__icon"><Fragment set:html={icons[item.icon] || icons.mapPin} /></span>
+                            <div>
+                                <strong>{item.title}</strong>
+                                <span>{item.sub}</span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LOCAL OVERVIEW SECTION ---------------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id={overviewId}>
+            <div class="dcrs-container">
+                <div class="dcrs-grid-2col">
+                    <div class="dcrs-intro-content">
+                        <div class="dcrs-kicker">{overviewKicker}</div>
+                        <h2 class="dcrs-heading__title">{overviewTitle}</h2>
+                        <p class="dcrs-lead-text" set:html={overviewLead} />
+                        {overviewParagraphs.map((p) => (
+                            <p class="dcrs-body-text" set:html={p} />
+                        ))}
+
+                        <div class="dcrs-features-inline">
+                            {overviewChecks.map((chk) => (
+                                <div class="dcrs-feature-check">
+                                    <span class="dcrs-check-icon"><Fragment set:html={icons.check} /></span>
+                                    <span>{chk}</span>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div class="dcrs-action-row">
+                            <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                                <Fragment set:html={icons.phone} /> Book Assistance
+                            </a>
+                            <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--outline-ink">
+                                Share Location on WhatsApp <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="dcrs-intro-media">
+                        <div class="dcrs-intro-media__frame">
+                            <img
+                                src={overviewImageSrc}
+                                alt={overviewImageAlt}
+                                loading="eager"
+                                width="600"
+                                height="420"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. AREA SERVICE CAPABILITIES ------------------------------------->
+        <section class="dcrs-section dcrs-section--white" id="services">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">{servicesKicker}</span>
+                    <h2 class="dcrs-heading__title">{servicesTitle}</h2>
+                    <p class="dcrs-heading__desc">{servicesDesc}</p>
+                </div>
+
+                <div class="dcrs-services-grid">
+                    {services.map((srv) => (
+                        <article class="dcrs-service-card">
+                            <div class="dcrs-service-card__top">
+                                <span class="dcrs-service-card__icon">
+                                    <Fragment set:html={icons[srv.icon] || icons.wrench} />
+                                </span>
+                                <span class="dcrs-service-card__badge">{srv.badge}</span>
+                            </div>
+                            <h3 class="dcrs-service-card__title">{srv.title}</h3>
+                            <p class="dcrs-service-card__desc">{srv.desc}</p>
+                            <a href={srv.link} class="dcrs-service-card__link">
+                                Explore Service <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. LOCAL PARKING, DRIVING & ROUTES ------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id="local-access">
+            <div class="dcrs-container">
+                <div class="dcrs-heading">
+                    <span class="dcrs-kicker">{localKicker}</span>
+                    <h2 class="dcrs-heading__title">{localTitle}</h2>
+                    <p class="dcrs-lead-text">{localLead}</p>
+                </div>
+
+                <div class="dcrs-local-grid">
+                    <div class="dcrs-local-content">
+                        {localParagraphs.map((p) => (
+                            <p class="dcrs-body-text" set:html={p} />
+                        ))}
+                        <ul class="dcrs-location-bullets">
+                            {localBullets.map((b) => (
+                                <li><strong>{b.label}:</strong> {b.text}</li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="dcrs-reality-stack">
+                        {localRealityCards.map((card) => (
+                            <div class="dcrs-reality-card">
+                                <h3 class="dcrs-reality-card__title">{card.title}</h3>
+                                <p class="dcrs-reality-card__desc">{card.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TRANSPARENT AED STARTING PRICES ------------------------------->
+        <section class="dcrs-section dcrs-section--white" id="pricing-guide">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">{pricingKicker}</span>
+                    <h2 class="dcrs-heading__title">{pricingTitle}</h2>
+                    <p class="dcrs-heading__desc">{pricingDesc}</p>
+                </div>
+
+                <div class="dcrs-price-grid">
+                    {startingPrices.map((item) => (
+                        <a href={item.href} class="dcrs-price-card">
+                            <div class="dcrs-price-card__top">
+                                <h3 class="dcrs-price-card__title">{item.name}</h3>
+                                <span class="dcrs-price-card__price">{item.price}</span>
+                            </div>
+                            <p class="dcrs-price-card__note">{item.note}</p>
+                        </a>
+                    ))}
+                </div>
+
+                <div class="dcrs-table-wrap">
+                    <table class="dcrs-price-table">
+                        <thead>
+                            <tr>
+                                <th>Service Description</th>
+                                <th>Starting Price</th>
+                                <th>Typical Duration</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {priceList.map((row) => (
+                                <tr>
+                                    <td><strong>{row.service}</strong></td>
+                                    <td><span class="dcrs-price-tag">{row.price}</span></td>
+                                    <td><span class="dcrs-time-tag"><Fragment set:html={icons.clock} /> {row.time}</span></td>
+                                    <td><a href={phoneHref} class="dcrs-btn-sm">Call for Quote</a></td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="dcrs-table-note">{pricingNote}</p>
+            </div>
+        </section>
+
+        <!-- 7. WHY CHOOSE US ------------------------------------------------->
+        <section class="dcrs-section dcrs-section--ink" id="why-choose-us">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center dcrs-heading--light">
+                    <span class="dcrs-kicker dcrs-kicker--brass">Why Choose Us</span>
+                    <h2 class="dcrs-heading__title">{reasonsTitle}</h2>
+                    <p class="dcrs-heading__desc">{reasonsDesc}</p>
+                </div>
+
+                <div class="dcrs-reasons-grid">
+                    {reasons.map((r, i) => (
+                        <div class="dcrs-reason-card">
+                            <span class="dcrs-reason-card__num">0{i + 1}</span>
+                            <h3 class="dcrs-reason-card__title">{r.title}</h3>
+                            <p class="dcrs-reason-card__desc">{r.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. 4-STEP PROCESS ------------------------------------------------>
+        <section class="dcrs-section dcrs-section--white" id="process">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Simple 4-Step Process</span>
+                    <h2 class="dcrs-heading__title">{processTitle}</h2>
+                    <p class="dcrs-heading__desc">{processDesc}</p>
+                </div>
+
+                <div class="dcrs-steps-grid">
+                    {steps.map((st, idx) => (
+                        <div class="dcrs-step-card">
+                            <span class="dcrs-step-card__num">{idx + 1}</span>
+                            <h3 class="dcrs-step-card__title">{st.title}</h3>
+                            <p class="dcrs-step-card__desc">{st.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FAQ SECTION --------------------------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id="faq">
+            <div class="dcrs-container dcrs-container--narrow">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Got Questions?</span>
+                    <h2 class="dcrs-heading__title">{faqTitle}</h2>
+                    <p class="dcrs-heading__desc">{faqDesc}</p>
+                </div>
+
+                <div class="dcrs-faq-list">
+                    {faqs.map((faq, i) => (
+                        <details class="dcrs-faq-item" open={i === 0}>
+                            <summary class="dcrs-faq-item__question">
+                                <span>{faq.q}</span>
+                                <span class="dcrs-faq-item__toggle">
+                                    <Fragment set:html={icons.chevronDown} />
+                                </span>
+                            </summary>
+                            <div class="dcrs-faq-item__answer">
+                                <p>{faq.a}</p>
+                            </div>
+                        </details>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. RELATED CAR REPAIR SERVICES ---------------------------------->
+        <section class="dcrs-section dcrs-section--white" id="related-services">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Explore More</span>
+                    <h2 class="dcrs-heading__title">{relatedTitle}</h2>
+                </div>
+
+                <div class="dcrs-related-grid">
+                    {relatedServices.map((rel) => (
+                        <a href={rel.href} class="dcrs-related-card">
+                            <span class="dcrs-related-card__icon">
+                                <Fragment set:html={icons[rel.icon] || icons.tools} />
+                            </span>
+                            <h3 class="dcrs-related-card__title">{rel.name}</h3>
+                            <p class="dcrs-related-card__desc">{rel.desc}</p>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. NEARBY AREAS CROSS-LINK STRIP -------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id="nearby-areas">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Dubai Neighborhood Coverage</span>
+                    <h2 class="dcrs-heading__title">Nearby Areas We Also Serve</h2>
+                    <p class="dcrs-heading__desc">
+                        Explore nearby Dubai neighborhoods covered by our mobile mechanics and our central workshop at 222 Al Satwa Rd.
+                    </p>
+                </div>
+
+                <div class="dcrs-nearby-grid">
+                    {nearbyAreas.map((area) => (
+                        <a href={area.href} class="dcrs-nearby-card">
+                            <span class="dcrs-nearby-card__icon"><Fragment set:html={icons.mapPin} /></span>
+                            <div>
+                                <strong class="dcrs-nearby-card__title">Car Repair {area.name}</strong>
+                                <span class="dcrs-nearby-card__meta">{area.time}</span>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. BOTTOM CTA BANNER --------------------------------------------->
+        <section class="dcrs-cta-banner">
+            <div class="dcrs-container dcrs-cta-banner__inner">
+                <div>
+                    <span class="dcrs-cta-banner__badge">{ctaBadge}</span>
+                    <h2 class="dcrs-cta-banner__title">{ctaTitle}</h2>
+                    <p class="dcrs-cta-banner__sub">{ctaSub}</p>
+                </div>
+                <div class="dcrs-cta-banner__actions">
+                    <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                        <Fragment set:html={icons.phone} /> Call {phoneDisplay}
+                    </a>
+                    <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                        <Fragment set:html={icons.chat} /> WhatsApp Us
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. STICKY MOBILE CALL / WHATSAPP BAR ----------------------------->
+        <div class="dcrs-stickybar" aria-label="Quick contact actions">
+            <a href={phoneHref} class="dcrs-btn dcrs-btn--solid dcrs-stickybar__btn">
+                <Fragment set:html={icons.phone} /> Call Now
+            </a>
+            <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-stickybar__btn dcrs-stickybar__btn--wa">
+                <Fragment set:html={icons.chat} /> WhatsApp
+            </a>
+        </div>
+
+    </main>
+</BaseLayout>
+
+<style>
+    .dcrs-location-page {
+        --rule-on-paper: rgba(16, 32, 31, 0.12);
+        --rule-on-ink: rgba(251, 249, 244, 0.12);
+    }
+
+    .dcrs-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+        box-sizing: border-box;
+    }
+
+    .dcrs-container--narrow {
+        max-width: 860px;
+    }
+
+    .dcrs-section {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+    }
+
+    .dcrs-section--paper {
+        background-color: var(--paper, #E8E4D8);
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-section--white {
+        background-color: var(--white, #FBF9F4);
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-section--ink {
+        background-color: var(--ink, #10201F);
+        color: var(--white, #FBF9F4);
+    }
+
+    .dcrs-breadcrumb {
+        margin-bottom: 1.5rem;
+    }
+
+    .dcrs-breadcrumb ol {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.85rem;
+        color: rgba(251, 249, 244, 0.65);
+    }
+
+    .dcrs-breadcrumb li:not(:last-child)::after {
+        content: "/";
+        margin-left: 0.5rem;
+        opacity: 0.4;
+    }
+
+    .dcrs-breadcrumb a {
+        color: rgba(251, 249, 244, 0.85);
+        text-decoration: none;
+    }
+
+    .dcrs-breadcrumb a:hover {
+        color: var(--brass, #D48E33);
+    }
+
+    .dcrs-hero-banner {
+        position: relative;
+        background-color: var(--ink, #10201F);
+        color: var(--white, #FBF9F4);
+        padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(3rem, 6vw, 4.5rem);
+        overflow: hidden;
+    }
+
+    .dcrs-hero-banner__scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 80% 20%, rgba(212, 142, 51, 0.14), transparent 50%),
+                    linear-gradient(135deg, rgba(16, 32, 31, 1) 0%, rgba(27, 48, 46, 0.9) 100%);
+        pointer-events: none;
+    }
+
+    .dcrs-hero-banner__inner {
+        position: relative;
+        z-index: 2;
+        max-width: 880px;
+    }
+
+    .dcrs-badge {
+        display: inline-block;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 142, 51, 0.4);
+        background: rgba(212, 142, 51, 0.12);
+        color: var(--brass, #D48E33);
+        font-family: var(--font-mono, monospace);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.25rem;
+    }
+
+    .dcrs-hero-banner__title {
+        font-family: var(--font-display, serif);
+        font-size: clamp(2rem, 4.5vw, 3.15rem);
+        line-height: 1.18;
+        margin: 0 0 1.25rem;
+        color: var(--white);
+        font-weight: 600;
+    }
+
+    .dcrs-hero-banner__lead {
+        font-size: clamp(1rem, 1.8vw, 1.14rem);
+        line-height: 1.65;
+        color: rgba(251, 249, 244, 0.88);
+        margin: 0 0 2rem;
+    }
+
+    .dcrs-hero-banner__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .dcrs-strip {
+        background-color: var(--ink-soft, #1B302E);
+        color: var(--white);
+        border-top: 1px solid var(--rule-on-ink);
+        border-bottom: 1px solid var(--rule-on-ink);
+        padding: 1.25rem 0;
+    }
+
+    .dcrs-strip__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+        .dcrs-strip__grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    .dcrs-strip__item {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+    }
+
+    .dcrs-strip__icon {
+        display: inline-flex;
+        color: var(--brass);
+        flex-shrink: 0;
+    }
+
+    .dcrs-strip__icon :global(svg) {
+        width: 28px;
+        height: 28px;
+    }
+
+    .dcrs-strip__item strong {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--white);
+    }
+
+    .dcrs-strip__item span {
+        display: block;
+        font-size: 0.8rem;
+        color: rgba(251, 249, 244, 0.72);
+    }
+
+    .dcrs-heading {
+        margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .dcrs-heading--center {
+        text-align: center;
+        max-width: 780px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .dcrs-kicker {
+        display: inline-block;
+        font-family: var(--font-mono, monospace);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--brass-deep, #9C6423);
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .dcrs-kicker--brass {
+        color: var(--brass, #D48E33);
+    }
+
+    .dcrs-heading__title {
+        font-family: var(--font-display, serif);
+        font-size: clamp(1.8rem, 3.5vw, 2.55rem);
+        line-height: 1.22;
+        margin: 0 0 0.85rem;
+        color: var(--ink);
+    }
+
+    .dcrs-heading--light .dcrs-heading__title {
+        color: var(--white);
+    }
+
+    .dcrs-heading__desc {
+        font-size: 1.05rem;
+        line-height: 1.65;
+        color: var(--steel, #354D4B);
+        margin: 0;
+    }
+
+    .dcrs-heading--light .dcrs-heading__desc {
+        color: rgba(251, 249, 244, 0.75);
+    }
+
+    .dcrs-grid-2col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+        width: 100%;
+    }
+
+    .dcrs-grid-2col > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    @media (min-width: 900px) {
+        .dcrs-grid-2col {
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            align-items: center;
+            gap: 3.5rem;
+        }
+    }
+
+    .dcrs-lead-text {
+        font-size: 1.08rem;
+        line-height: 1.7;
+        font-weight: 500;
+        color: var(--ink);
+        margin: 0 0 1rem;
+    }
+
+    .dcrs-body-text {
+        font-size: 0.98rem;
+        line-height: 1.75;
+        color: var(--steel);
+        margin: 0 0 1rem;
+    }
+
+    :global(.dcrs-inline-link) {
+        color: var(--brass-deep, #9C6423);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    :global(.dcrs-inline-link:hover) {
+        color: var(--ink, #10201F);
+    }
+
+    .dcrs-features-inline {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        margin: 1.5rem 0 2rem;
+    }
+
+    .dcrs-feature-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        font-size: 0.95rem;
+        color: var(--ink);
+        font-weight: 500;
+    }
+
+    .dcrs-check-icon {
+        display: inline-flex;
+        color: var(--brass-deep);
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .dcrs-check-icon :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dcrs-action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .dcrs-intro-media__frame {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--rule-on-paper);
+        background: var(--ink);
+        box-shadow: 0 16px 40px rgba(16, 32, 31, 0.1);
+    }
+
+    .dcrs-intro-media__frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        aspect-ratio: 4 / 3;
+    }
+
+    .dcrs-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        font-family: var(--font-sans, sans-serif);
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.5rem;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dcrs-btn :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dcrs-btn--solid {
+        background: var(--brass, #D48E33);
+        color: var(--ink, #10201F);
+        border: 1px solid var(--brass, #D48E33);
+    }
+
+    .dcrs-btn--solid:hover {
+        background: var(--brass-deep, #9C6423);
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+
+    .dcrs-btn--wa {
+        background: #25d366;
+        color: #fff;
+        border: 1px solid #25d366;
+    }
+
+    .dcrs-btn--wa:hover {
+        background: #1fb857;
+        transform: translateY(-2px);
+    }
+
+    .dcrs-btn--ghost {
+        background: transparent;
+        color: var(--white, #FBF9F4);
+        border: 1px solid rgba(251, 249, 244, 0.35);
+    }
+
+    .dcrs-btn--ghost:hover {
+        background: rgba(251, 249, 244, 0.1);
+        border-color: var(--brass, #D48E33);
+    }
+
+    .dcrs-btn--outline-ink {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--ink);
+    }
+
+    .dcrs-btn--outline-ink:hover {
+        background: var(--ink);
+        color: var(--white);
+    }
+
+    .dcrs-btn-sm {
+        display: inline-block;
+        padding: 0.45rem 0.9rem;
+        background: var(--ink);
+        color: var(--white);
+        font-size: 0.82rem;
+        font-weight: 600;
+        border-radius: 4px;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.2s;
+    }
+
+    .dcrs-btn-sm:hover {
+        background: var(--brass-deep);
+    }
+
+    .dcrs-services-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+        .dcrs-services-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .dcrs-services-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-service-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.75rem;
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 10px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dcrs-service-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--brass);
+        box-shadow: 0 12px 28px rgba(16, 32, 31, 0.08);
+    }
+
+    .dcrs-service-card__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.25rem;
+    }
+
+    .dcrs-service-card__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--brass-deep);
+    }
+
+    .dcrs-service-card__icon :global(svg) {
+        width: 22px;
+        height: 22px;
+    }
+
+    .dcrs-service-card__badge {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--steel);
+        background: var(--paper);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+    }
+
+    .dcrs-service-card__title {
+        font-size: 1.1rem;
+        margin: 0 0 0.65rem;
+        color: var(--ink);
+    }
+
+    .dcrs-service-card__desc {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: var(--steel);
+        margin: 0 0 1.25rem;
+        flex-grow: 1;
+    }
+
+    .dcrs-service-card__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--brass-deep);
+        text-decoration: none;
+    }
+
+    .dcrs-service-card__link:hover {
+        color: var(--ink);
+    }
+
+    .dcrs-service-card__link :global(svg) {
+        width: 14px;
+        height: 14px;
+    }
+
+    .dcrs-local-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+    }
+
+    @media (min-width: 900px) {
+        .dcrs-local-grid {
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 3rem;
+        }
+    }
+
+    .dcrs-location-bullets {
+        margin: 0;
+        padding-left: 1.25rem;
+        color: var(--steel);
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .dcrs-location-bullets li {
+        margin-bottom: 0.5rem;
+    }
+
+    .dcrs-location-bullets strong {
+        color: var(--ink);
+    }
+
+    .dcrs-reality-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .dcrs-reality-card {
+        padding: 1.25rem 1.4rem;
+        background: var(--white, #FBF9F4);
+        border: 1px solid var(--rule-on-paper);
+        border-left: 3px solid var(--brass, #D48E33);
+        border-radius: 8px;
+    }
+
+    .dcrs-reality-card__title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ink, #10201F);
+        margin: 0 0 0.35rem;
+    }
+
+    .dcrs-reality-card__desc {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: var(--steel, #354D4B);
+        margin: 0;
+    }
+
+    .dcrs-price-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    @media (min-width: 640px) {
+        .dcrs-price-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 960px) {
+        .dcrs-price-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-price-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.25rem 1.35rem;
+        background: var(--paper, #E8E4D8);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dcrs-price-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--brass, #D48E33);
+        box-shadow: 0 8px 20px rgba(16, 32, 31, 0.06);
+    }
+
+    .dcrs-price-card__top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.45rem;
+    }
+
+    .dcrs-price-card__title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ink, #10201F);
+        margin: 0;
+    }
+
+    .dcrs-price-card__price {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--brass-deep, #9C6423);
+        white-space: nowrap;
+    }
+
+    .dcrs-price-card__note {
+        font-size: 0.84rem;
+        color: var(--steel, #354D4B);
+        margin: 0;
+    }
+
+    .dcrs-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid var(--rule-on-paper);
+        background: var(--white);
+        box-shadow: 0 6px 18px rgba(16, 32, 31, 0.04);
+    }
+
+    .dcrs-price-table {
+        width: 100%;
+        min-width: 440px;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+        text-align: left;
+    }
+
+    .dcrs-price-table th {
+        background: var(--paper);
+        color: var(--ink);
+        padding: 0.95rem 1.25rem;
+        font-weight: 600;
+        border-bottom: 1px solid var(--rule-on-paper);
+    }
+
+    .dcrs-price-table td {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--rule-on-paper);
+        vertical-align: middle;
+    }
+
+    .dcrs-price-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .dcrs-price-tag {
+        font-family: var(--font-mono, monospace);
+        font-weight: 600;
+        color: var(--brass-deep);
+    }
+
+    .dcrs-time-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--steel);
+        font-size: 0.88rem;
+    }
+
+    .dcrs-time-tag :global(svg) {
+        width: 15px;
+        height: 15px;
+    }
+
+    .dcrs-table-note {
+        font-size: 0.85rem;
+        color: var(--steel);
+        margin-top: 1rem;
+        line-height: 1.6;
+    }
+
+    .dcrs-reasons-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .dcrs-reasons-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-reason-card {
+        padding: 2rem;
+        background: var(--ink-soft, #1B302E);
+        border: 1px solid var(--rule-on-ink);
+        border-radius: 10px;
+    }
+
+    .dcrs-reason-card__num {
+        display: inline-block;
+        font-family: var(--font-mono, monospace);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--brass);
+        margin-bottom: 0.75rem;
+    }
+
+    .dcrs-reason-card__title {
+        font-size: 1.15rem;
+        color: var(--white);
+        margin: 0 0 0.65rem;
+    }
+
+    .dcrs-reason-card__desc {
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: rgba(251, 249, 244, 0.78);
+        margin: 0;
+    }
+
+    .dcrs-steps-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .dcrs-steps-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .dcrs-steps-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-step-card {
+        padding: 1.75rem;
+        background: var(--paper);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 10px;
+    }
+
+    .dcrs-step-card__num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--brass);
+        font-family: var(--font-mono, monospace);
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .dcrs-step-card__title {
+        font-size: 1.05rem;
+        margin: 0 0 0.5rem;
+        color: var(--ink);
+    }
+
+    .dcrs-step-card__desc {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--steel);
+        margin: 0;
+    }
+
+    .dcrs-faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .dcrs-faq-item {
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .dcrs-faq-item__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.15rem 1.35rem;
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--ink);
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .dcrs-faq-item__question::-webkit-details-marker {
+        display: none;
+    }
+
+    .dcrs-faq-item__toggle {
+        display: inline-flex;
+        color: var(--brass-deep);
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .dcrs-faq-item__toggle :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dcrs-faq-item[open] .dcrs-faq-item__toggle {
+        transform: rotate(180deg);
+    }
+
+    .dcrs-faq-item__answer {
+        padding: 0 1.35rem 1.25rem;
+        font-size: 0.93rem;
+        line-height: 1.7;
+        color: var(--steel);
+        border-top: 1px solid var(--rule-on-paper);
+    }
+
+    .dcrs-faq-item__answer p {
+        margin: 0.85rem 0 0;
+    }
+
+    .dcrs-related-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+        .dcrs-related-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .dcrs-related-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-related-card {
+        display: block;
+        padding: 1.5rem;
+        background: var(--paper);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dcrs-related-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--brass);
+    }
+
+    .dcrs-related-card__icon {
+        display: inline-flex;
+        color: var(--brass-deep);
+        margin-bottom: 0.75rem;
+    }
+
+    .dcrs-related-card__icon :global(svg) {
+        width: 24px;
+        height: 24px;
+    }
+
+    .dcrs-related-card__title {
+        font-size: 1rem;
+        color: var(--ink);
+        margin: 0 0 0.35rem;
+    }
+
+    .dcrs-related-card__desc {
+        font-size: 0.85rem;
+        color: var(--steel);
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .dcrs-nearby-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+        .dcrs-nearby-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 960px) {
+        .dcrs-nearby-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-nearby-card {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 1rem 1.2rem;
+        background: var(--white, #FBF9F4);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dcrs-nearby-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--brass, #D48E33);
+    }
+
+    .dcrs-nearby-card__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: var(--paper, #E8E4D8);
+        color: var(--brass-deep, #9C6423);
+        flex-shrink: 0;
+    }
+
+    .dcrs-nearby-card__icon :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dcrs-nearby-card__title {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--ink, #10201F);
+        margin-bottom: 0.15rem;
+    }
+
+    .dcrs-nearby-card__meta {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--steel, #354D4B);
+    }
+
+    .dcrs-cta-banner {
+        background: var(--ink);
+        color: var(--white);
+        padding: clamp(3rem, 6vw, 4.5rem) 0;
+        border-top: 1px solid var(--rule-on-ink);
+    }
+
+    .dcrs-cta-banner__inner {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+        .dcrs-cta-banner__inner {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    .dcrs-cta-banner__badge {
+        display: inline-block;
+        font-family: var(--font-mono, monospace);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brass);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .dcrs-cta-banner__title {
+        font-family: var(--font-display, serif);
+        font-size: clamp(1.6rem, 3.8vw, 2.2rem);
+        color: var(--white);
+        margin: 0 0 0.5rem;
+        line-height: 1.25;
+    }
+
+    .dcrs-cta-banner__sub {
+        color: rgba(251, 249, 244, 0.78);
+        font-size: 0.98rem;
+        margin: 0;
+    }
+
+    .dcrs-cta-banner__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        flex-shrink: 0;
+    }
+
+    .dcrs-stickybar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.6rem 0.75rem;
+        background: var(--ink);
+        border-top: 1px solid var(--rule-on-ink);
+        z-index: 99;
+    }
+
+    @media (min-width: 768px) {
+        .dcrs-stickybar {
+            display: none;
+        }
+    }
+
+    .dcrs-stickybar__btn {
+        flex: 1;
+        min-height: 44px;
+        font-size: 0.88rem;
+        padding: 0.6rem;
+    }
+
+    .dcrs-stickybar__btn--wa {
+        background: #25d366;
+        color: #fff;
+    }
+
+    @media (max-width: 540px) {
+        .dcrs-strip__grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dcrs-price-table th,
+        .dcrs-price-table td {
+            padding: 0.7rem 0.75rem;
+            font-size: 0.82rem;
+        }
+        .dcrs-price-tag {
+            font-size: 0.84rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .dcrs-price-table th {
+            padding: 0.5rem 0.45rem;
+            font-size: 0.68rem;
+        }
+        .dcrs-price-table td {
+            padding: 0.5rem 0.45rem;
+            font-size: 0.74rem;
+            line-height: 1.3;
+        }
+        .dcrs-price-tag {
+            font-size: 0.74rem;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+        .dcrs-table-note {
+            font-size: 0.74rem;
+        }
+        .dcrs-heading__title {
+            font-size: clamp(1.35rem, 5.5vw, 1.65rem);
+            line-height: 1.25;
+        }
+    }
+</style>

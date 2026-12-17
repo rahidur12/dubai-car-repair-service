@@ -1,0 +1,223 @@
+---
+import LocationPage from '../../components/LocationPage.astro';
+import imgMarina from '../../assets/images/service9.webp';
+
+const pageTitle = "Car Repair Dubai Marina & JLT | Mobile Mechanic Service";
+const pageDescription = "Mobile mechanic for Dubai Marina, JLT & JBR drivers. On-site battery replacement, jump start, AC gas refill & diagnostics in tower parking. Call now.";
+const url = "https://dubaicarrepairservice.com/car-repair-dubai-marina";
+
+const faqs = [
+    {
+        q: "Can a mobile mechanic reach my residential tower parking in Dubai Marina, JLT, or JBR?",
+        a: "Yes. High-rise towers across Dubai Marina, JLT clusters, and JBR feature tight spiral ramps and low-clearance basement levels where flatbed trucks struggle to enter. Our mobile mechanics reach your bay directly for battery swaps, jump starts, puncture help, and OBD-II fault scans."
+    },
+    {
+        q: "How long does mobile dispatch to Dubai Marina and JLT take?",
+        a: "Mobile arrival depends on technician availability and Sheikh Zayed Road traffic near Exits 29–32. Share your JLT cluster or Marina tower on WhatsApp and our team will give you an honest estimated arrival window before dispatching."
+    },
+    {
+        q: "Do you supply Start-Stop AGM batteries for European cars parked in Marina & JLT?",
+        a: "Yes. Many vehicles in Dubai Marina and JLT use Start-Stop AGM or EFB batteries (Mercedes-Benz, BMW, Audi, Range Rover, Porsche, VW). We bring compatible Bosch, Varta, or Amaron batteries and complete BMS/ECU registration on-site."
+    },
+    {
+        q: "What if my car needs a hydraulic lift or major mechanical repair?",
+        a: "Once our mobile mechanic diagnoses the issue on-site, any major work—such as brake rotors, suspension arms, steering racks, or engine overhauls—can be arranged at our permanent Al Satwa workshop at 222 Al Satwa Rd (~20 minutes up Sheikh Zayed Road)."
+    }
+];
+
+const pageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": ["AutoRepair", "LocalBusiness"],
+            "@id": `${url}#localbusiness`,
+            "name": "Dubai Car Repair Service",
+            "url": url,
+            "telephone": "+971566121423",
+            "image": "https://dubaicarrepairservice.com/img/logo.webp",
+            "priceRange": "AED 89 - AED 2,500",
+            "currenciesAccepted": "AED",
+            "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "222 Al Satwa Rd - Al Satwa",
+                "addressLocality": "Dubai",
+                "addressRegion": "Dubai",
+                "postalCode": "00000",
+                "addressCountry": "AE"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 25.231218,
+                "longitude": 55.277187
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "25"
+            },
+            "openingHoursSpecification": [{
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "07:00",
+                "closes": "22:00"
+            }],
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Dubai Marina" },
+                { "@type": "AdministrativeArea", "name": "Jumeirah Lakes Towers (JLT)" },
+                { "@type": "AdministrativeArea", "name": "Jumeirah Beach Residence (JBR)" },
+                { "@type": "AdministrativeArea", "name": "Dubai Harbour" }
+            ],
+            "description": "Mobile car repair service for Dubai Marina, JLT, and JBR drivers. On-site battery replacement, jump starts, AC gas refills, flat tyre help, and OBD-II diagnostics inside residential tower parking."
+        },
+        {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            "name": "Mobile Mechanic & Tower Parking Repair in Dubai Marina & JLT",
+            "serviceType": "Mobile Car Repair & Roadside Assistance",
+            "provider": { "@id": `${url}#localbusiness` },
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Dubai Marina" },
+                { "@type": "AdministrativeArea", "name": "JLT" },
+                { "@type": "AdministrativeArea", "name": "JBR" }
+            ],
+            "description": "On-site car battery replacement, AGM BMS coding, AC top-ups, flat tyre repair, and OBD-II diagnostics in Dubai Marina, JLT clusters, and JBR towers."
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": `${url}#breadcrumb`,
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dubaicarrepairservice.com/" },
+                { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://dubaicarrepairservice.com/#areas" },
+                { "@type": "ListItem", "position": 3, "name": "Car Repair Dubai Marina & JLT", "item": url }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            "mainEntity": faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+            }))
+        }
+    ]
+};
+---
+
+<LocationPage
+    pageTitle={pageTitle}
+    pageDescription={pageDescription}
+    ogImage="/img/service9.webp"
+    pageSchema={pageSchema}
+    breadcrumbCurrent="Car Repair Dubai Marina & JLT"
+    heroBadge="Marina, JLT & JBR Mobile Mechanic · Basement Parking OK · Open Daily 7AM–10PM"
+    heroTitle="Car Repair in Dubai Marina & JLT — On-Site Tower & Roadside Service"
+    heroLead="Stranded inside a multi-level parking deck in Dubai Marina, JLT, or JBR? Skip tight-ramp towing hassles. Our mobile mechanics come directly to your tower bay for dead battery replacement, Start-Stop AGM coding, jump starts, AC refrigerant top-ups, flat tyre changes, and OBD-II diagnostics—backed by our full workshop in Al Satwa."
+    stripAriaLabel="Dubai Marina & JLT Highlights"
+    stripItems={[
+        { icon: "car", title: "Marina, JLT & JBR Mobile Care", sub: "All Clusters & Marina Promenade" },
+        { icon: "battery", title: "Battery Replacement From AED 150", sub: "AGM/EFB Coding Included" },
+        { icon: "bolt", title: "Jump Start & Tyre Assistance", sub: "Tower Basements & Roadside" },
+        { icon: "shield", title: "6-Month / 10,000 km Warranty", sub: "4.8★ Google Rated · 7AM–10PM" }
+    ]}
+    overviewId="marina-overview"
+    overviewKicker="High-Rise & Coastal Dispatch"
+    overviewTitle="Mobile Car Repair Tailored for Dubai Marina, JLT & JBR Parking"
+    overviewLead="Spiral parking ramps, 2.0m height barriers, and tight visitor lanes make conventional recovery trucks impractical across Dubai Marina, Jumeirah Beach Residence, and JLT clusters."
+    overviewParagraphs={[
+        `<a href="/" class="dcrs-inline-link">Dubai Car Repair Service</a> dispatches equipped mobile technicians straight to your parking spot across Marina Promenade, Dubai Harbour, JBR The Walk, and JLT Clusters A through Z. On-site, we handle <a href="/car-battery-replacement-dubai" class="dcrs-inline-link">battery testing &amp; replacement</a>, <a href="/roadside-assistance-dubai" class="dcrs-inline-link">emergency jump starts</a>, <a href="/tyre-replacement-dubai" class="dcrs-inline-link">puncture repair &amp; spare tyre fitting</a>, <a href="/car-ac-repair-dubai" class="dcrs-inline-link">AC cooling top-ups</a>, and <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">computer fault scanning</a>.`,
+        `If inspection reveals a deeper mechanical fault requiring hydraulic lifts—such as brake rotors, oil leaks, cooling fans, or <a href="/car-engine-service-dubai" class="dcrs-inline-link">engine overhauls</a>—we guide you clearly and arrange service at our permanent workshop at <a href="/car-repair-al-satwa" class="dcrs-inline-link">222 Al Satwa Rd</a>.`
+    ]}
+    overviewChecks={[
+        "Mobile basement access across Dubai Marina towers, JBR podiums & JLT Clusters A–Z",
+        "Coastal humidity protection: battery terminal care, AC pressure checks & coolant top-ups",
+        "Honest diagnostic assessment before recommending workshop transfer"
+    ]}
+    overviewImageSrc={imgMarina.src}
+    overviewImageAlt="Mobile mechanic repairing a vehicle in Dubai Marina and JLT residential tower parking"
+    servicesKicker="Marina & JLT Mobile Capabilities"
+    servicesTitle="On-Site Repairs Across Dubai Marina, JLT & JBR"
+    servicesDesc="Built around high-rise parking realities, coastal summer heat, and fast highway exit access off SZR Exits 29–32."
+    services={[
+        { icon: "battery", title: "Tower Battery Replacement", badge: "AGM / EFB Coding", desc: "On-site alternator and load testing followed by Bosch, Varta, or Amaron battery fitting with ECU registration right inside your parking bay.", link: "/car-battery-replacement-dubai" },
+        { icon: "bolt", title: "Jump Start & Starting Faults", badge: "Roadside & Basement", desc: "Safe surge-protected boosting for drained batteries, faulty starter relays, and immobilizer/key-battery diagnostics.", link: "/roadside-assistance-dubai" },
+        { icon: "snowflake", title: "Mobile AC Check & Gas Refill", badge: "From AED 130", desc: "Pressure check, leak inspection, and weighed R134a / R1234yf AC gas refill to restore cold airflow along Marina & SZR traffic.", link: "/car-ac-repair-dubai" },
+        { icon: "disc", title: "Flat Tyre & Puncture Help", badge: "Safe Locations", desc: "Tread puncture repairs (where safe), spare wheel swaps, and wheel nut removal without towing your vehicle out of the cluster.", link: "/tyre-replacement-dubai" }
+    ]}
+    localKicker="Clusters & Marina Access"
+    localTitle="Navigating Marina Bridges, JLT Clusters & Spiral Ramps"
+    localLead="Sharing your exact JLT cluster letter or Marina tower name via WhatsApp lets our technician take the cleanest SZR exit straight to your gate."
+    localParagraphs={[
+        `High-rise podiums in JBR and Dubai Marina often experience humid garage airflow and extended parked weekends—two common triggers for sudden battery sulfation and corrosion.`,
+        `When your car needs scheduled <a href="/car-maintenance-dubai" class="dcrs-inline-link">minor or major servicing</a>, <a href="/engine-oil-change-dubai" class="dcrs-inline-link">synthetic oil changes</a>, or heavier mechanical repairs, our workshop at <a href="/car-repair-al-satwa" class="dcrs-inline-link">222 Al Satwa Rd</a> sits roughly 20–25 minutes north on Sheikh Zayed Road.`
+    ]}
+    localBullets={[
+        { label: "JLT Clusters A–Z", text: "Direct mobile access via First Al Khail Street and Garn Al Sabkha Street entrances." },
+        { label: "Dubai Marina & Marina Walk", text: "Basement & podium service near Al Marsa Street, Marina Promenade, and King Salman Bin Abdulaziz Al Saud St." },
+        { label: "JBR The Walk & Bluewaters Approach", text: "Parking deck support with security gate coordination via WhatsApp." },
+        { label: "Dubai Harbour & Barsha Heights Nearby", text: "Covered via Sheikh Zayed Road Exits 29–32 mobile dispatch." }
+    ]}
+    localRealityCards={[
+        { title: "Spiral Ramp & Height Limits", desc: "Low 1.9m–2.1m ceilings block flatbed tow trucks in most Marina & JLT towers. Our mobile mechanics fit directly into standard visitor bays." },
+        { title: "Start-Stop & Hybrid Vehicles", desc: "Modern sedans and SUVs need voltage-stabilized battery swaps and BMS resets—done cleanly on-site to protect onboard modules." },
+        { title: "Honest ETA Before Dispatch", desc: "No fake 15-minute promises across southern Dubai. We confirm realistic arrival time based on current SZR traffic before dispatching." }
+    ]}
+    pricingKicker="Transparent Rates"
+    pricingTitle="Dubai Marina & JLT Upfront Starting Prices"
+    pricingDesc="Clear AED pricing with call-out, inspection, and part quotes confirmed transparently before work begins."
+    startingPrices={[
+        { name: "OBD-II Diagnostic Scan", price: "From AED 120", note: "Warning lights & starting faults", href: "/mobile-car-repair-dubai" },
+        { name: "Jump Start & Alternator Test", price: "From AED 120", note: "Basement & roadside dispatch", href: "/roadside-assistance-dubai" },
+        { name: "Flat Tyre / Wheel Swap", price: "From AED 120", note: "Puncture fix or spare mounting", href: "/tyre-replacement-dubai" },
+        { name: "Mobile AC Check & Top-Up", price: "From AED 130", note: "Pressure check & weighed gas refill", href: "/car-ac-repair-dubai" },
+        { name: "Battery Delivered & Fitted", price: "From AED 150", note: "Standard, EFB & AGM warranty options", href: "/car-battery-replacement-dubai" },
+        { name: "Workshop Oil Change", price: "From AED 89", note: "At 222 Al Satwa Rd (~20 mins SZR)", href: "/engine-oil-change-dubai" }
+    ]}
+    priceList={[
+        { service: "Mobile Battery Replacement (Delivered & Fitted)", price: "From AED 150", time: "25–35 mins on-site" },
+        { service: "Emergency Jump Start & Alternator Check", price: "From AED 120", time: "15–25 mins on-site" },
+        { service: "OBD-II Engine & Electrical Diagnostic Scan", price: "From AED 120", time: "25–35 mins on-site" },
+        { service: "Flat Tyre Repair / Spare Wheel Mounting", price: "From AED 120", time: "20–30 mins on-site" },
+        { service: "Mobile AC Leak Check & Weighed Gas Top-Up", price: "From AED 130", time: "30–60 mins on-site" },
+        { service: "Workshop Major / Brake / Suspension Work (Al Satwa)", price: "Quote After Check", time: "Same-day options" }
+    ]}
+    pricingNote="* Call-out charges, diagnostic fees, and exact part options are confirmed clearly before dispatch or repair. Eligible workmanship and parts include our 6-Month / 10,000 km Workmanship & Parts Warranty."
+    reasonsTitle="Why Dubai Marina & JLT Motorists Rely on Us"
+    reasonsDesc="Tower-friendly mobile technicians paired with genuine diagnostic equipment and an established Dubai workshop."
+    reasons={[
+        { title: "Tower Parking Problem-Solvers", desc: "Comfortable working inside multi-level JLT clusters and Marina basements without requiring bulky tow trucks." },
+        { title: "Honest Dispatch Timings", desc: "Realistic arrival estimates tailored to SZR Exits 29–32 traffic and live technician availability." },
+        { title: "OEM-Grade Parts & Coding", desc: "Bosch, Varta, and Amaron batteries plus proper BMS registration and clear written warranties." },
+        { title: "4.8★ Google Rated Service", desc: "3+ years serving Dubai motorists with 25+ verified reviews and a 6-Month / 10,000 km Warranty." }
+    ]}
+    processTitle="How Dubai Marina & JLT Mobile Service Works"
+    processDesc="Simple four-step dispatch from WhatsApp pin drop to verified repair."
+    steps={[
+        { title: "Send Tower / Cluster Pin", desc: "Call or WhatsApp your JLT cluster or Marina tower, parking level, vehicle make, and issue." },
+        { title: "Confirm ETA & Fees", desc: "We confirm technician availability, realistic arrival time, and applicable diagnostic or call-out fees upfront." },
+        { title: "On-Site Check & Quote", desc: "Our mechanic tests the battery, tyre, AC, or OBD-II faults and shares a clear itemized quote." },
+        { title: "Repair & Verification", desc: "Approved work completes neatly on-site, backed by our 6-Month / 10,000 km Warranty." }
+    ]}
+    faqTitle="Frequently Asked Questions — Dubai Marina & JLT"
+    faqDesc="Practical answers on JLT cluster access, Marina basements, AGM battery coding, and realistic ETAs."
+    faqs={faqs}
+    relatedTitle="Related Mobile & Workshop Services"
+    relatedServices={[
+        { icon: "car", name: "Mobile Car Repair Dubai", desc: "Dubai-wide on-site mechanical & diagnostic help", href: "/mobile-car-repair-dubai" },
+        { icon: "battery", name: "Car Battery Replacement Dubai", desc: "Bosch, Varta & Amaron fitted on-site", href: "/car-battery-replacement-dubai" },
+        { icon: "tools", name: "Roadside Assistance Dubai", desc: "Jump starts, flat tyres & recovery coordination", href: "/roadside-assistance-dubai" },
+        { icon: "snowflake", name: "Car AC Repair Dubai", desc: "Leak check, compressors & gas top-ups", href: "/car-ac-repair-dubai" }
+    ]}
+    nearbyAreas={[
+        { name: "Sheikh Zayed Road", time: "Exits 29–32 SZR highway corridor", href: "/car-repair-sheikh-zayed-road" },
+        { name: "Business Bay", time: "15–20 mins north along SZR", href: "/car-repair-business-bay" },
+        { name: "Downtown Dubai & DIFC", time: "20 mins north along SZR", href: "/car-repair-downtown-dubai" },
+        { name: "Jumeirah & Al Wasl", time: "Coastal corridor mobile care", href: "/car-repair-jumeirah" },
+        { name: "Al Satwa Workshop", time: "Permanent workshop at 222 Al Satwa Rd", href: "/car-repair-al-satwa" },
+        { name: "Bur Dubai & Al Karama", time: "Central & northern mobile/shop cover", href: "/car-repair-bur-dubai" }
+    ]}
+    ctaBadge="Dubai Marina, JLT & JBR Mobile Dispatch"
+    ctaTitle="Need a Mobile Mechanic in Dubai Marina or JLT?"
+    ctaSub="Call or WhatsApp +971 56 612 1423 with your tower or JLT cluster location for same-day mobile battery, tyre, AC, and diagnostic help."
+/>

@@ -1,0 +1,223 @@
+---
+import LocationPage from '../../components/LocationPage.astro';
+import imgDowntown from '../../assets/images/service4.webp';
+
+const pageTitle = "Car Repair Downtown Dubai & DIFC | Workshop & Mobile";
+const pageDescription = "Same-day car repair for Downtown Dubai & DIFC. Underground parking mobile mechanic or 5-min drive to our Al Satwa workshop. Upfront quotes. Open daily.";
+const url = "https://dubaicarrepairservice.com/car-repair-downtown-dubai";
+
+const faqs = [
+    {
+        q: "Can your mobile mechanics reach basement and podium parking in Downtown Dubai and DIFC?",
+        a: "Yes. High-rise residential podiums and DIFC office basements typically have low clearance heights that flatbed recovery trucks cannot enter. Our mobile technicians use compact service vehicles, portable AGM battery boosters, and hand tools to replace batteries, repair tyres, or scan fault codes directly in your parking bay."
+    },
+    {
+        q: "How close is your workshop if my car needs a hydraulic lift near Burj Khalifa or DIFC?",
+        a: "Our workshop at 222 Al Satwa Rd is roughly 5–10 minutes from Downtown Dubai, DIFC Gate Village, and Zabeel via Financial Centre Road and Sheikh Zayed Road exits near Trade Centre."
+    },
+    {
+        q: "Do I need building security approval for a mobile mechanic in Downtown or DIFC?",
+        a: "Most residential towers and commercial buildings simply require you to notify building security or meet our technician at the parking gate/visitor entry. Let us know your tower name on WhatsApp so we coordinate entry smoothly."
+    },
+    {
+        q: "Which repairs can be done on-site versus at your Al Satwa workshop?",
+        a: "On-site in Downtown or DIFC, we handle dead battery replacements (with BMS coding), jump starts, OBD-II engine diagnostics, flat tyre changes, and minor belt or cooling checks. Brake discs, AC compressors, suspension repairs, and engine overhauls are completed at our Al Satwa workshop."
+    }
+];
+
+const pageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": ["AutoRepair", "LocalBusiness"],
+            "@id": `${url}#localbusiness`,
+            "name": "Dubai Car Repair Service",
+            "url": url,
+            "telephone": "+971566121423",
+            "image": "https://dubaicarrepairservice.com/img/logo.webp",
+            "priceRange": "AED 89 - AED 2,500",
+            "currenciesAccepted": "AED",
+            "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "222 Al Satwa Rd - Al Satwa",
+                "addressLocality": "Dubai",
+                "addressRegion": "Dubai",
+                "postalCode": "00000",
+                "addressCountry": "AE"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 25.231218,
+                "longitude": 55.277187
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "25"
+            },
+            "openingHoursSpecification": [{
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "07:00",
+                "closes": "22:00"
+            }],
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Downtown Dubai" },
+                { "@type": "AdministrativeArea", "name": "DIFC" },
+                { "@type": "AdministrativeArea", "name": "Za'abeel" },
+                { "@type": "AdministrativeArea", "name": "Sheikh Mohammed bin Rashid Boulevard" }
+            ],
+            "description": "Same-day mobile and workshop car repair for Downtown Dubai and DIFC. Low-clearance basement parking mobile mechanics and 5-minute workshop access at 222 Al Satwa Rd."
+        },
+        {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            "name": "Car Repair & Basement Mobile Service in Downtown Dubai & DIFC",
+            "serviceType": "Mobile Car Repair & Auto Workshop",
+            "provider": { "@id": `${url}#localbusiness` },
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Downtown Dubai" },
+                { "@type": "AdministrativeArea", "name": "DIFC" },
+                { "@type": "AdministrativeArea", "name": "Za'abeel" }
+            ],
+            "description": "Basement parking mobile battery replacement, OBD-II diagnostics, flat tyre help, and nearby workshop mechanical repairs for Downtown Dubai and DIFC motorists."
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": `${url}#breadcrumb`,
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dubaicarrepairservice.com/" },
+                { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://dubaicarrepairservice.com/#areas" },
+                { "@type": "ListItem", "position": 3, "name": "Car Repair Downtown Dubai & DIFC", "item": url }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            "mainEntity": faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+            }))
+        }
+    ]
+};
+---
+
+<LocationPage
+    pageTitle={pageTitle}
+    pageDescription={pageDescription}
+    ogImage="/img/service4.webp"
+    pageSchema={pageSchema}
+    breadcrumbCurrent="Car Repair Downtown Dubai & DIFC"
+    heroBadge="Basement Parking Mobile Access · 5–10 Mins to Al Satwa · Open Daily 7AM–10PM"
+    heroTitle="Car Repair in Downtown Dubai & DIFC — Tower Mobile & Nearby Workshop"
+    heroLead="Stuck with a flat battery in a low-clearance podium garage off Sheikh Mohammed bin Rashid Boulevard, or need brake and AC work near DIFC Gate Village? Our mobile mechanics reach Downtown and DIFC underground parking directly, while our permanent workshop at <strong>222 Al Satwa Rd</strong> sits just 5–10 minutes away."
+    stripAriaLabel="Downtown Dubai & DIFC Highlights"
+    stripItems={[
+        { icon: "car", title: "Low-Clearance Tower Access", sub: "Basement & Podium Parking" },
+        { icon: "mapPin", title: "5–10 Mins to Al Satwa Garage", sub: "Via Financial Centre Rd / SZR" },
+        { icon: "battery", title: "Battery & Jump Start From AED 150", sub: "Bosch, Varta & AGM Coding" },
+        { icon: "shield", title: "6-Month / 10,000 km Warranty", sub: "4.8★ Google Rated · 7AM–10PM" }
+    ]}
+    overviewId="downtown-overview"
+    overviewKicker="Tower & Corporate District Care"
+    overviewTitle="Underground Parking Solutions & Fast Workshop Access for Downtown & DIFC"
+    overviewLead="When a vehicle won't start inside a multi-level tower garage near Burj Khalifa, Dubai Mall, or DIFC Gate Avenue, standard tow trucks often cannot fit under low ceiling ramps."
+    overviewParagraphs={[
+        `<a href="/" class="dcrs-inline-link">Dubai Car Repair Service</a> solves that bottleneck directly in your bay. Our technicians carry portable diagnostic scanners, compact lithium boosters, and replacement batteries into podium and basement garages across Downtown Dubai, DIFC, and Za'abeel—handling <a href="/car-battery-replacement-dubai" class="dcrs-inline-link">on-site battery replacement</a>, starter checks, and <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">OBD-II diagnostics</a> where your car sits.`,
+        `For heavier work—including brake pad and rotor replacement, <a href="/car-ac-repair-dubai" class="dcrs-inline-link">AC compressor or condenser repairs</a>, suspension arms, or <a href="/car-engine-service-dubai" class="dcrs-inline-link">engine leak and timing repairs</a>—our central workshop at <a href="/car-repair-al-satwa" class="dcrs-inline-link">222 Al Satwa Rd</a> is a straightforward 5–10 minute drive via Financial Centre Road.`
+    ]}
+    overviewChecks={[
+        "Low-clearance basement & podium access along MBR Boulevard, Dubai Mall & DIFC Gate Village",
+        "Same-day turnaround during your office hours or errands in Downtown",
+        "Genuine OEM & OEM-equivalent parts with clear upfront written quotes"
+    ]}
+    overviewImageSrc={imgDowntown.src}
+    overviewImageAlt="Mobile car battery and diagnostic repair in Downtown Dubai and DIFC tower parking"
+    servicesKicker="Downtown & DIFC Services"
+    servicesTitle="Key Services for Downtown Dubai & DIFC Drivers"
+    servicesDesc="Built around tower parking constraints, executive sedans, and quick workshop access on Financial Centre Road."
+    services={[
+        { icon: "battery", title: "Basement Battery Replacement", badge: "Low-Clearance OK", desc: "Free battery & alternator load check plus Bosch, Varta, or Amaron fitting (including AGM/EFB BMS coding) inside tight tower basements.", link: "/car-battery-replacement-dubai" },
+        { icon: "search", title: "Check-Engine & Fault Scanning", badge: "From AED 150", desc: "Multi-system OBD-II fault diagnostics for warning lights, misfires, and electrical alerts without towing your car out of the tower.", link: "/car-engine-service-dubai" },
+        { icon: "snowflake", title: "AC Compressor & Gas Service", badge: "From AED 100", desc: "Thermal AC efficiency testing, leak detection, and weighed R134a/R1234yf gas refills to keep cabins cool in boulevard traffic.", link: "/car-ac-repair-dubai" },
+        { icon: "disc", title: "Brakes, Tyres & Alignment", badge: "Al Satwa Workshop", desc: "Five-minute drive to 222 Al Satwa Rd for brake pads, disc skimming/replacement, tyre changes, and 3D wheel alignment.", link: "/tyre-replacement-dubai" }
+    ]}
+    localKicker="Tower Access & Routes"
+    localTitle="Navigating Downtown Basement Garages & Reaching Al Satwa"
+    localLead="Understanding tower height limits, security gates, and peak Boulevard traffic saves hours when your car needs urgent attention."
+    localParagraphs={[
+        `Residential towers along Sheikh Mohammed bin Rashid Boulevard, South Ridge, Old Town, and DIFC commercial gates typically restrict vehicles above 2.1m. Rather than paying for specialized low-clearance towing upfront, many non-start, battery, and puncture problems can be resolved in your assigned bay.`,
+        `When your car is safe to drive for scheduled servicing or mechanical repairs, reaching our <a href="/car-repair-al-satwa" class="dcrs-inline-link">Al Satwa workshop</a> takes minutes via Trade Centre or Financial Centre Road.`
+    ]}
+    localBullets={[
+        { label: "DIFC Gate Village & Gate Avenue", text: "Approx. 5–7 mins north to 222 Al Satwa Rd via Trade Centre / 2nd December St." },
+        { label: "Burj Khalifa & MBR Boulevard", text: "Approx. 7–10 mins via Financial Centre Rd and Sheikh Zayed Rd north exits." },
+        { label: "Dubai Mall & Fountain Views", text: "Mobile dispatch to visitor or resident bays, or 8–10 mins to our workshop." },
+        { label: "Za'abeel 1 & 2", text: "Approx. 6–8 mins via Trade Centre and Al Satwa Rd." }
+    ]}
+    localRealityCards={[
+        { title: "Avoid Low-Clearance Tow Bottlenecks", desc: "Standard recovery flatbeds rarely enter B1–B4 parking decks. Our mobile mechanics walk straight into your bay with compact diagnostic and battery gear." },
+        { title: "Stop-Start Boulevard Traffic Wear", desc: "Heavy evening traffic around Dubai Mall increases battery drain, brake heat, and AC condenser stress—our checks catch early wear before a breakdown." },
+        { title: "Drop Off Near Trade Centre", desc: "Drop your car at 222 Al Satwa Rd in the morning and reach DIFC or Downtown by taxi or Metro in minutes, with same-day completion on routine work." }
+    ]}
+    pricingKicker="Transparent Rates"
+    pricingTitle="Downtown Dubai & DIFC Upfront Starting Prices"
+    pricingDesc="Clear AED pricing for on-site basement service and workshop mechanical repairs."
+    startingPrices={[
+        { name: "Oil & Filter Change", price: "From AED 89", note: "Synthetic oil + OEM filter check", href: "/engine-oil-change-dubai" },
+        { name: "Pre-Purchase Inspection", price: "From AED 99", note: "50-point check + OBD-II report", href: "/car-inspection-dubai" },
+        { name: "AC Check & Gas Refill", price: "From AED 100", note: "Leak detection & cooling test", href: "/car-ac-repair-dubai" },
+        { name: "Brake Service & Tyres", price: "From AED 120", note: "Pads, punctures & 3D alignment", href: "/tyre-replacement-dubai" },
+        { name: "Mobile Battery Replacement", price: "From AED 150", note: "Delivered & installed in basement", href: "/car-battery-replacement-dubai" },
+        { name: "Engine Diagnostics", price: "From AED 150", note: "Full OBD-II system troubleshooting", href: "/car-engine-service-dubai" }
+    ]}
+    priceList={[
+        { service: "On-Site Battery Jump Start & Load Test", price: "From AED 120", time: "20–30 mins" },
+        { service: "Mobile Battery Replacement (Standard / EFB / AGM)", price: "From AED 150", time: "30 mins" },
+        { service: "On-Site OBD-II Fault Scan & Assessment", price: "From AED 150", time: "25–35 mins" },
+        { service: "AC Performance Check & Gas Refill", price: "From AED 100", time: "30–60 mins" },
+        { service: "Synthetic Oil & Filter Change (Al Satwa Workshop)", price: "From AED 89", time: "30 mins" },
+        { service: "Brake Pad Replacement (Per Axle, Workshop)", price: "From AED 120", time: "45–60 mins" }
+    ]}
+    pricingNote="* We confirm applicable call-out, diagnostic, and part pricing upfront before dispatch or repair. Eligible workmanship and supplied parts include our 6-Month / 10,000 km Workmanship & Parts Warranty."
+    reasonsTitle="Why Downtown Dubai & DIFC Drivers Trust Us"
+    reasonsDesc="Fast basement-parking support combined with an established central workshop minutes away."
+    reasons={[
+        { title: "Basement & Podium Specialists", desc: "Experienced coordinating gate access and working neatly inside Downtown residential towers and DIFC office garages." },
+        { title: "5–10 Mins from Al Satwa", desc: "Unlike distant industrial garages, our physical workshop at 222 Al Satwa Rd provides rapid lift-bay backup when needed." },
+        { title: "Executive & European Expertise", desc: "Multi-brand diagnostic tools and OE-grade parts suited for Mercedes-Benz, BMW, Porsche, Audi, Range Rover, and Lexus." },
+        { title: "4.8★ Google Rated & Guaranteed", desc: "Backed by 3+ years serving Dubai motorists, 25+ verified Google reviews, and our 6-Month / 10,000 km Warranty." }
+    ]}
+    processTitle="How Downtown & DIFC Car Repair Works"
+    processDesc="Fast dispatch to your tower garage or quick drop-off at our nearby Al Satwa workshop."
+    steps={[
+        { title: "Share Tower & Car Details", desc: "Call or WhatsApp your vehicle model, symptoms, and tower/parking level in Downtown or DIFC." },
+        { title: "Confirm Mobile or Workshop", desc: "We advise immediately whether mobile service resolves it in your bay or if our nearby Al Satwa lift bays are best." },
+        { title: "Diagnose & Quote Upfront", desc: "Our mechanic performs tests first and shares a transparent written quote before starting any work." },
+        { title: "Repair, Test & Handover", desc: "Supported repairs finish same-day with final verification and our 6-Month / 10,000 km Warranty." }
+    ]}
+    faqTitle="Frequently Asked Questions — Downtown Dubai & DIFC"
+    faqDesc="Practical answers on podium parking access, tower security, workshop proximity, and mobile vs. garage repairs."
+    faqs={faqs}
+    relatedTitle="Related Services for Downtown & DIFC Drivers"
+    relatedServices={[
+        { icon: "battery", name: "Car Battery Replacement Dubai", desc: "Basement fitting with AGM/EFB BMS coding", href: "/car-battery-replacement-dubai" },
+        { icon: "car", name: "Mobile Car Repair Dubai", desc: "On-site diagnostics, starters & minor fixes", href: "/mobile-car-repair-dubai" },
+        { icon: "snowflake", name: "Car AC Repair Dubai", desc: "Weighed gas refill & electronic leak checks", href: "/car-ac-repair-dubai" },
+        { icon: "wrench", name: "Car Engine Service Dubai", desc: "Check-engine light, cooling & full repairs", href: "/car-engine-service-dubai" }
+    ]}
+    nearbyAreas={[
+        { name: "Sheikh Zayed Road", time: "Adjacent DIFC & Trade Centre exits", href: "/car-repair-sheikh-zayed-road" },
+        { name: "Al Satwa Workshop", time: "5–10 mins via Financial Centre Rd", href: "/car-repair-al-satwa" },
+        { name: "Business Bay", time: "Adjacent across MBR Boulevard", href: "/car-repair-business-bay" },
+        { name: "Jumeirah & Al Wasl", time: "6 mins via City Walk", href: "/car-repair-jumeirah" },
+        { name: "Bur Dubai & Al Karama", time: "10 mins via Trade Centre", href: "/car-repair-bur-dubai" },
+        { name: "Dubai Marina & JLT", time: "South SZR mobile dispatch", href: "/car-repair-dubai-marina" }
+    ]}
+    ctaBadge="Downtown Dubai & DIFC Dispatch"
+    ctaTitle="Need a Mechanic in Downtown Dubai or DIFC?"
+    ctaSub="Call or WhatsApp +971 56 612 1423 with your tower location for mobile parking assistance, or visit our Al Satwa workshop 5 minutes away."
+/>

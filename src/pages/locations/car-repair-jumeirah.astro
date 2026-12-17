@@ -1,0 +1,228 @@
+---
+import LocationPage from '../../components/LocationPage.astro';
+import imgJumeirah from '../../assets/images/service1.webp';
+
+const pageTitle = "Car Repair Jumeirah Dubai | Workshop (5 Mins) & Mobile";
+const pageDescription = "Trusted car repair for Jumeirah 1, 2, 3 & Al Wasl drivers. Visit our Al Satwa workshop (5 mins away) or book a mobile mechanic at your villa. Open daily.";
+const url = "https://dubaicarrepairservice.com/car-repair-jumeirah";
+
+const faqs = [
+    {
+        q: "How far is your workshop from Jumeirah 1, Jumeirah 2, and Al Wasl?",
+        a: "Our permanent workshop at 222 Al Satwa Rd is roughly 5 minutes from Jumeirah 1, City Walk, and Al Wasl, and 8–10 minutes from Jumeirah 2 and Jumeirah 3 via Al Wasl Road, Jumeirah Beach Road, or Al Bada'a streets."
+    },
+    {
+        q: "Can your mobile mechanic service my car inside my Jumeirah villa driveway?",
+        a: "Yes. Villa driveway servicing is one of our most requested options across Jumeirah and Al Wasl. Our mobile mechanics perform battery testing and replacement, synthetic engine oil changes, AC gas top-ups, and OBD-II fault scanning right in your driveway."
+    },
+    {
+        q: "Do your diagnostic scanners support European and luxury SUVs common in Jumeirah?",
+        a: "Yes. Our mechanics use multi-system OBD-II scanners for Range Rover, Mercedes-Benz, BMW, Porsche, Audi, Lexus, and Toyota models, including BMS battery registration for AGM and Start-Stop vehicles."
+    },
+    {
+        q: "Why does my car AC feel weaker near Jumeirah Beach Road during summer?",
+        a: "Coastal humidity combined with high afternoon temperatures forces your AC compressor, condenser fan, and cabin filter to work harder. We inspect refrigerant pressure, condenser cooling efficiency, and leaks before recommending repairs or a weighed gas recharge."
+    },
+    {
+        q: "Is repair work for Jumeirah customers covered by a warranty?",
+        a: "Yes. Eligible parts and mechanical workmanship are covered by our 6-Month / 10,000 km Workmanship & Parts Warranty, alongside applicable manufacturer warranties on new Bosch, Varta, or Amaron batteries."
+    }
+];
+
+const pageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": ["AutoRepair", "LocalBusiness"],
+            "@id": `${url}#localbusiness`,
+            "name": "Dubai Car Repair Service",
+            "url": url,
+            "telephone": "+971566121423",
+            "image": "https://dubaicarrepairservice.com/img/logo.webp",
+            "priceRange": "AED 89 - AED 2,500",
+            "currenciesAccepted": "AED",
+            "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "222 Al Satwa Rd - Al Satwa",
+                "addressLocality": "Dubai",
+                "addressRegion": "Dubai",
+                "postalCode": "00000",
+                "addressCountry": "AE"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 25.231218,
+                "longitude": 55.277187
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "25"
+            },
+            "openingHoursSpecification": [{
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "07:00",
+                "closes": "22:00"
+            }],
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Jumeirah 1" },
+                { "@type": "AdministrativeArea", "name": "Jumeirah 2" },
+                { "@type": "AdministrativeArea", "name": "Jumeirah 3" },
+                { "@type": "AdministrativeArea", "name": "Al Wasl" },
+                { "@type": "AdministrativeArea", "name": "City Walk" }
+            ],
+            "description": "Car repair for Jumeirah 1, 2, 3 & Al Wasl drivers. Five-minute access to our Al Satwa workshop or villa driveway mobile mechanic service."
+        },
+        {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            "name": "Car Repair & Villa Mobile Service in Jumeirah",
+            "serviceType": "Automotive Repair & Mobile Mechanic",
+            "provider": { "@id": `${url}#localbusiness` },
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Jumeirah" },
+                { "@type": "AdministrativeArea", "name": "Al Wasl" },
+                { "@type": "AdministrativeArea", "name": "City Walk" }
+            ],
+            "description": "Workshop and villa driveway car repair for Jumeirah residents: AC servicing, luxury SUV diagnostics, battery replacement, oil changes, brakes, and suspension."
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": `${url}#breadcrumb`,
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dubaicarrepairservice.com/" },
+                { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://dubaicarrepairservice.com/#areas" },
+                { "@type": "ListItem", "position": 3, "name": "Car Repair Jumeirah", "item": url }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            "mainEntity": faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+            }))
+        }
+    ]
+};
+---
+
+<LocationPage
+    pageTitle={pageTitle}
+    pageDescription={pageDescription}
+    ogImage="/img/service1.webp"
+    pageSchema={pageSchema}
+    breadcrumbCurrent="Car Repair Jumeirah"
+    heroBadge="5 Mins to Al Satwa Workshop · Villa Mobile Service · Open Daily 7AM–10PM"
+    heroTitle="Car Repair in Jumeirah — 5 Minutes from Al Wasl & Jumeirah Beach Rd"
+    heroLead="Looking for trusted car repair near Jumeirah 1, Jumeirah 2, Jumeirah 3, or Al Wasl? Drop into our permanent workshop at <strong>222 Al Satwa Rd</strong> just five minutes away, or book our mobile mechanic directly at your Jumeirah villa driveway for battery replacement, synthetic oil changes, AC servicing, and diagnostics."
+    stripAriaLabel="Jumeirah Service Highlights"
+    stripItems={[
+        { icon: "mapPin", title: "5 Mins from Jumeirah 1 & Al Wasl", sub: "222 Al Satwa Rd Workshop" },
+        { icon: "car", title: "Villa Driveway Mobile Service", sub: "Jumeirah 1, 2, 3 & City Walk" },
+        { icon: "award", title: "4.8★ Google Rating", sub: "25+ Verified Reviews · 3+ Years" },
+        { icon: "shield", title: "6-Month / 10,000 km Warranty", sub: "Open Daily 7:00 AM – 10:00 PM" }
+    ]}
+    overviewId="jumeirah-overview"
+    overviewKicker="Coastal & Family Vehicle Specialists"
+    overviewTitle="Convenient Car Repair for Jumeirah Villas & Al Wasl Motorists"
+    overviewLead="Jumeirah drivers often choose between driving across town to Al Quoz industrial estates or paying main-dealer labour rates. Our central garage on Al Satwa Road sits right across Al Wasl Road—making quality maintenance effortless."
+    overviewParagraphs={[
+        `Whether you live near La Mer, Jumeirah 1, Boxpark, or City Walk, <a href="/" class="dcrs-inline-link">Dubai Car Repair Service</a> gives you two seamless options: drive five minutes to our hydraulic lift bays at <a href="/car-repair-al-satwa" class="dcrs-inline-link">222 Al Satwa Rd</a>, or let our technician come to your villa driveway.`,
+        `On-site at your home, we handle <a href="/car-battery-replacement-dubai" class="dcrs-inline-link">car battery replacement</a> (including AGM coding for Range Rover, BMW, and Mercedes-Benz), <a href="/engine-oil-change-dubai" class="dcrs-inline-link">synthetic oil changes</a>, <a href="/car-ac-repair-dubai" class="dcrs-inline-link">AC refrigerant top-ups</a>, and OBD-II fault diagnostics. Heavy mechanical work such as brake discs, suspension arms, steering racks, and <a href="/car-engine-service-dubai" class="dcrs-inline-link">engine overhauls</a> are completed cleanly in our Al Satwa workshop.`
+    ]}
+    overviewChecks={[
+        "Villa driveway mobile servicing across Jumeirah 1, 2, 3, Al Wasl & Umm Suqeim",
+        "Diagnostic-first care for Range Rover, Mercedes-Benz, BMW, Porsche, Lexus & Toyota",
+        "Coastal humidity AC condenser checks, cabin filter changes & brake inspections"
+    ]}
+    overviewImageSrc={imgJumeirah.src}
+    overviewImageAlt="Car servicing and diagnostic inspection for Jumeirah and Al Wasl vehicles"
+    servicesKicker="Workshop & Villa Care"
+    servicesTitle="Most Requested Services in Jumeirah & Al Wasl"
+    servicesDesc="Targeted maintenance and repairs designed around coastal driving, school-run SUVs, and European luxury vehicles."
+    services={[
+        { icon: "snowflake", title: "Coastal AC Cooling Repair", badge: "Workshop & Villa", desc: "Electronic leak checks, condenser cleaning, compressor diagnostics, and weighed R134a / R1234yf gas refills built for humid coastal summer traffic.", link: "/car-ac-repair-dubai" },
+        { icon: "battery", title: "Villa Battery & BMS Coding", badge: "30-Min Fitting", desc: "On-site load and alternator checks followed by Bosch, Varta, or Amaron AGM/EFB battery replacement with ECU registration at your driveway.", link: "/car-battery-replacement-dubai" },
+        { icon: "oilCan", title: "Oil & Scheduled Servicing", badge: "From AED 89", desc: "Manufacturer-spec synthetic engine oil, genuine OEM oil filters, fluid top-ups, and multi-point safety inspections at your villa or our Al Satwa bays.", link: "/engine-oil-change-dubai" },
+        { icon: "wrench", title: "Brakes, Suspension & SUVs", badge: "Al Satwa Workshop", desc: "Brake pad & rotor replacement, air suspension diagnostics, control arm bushings, and 3D laser wheel alignment just 5 minutes from Al Wasl Rd.", link: "/car-engine-service-dubai" }
+    ]}
+    localKicker="Neighborhood Routes & Realities"
+    localTitle="Driving From Jumeirah to Our Al Satwa Workshop—Or Booking at Home"
+    localLead="Reaching 222 Al Satwa Rd takes minutes without entering heavy highway traffic, while residential villas benefit from quiet driveway servicing."
+    localParagraphs={[
+        `Coastal Jumeirah driving brings distinctive maintenance demands: salty coastal air accelerates battery terminal corrosion and brake hardware wear, while stop-start driving along Jumeirah Beach Road and Al Wasl Road pushes AC condensers and cooling fans hard.`,
+        `For routine servicing and non-start batteries, our <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">mobile car repair</a> team works neatly in private villa driveways without blocking neighbourhood lanes.`
+    ]}
+    localBullets={[
+        { label: "Jumeirah 1 & La Mer", text: "Approx. 5 mins via 2nd December Street or Al Bada'a straight to 222 Al Satwa Rd." },
+        { label: "Al Wasl & City Walk", text: "Approx. 5–7 mins north across Al Wasl Road and Al Satwa intersections." },
+        { label: "Jumeirah 2 & Boxpark", text: "Approx. 8 mins via Al Wasl Road, avoiding Sheikh Zayed Road congestion." },
+        { label: "Jumeirah 3 & Kite Beach", text: "Approx. 10–12 mins north along Jumeirah Beach Road or Al Wasl Road." }
+    ]}
+    localRealityCards={[
+        { title: "Private Villa Driveway Access", desc: "Easy ground-level parking means our mechanics can safely complete battery fitting, oil & filter changes, OBD-II scans, and AC top-ups right at your home." },
+        { title: "Coastal AC & Cooling Attention", desc: "We inspect condenser airflow, cooling fans, and refrigerant pressure before simply topping up gas, preventing repeat warm-air complaints." },
+        { title: "Luxury & Family SUV Readiness", desc: "From Lexus LX and Toyota Prado to Range Rover, Porsche Cayenne, and Mercedes-Benz GLE, we carry OE-grade fluids and multi-brand diagnostics." }
+    ]}
+    pricingKicker="Transparent Rates"
+    pricingTitle="Car Repair Starting Prices for Jumeirah Drivers"
+    pricingDesc="Clear AED starting rates whether you drop by 222 Al Satwa Rd or book mobile service at your Jumeirah address."
+    startingPrices={[
+        { name: "Oil & Filter Change", price: "From AED 89", note: "Synthetic oil + OEM filter check", href: "/engine-oil-change-dubai" },
+        { name: "50-Point Car Inspection", price: "From AED 99", note: "Pre-purchase & RTA readiness check", href: "/car-inspection-dubai" },
+        { name: "Car AC Repair & Refill", price: "From AED 100", note: "Leak detection & cooling check", href: "/car-ac-repair-dubai" },
+        { name: "Brake & Suspension Check", price: "From AED 120", note: "Pads, discs & steering components", href: "/car-maintenance-dubai" },
+        { name: "Battery Replacement", price: "From AED 150", note: "Load test & doorstep fitting", href: "/car-battery-replacement-dubai" },
+        { name: "Engine OBD-II Diagnostics", price: "From AED 150", note: "Multi-system scan & troubleshooting", href: "/car-engine-service-dubai" }
+    ]}
+    priceList={[
+        { service: "Synthetic Engine Oil & Filter Change", price: "From AED 89", time: "30 mins" },
+        { service: "Car AC Performance Check & Leak Detection", price: "From AED 100", time: "30–45 mins" },
+        { service: "R134a / R1234yf AC Gas Refill (Weighed)", price: "AED 130 – 380", time: "30–60 mins" },
+        { service: "Car Battery Replacement (Bosch / Varta / Amaron)", price: "From AED 150", time: "30 mins" },
+        { service: "50-Point Pre-Purchase & RTA Inspection", price: "From AED 99", time: "45–60 mins" },
+        { service: "Brake Pad Replacement & Disc Check (Per Axle)", price: "From AED 120", time: "45–60 mins" }
+    ]}
+    pricingNote="* Starting prices are confirmed before work begins with a written itemized quote. Final totals depend on engine oil capacity, battery rating (Standard, EFB, or AGM), refrigerant specification, and required OEM parts. Eligible repairs include our 6-Month / 10,000 km Workmanship & Parts Warranty."
+    reasonsTitle="Why Jumeirah & Al Wasl Drivers Choose Us"
+    reasonsDesc="Five-minute proximity to Al Satwa combined with the convenience of driveway mobile servicing and dealership-alternative value."
+    reasons={[
+        { title: "5 Minutes Without Al Quoz Traffic", desc: "Skip industrial estate detours. Drive straight across Al Wasl Road to our permanent garage at 222 Al Satwa Rd." },
+        { title: "Villa Driveway Convenience", desc: "Busy schedule? Book our mobile mechanic to handle batteries, oil changes, diagnostics, or AC checks right outside your villa." },
+        { title: "Upfront Itemized Estimates", desc: "Every inspection comes with clear options between genuine OEM and approved OEM-equivalent parts before any spanner turns." },
+        { title: "4.8★ Google Rated Service", desc: "Trusted by Dubai drivers for 3+ years (25+ verified Google reviews) and backed by our 6-Month / 10,000 km Warranty." }
+    ]}
+    processTitle="How Jumeirah Workshop & Villa Service Works"
+    processDesc="Simple four-step process whether you visit our Al Satwa bays or schedule a mobile technician."
+    steps={[
+        { title: "Call or WhatsApp Us", desc: "Share your car make, model, and whether you prefer a villa mobile visit in Jumeirah or drop-in at 222 Al Satwa Rd." },
+        { title: "Diagnostic First Check", desc: "We inspect the battery, AC pressure, fault codes, or mechanical symptoms accurately rather than guessing parts." },
+        { title: "Written Quote Approval", desc: "You review clear pricing covering parts, oil or gas specification, and labour before any repair starts." },
+        { title: "Quality Repair & Handover", desc: "Repairs are completed, tested for cooling or road readiness, and covered by our 6-Month / 10,000 km Warranty." }
+    ]}
+    faqTitle="Frequently Asked Questions — Car Repair Jumeirah"
+    faqDesc="Answers on workshop distance from Jumeirah, villa driveway mobile visits, European SUV servicing, and warranty."
+    faqs={faqs}
+    relatedTitle="Related Car Repair Services for Jumeirah Drivers"
+    relatedServices={[
+        { icon: "snowflake", name: "Car AC Repair Dubai", desc: "Leak checks, compressors & R134a/R1234yf gas refill", href: "/car-ac-repair-dubai" },
+        { icon: "battery", name: "Car Battery Replacement Dubai", desc: "Free load test & AGM coding at your villa", href: "/car-battery-replacement-dubai" },
+        { icon: "oilCan", name: "Engine Oil Change Dubai", desc: "From AED 89 with OEM filter & safety check", href: "/engine-oil-change-dubai" },
+        { icon: "search", name: "Car Inspection Dubai", desc: "50-point pre-purchase & RTA inspection from AED 99", href: "/car-inspection-dubai" }
+    ]}
+    nearbyAreas={[
+        { name: "Al Satwa Workshop", time: "5 mins via 2nd December St", href: "/car-repair-al-satwa" },
+        { name: "Sheikh Zayed Road", time: "Adjacent Trade Centre exits", href: "/car-repair-sheikh-zayed-road" },
+        { name: "Downtown Dubai & DIFC", time: "6 mins via City Walk / Financial Rd", href: "/car-repair-downtown-dubai" },
+        { name: "Business Bay", time: "10 mins via Al Wasl / Al Safa", href: "/car-repair-business-bay" },
+        { name: "Bur Dubai & Al Karama", time: "10 mins via Jumeirah Beach Rd", href: "/car-repair-bur-dubai" },
+        { name: "Dubai Marina & JLT", time: "Mobile dispatch along coastal corridor", href: "/car-repair-dubai-marina" }
+    ]}
+    ctaBadge="5 Mins from Jumeirah & Al Wasl"
+    ctaTitle="Book Your Jumeirah Villa Mechanic or Workshop Visit"
+    ctaSub="Call or WhatsApp +971 56 612 1423 for immediate mobile booking in Jumeirah 1, 2, 3 & Al Wasl, or drive directly to 222 Al Satwa Rd."
+/>

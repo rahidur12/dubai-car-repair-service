@@ -67,13 +67,43 @@
   <!-- Location Hub Pages -->
   <url>
     <loc>https://dubaicarrepairservice.com/car-repair-al-satwa</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dubaicarrepairservice.com/car-repair-sheikh-zayed-road</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dubaicarrepairservice.com/car-repair-jumeirah</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dubaicarrepairservice.com/car-repair-downtown-dubai</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dubaicarrepairservice.com/car-repair-business-bay</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dubaicarrepairservice.com/car-repair-bur-dubai</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dubaicarrepairservice.com/car-repair-dubai-marina</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

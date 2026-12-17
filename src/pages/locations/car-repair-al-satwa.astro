@@ -6,12 +6,14 @@ import diagnosticImage from '../../assets/images/loc1.webp';
 // Page Metadata & Settings (Strict SEO Requirements)
 // Title <= 60 chars | Description <= 155 chars | Primary: "car repair in al satwa"
 // ---------------------------------------------------------------------------
-const pageTitle = "Car Repair in Al Satwa | Auto Garage & Workshop Dubai";
-const pageDescription = "Car repair in Al Satwa at 222 Al Satwa Road. Full auto garage services: diagnostics, AC, battery & tyre replacement. Open daily 7 AM–10 PM. Call now!";
+const pageTitle = "Car Repair Al Satwa | Auto Workshop at 222 Al Satwa Rd";
+const pageDescription = "Drive-in car repair workshop at 222 Al Satwa Rd, Dubai. AC, battery, oil change (AED 89+), brakes & engine diagnostics. Open daily 7AM–10PM. Call now.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
 const waHref = "https://api.whatsapp.com/send?phone=971566121423";
+const directionsHref = "https://maps.google.com/?cid=9651383983944090188";
+const mapEmbedSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.644202007923!2d55.2771888!3d25.2312177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f438155692891%3A0x85f09a9921e1c24c!2sDubai%20Car%20Repair%20Service!5e1!3m2!1sen!2sbd!4v1786201448984!5m2!1sen!2sbd";
 
 // ---------------------------------------------------------------------------
 // SVG Icons
@@ -38,7 +40,33 @@ const icons: Record<string, string> = {
 };
 
 // ---------------------------------------------------------------------------
-// Structured Schema Markup (Physical Auto Garage in Al Satwa + FAQPage)
+// FAQs (Defined early for 1:1 Schema alignment)
+// ---------------------------------------------------------------------------
+const faqs = [
+    {
+        q: "Where exactly is your car repair garage located in Al Satwa?",
+        a: "Our physical auto workshop is located at 222 Al Satwa Rd, Al Satwa, Dubai. We are situated near 2nd December Street (Al Diyafah), Satwa Roundabout, and the Iranian Hospital, providing easy drive-in access from Sheikh Zayed Road, Jumeirah 1, Al Bada'a, Al Wasl, and Trade Centre."
+    },
+    {
+        q: "Do I need an appointment or can I drive straight into your Al Satwa workshop?",
+        a: "Drive-ins and walk-ins are welcome daily from 7:00 AM to 10:00 PM. Whether you are dealing with a warning light, unusual engine sound, or weak AC cooling, you can drive directly to our workshop bays. Calling ahead is recommended during peak hours if you wish to confirm lift bay availability."
+    },
+    {
+        q: "Can a mechanic come to my location in Al Satwa if my car won't start?",
+        a: "Yes. For vehicles that cannot be driven safely, our mobile mechanics provide call-out assistance in Al Satwa and nearby central Dubai areas for jump starts, battery replacement, puncture repairs, and basic diagnostics. Repairs requiring hydraulic lifts stay at our 222 Al Satwa Rd workshop."
+    },
+    {
+        q: "How do your repair prices and warranty compare to Dubai dealership service centers?",
+        a: "As an independent garage, our labor and repair rates are significantly more economical than franchised dealership service centers, starting from AED 89 for synthetic oil changes. We provide an itemized written quote before work begins and back eligible work with our 6-Month / 10,000 km Workmanship & Parts Warranty."
+    },
+    {
+        q: "What car brands do your mechanics in Al Satwa specialize in?",
+        a: "Our experienced mechanics service Japanese (Toyota, Nissan, Lexus, Honda, Mitsubishi), European (Mercedes-Benz, BMW, Audi, Volkswagen, Porsche, Land Rover), American (Ford, Chevrolet, GMC, Jeep), and Korean (Hyundai, Kia) passenger cars, SUVs, and commercial vans."
+    }
+];
+
+// ---------------------------------------------------------------------------
+// Structured Schema Markup (AutoRepair + Service + BreadcrumbList + FAQPage)
 // ---------------------------------------------------------------------------
 const pageSchema = {
     "@context": "https://schema.org",
@@ -46,11 +74,11 @@ const pageSchema = {
         {
             "@type": ["AutoRepair", "LocalBusiness"],
             "@id": "https://dubaicarrepairservice.com/car-repair-al-satwa#localbusiness",
-            "name": "Dubai Car Repair Service - Al Satwa Workshop",
+            "name": "Dubai Car Repair Service",
             "url": "https://dubaicarrepairservice.com/car-repair-al-satwa",
             "telephone": "+971566121423",
             "image": "https://dubaicarrepairservice.com/img/logo.webp",
-            "priceRange": "AED 80 - AED 2,500",
+            "priceRange": "AED 89 - AED 2,500",
             "currenciesAccepted": "AED",
             "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
             "address": {
@@ -73,20 +101,36 @@ const pageSchema = {
             },
             "openingHoursSpecification": [{
                 "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                 "opens": "07:00",
                 "closes": "22:00"
             }],
             "areaServed": [
                 { "@type": "AdministrativeArea", "name": "Al Satwa" },
-                { "@type": "AdministrativeArea", "name": "Jumeirah" },
-                { "@type": "AdministrativeArea", "name": "Al Wasl" },
                 { "@type": "AdministrativeArea", "name": "Al Bada'a" },
+                { "@type": "AdministrativeArea", "name": "Al Wasl" },
+                { "@type": "AdministrativeArea", "name": "Jumeirah 1" },
                 { "@type": "AdministrativeArea", "name": "Trade Centre" },
-                { "@type": "AdministrativeArea", "name": "Downtown Dubai" },
                 { "@type": "City", "name": "Dubai" }
             ],
-            "description": "Professional car repair workshop located at 222 Al Satwa Road, Dubai. Drive-in auto garage offering computer diagnostics, car AC servicing, battery testing, tyres, and mobile mechanic call-out assistance across central Dubai."
+            "description": "Permanent auto repair workshop located at 222 Al Satwa Rd, Al Satwa, Dubai. Drive-in car repair bays offering OBD-II diagnostics, AC repair, battery replacement, oil change, brakes, and tyres."
+        },
+        {
+            "@type": "Service",
+            "@id": "https://dubaicarrepairservice.com/car-repair-al-satwa#service",
+            "name": "Car Repair Workshop in Al Satwa",
+            "serviceType": "Automotive Repair & Diagnostics",
+            "provider": {
+                "@id": "https://dubaicarrepairservice.com/car-repair-al-satwa#localbusiness"
+            },
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Al Satwa" },
+                { "@type": "AdministrativeArea", "name": "Al Bada'a" },
+                { "@type": "AdministrativeArea", "name": "Al Wasl" },
+                { "@type": "AdministrativeArea", "name": "Jumeirah 1" },
+                { "@type": "AdministrativeArea", "name": "Trade Centre" }
+            ],
+            "description": "Drive-in car repair, oil change from AED 89, pre-purchase inspection from AED 99, AC repair from AED 100, tyre alignment from AED 120, battery replacement from AED 150, and engine diagnostics."
         },
         {
             "@type": "BreadcrumbList",
@@ -102,7 +146,7 @@ const pageSchema = {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Locations",
-                    "item": "https://dubaicarrepairservice.com/#services"
+                    "item": "https://dubaicarrepairservice.com/#areas"
                 },
                 {
                     "@type": "ListItem",
@@ -115,48 +159,14 @@ const pageSchema = {
         {
             "@type": "FAQPage",
             "@id": "https://dubaicarrepairservice.com/car-repair-al-satwa#faq",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Where exactly is your car repair garage located in Al Satwa?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Our physical auto workshop is located at 222 Al Satwa Rd, Al Satwa, Dubai. We are conveniently situated near 2nd December Street (Al Diyafah), Satwa Roundabout, and the Iranian Hospital, providing easy drive-in access from Sheikh Zayed Road, Jumeirah 1, Al Bada'a, and Downtown Dubai."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Do I need an appointment or can I drive straight into your Al Satwa workshop?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Drive-ins and walk-ins are welcome daily from 7:00 AM to 10:00 PM. Whether you are dealing with a warning light, unusual engine sound, or an air conditioner blowing warm air, you can drive directly to our workshop bays. Calling ahead is recommended during peak hours if you wish to confirm lift bay availability."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can a mechanic come to my location in Al Satwa if my car won't start?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. For vehicles that cannot be driven safely, our mechanics provide mobile call-out assistance in Al Satwa and nearby central Dubai areas. We can perform on-site jump starts, battery testing and replacement, puncture repairs, and basic diagnostic checks. Problems requiring major mechanical work or lifting equipment will need workshop attention at our Al Satwa facility."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How do your repair prices compare to Dubai dealership service centers?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "As an independent garage, our labor and repair rates are generally more economical than franchised dealership service centers. We provide transparent, itemized written estimates with clear parts options before any work commences, helping you make informed decisions without unexpected costs."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What car brands do your mechanics in Al Satwa specialize in?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Our experienced mechanics service a broad spectrum of passenger cars, SUVs, and commercial vehicles commonly driven in Dubai, including Japanese (Toyota, Nissan, Lexus, Honda, Mitsubishi), European (Mercedes-Benz, BMW, Audi, Volkswagen, Porsche, Land Rover), American (Ford, Chevrolet, GMC, Jeep), and Korean (Hyundai, Kia) brands."
-                    }
+            "mainEntity": faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": faq.a
                 }
-            ]
+            }))
         }
     ]
 };
@@ -196,16 +206,25 @@ const satwaServices = [
 ];
 
 // ---------------------------------------------------------------------------
-// Pricing Data
+// Upfront AED Starting Price Grid + Reference Pricing Table
 // ---------------------------------------------------------------------------
+const startingPrices = [
+    { name: "Oil & Filter Change", price: "From AED 89", note: "Synthetic motor oil + OEM filter", href: "/engine-oil-change-dubai" },
+    { name: "Pre-Purchase & RTA Inspection", price: "From AED 99", note: "50-point check + OBD-II scan", href: "/car-inspection-dubai" },
+    { name: "Car AC Repair & Gas Refill", price: "From AED 100", note: "Leak detection & cooling test", href: "/car-ac-repair-dubai" },
+    { name: "Tyre & 3D Alignment", price: "From AED 120", note: "Balancing, rotation & punctures", href: "/tyre-replacement-dubai" },
+    { name: "Car Battery Replacement", price: "From AED 150", note: "Free load & alternator test", href: "/car-battery-replacement-dubai" },
+    { name: "Engine Diagnostics & Repair", price: "From AED 150", note: "Multi-system scan & troubleshooting", href: "/car-engine-service-dubai" }
+];
+
 const priceList = [
-    { service: "Computerized OBD-II Diagnostic Scan", price: "AED 80 – 150", time: "20–30 mins" },
-    { service: "Car AC Gas Top-Up & Cooling Leak Test", price: "AED 130 – 350", time: "30–45 mins" },
-    { service: "Car Battery Replacement (Inc. Workshop Fitting)", price: "AED 180 – 680", time: "20–30 mins" },
-    { service: "Tyre Fitting & Wheel Balancing (Per Pair)", price: "AED 120 – 250", time: "30–45 mins" },
-    { service: "Full Synthetic Engine Oil & Filter Change", price: "AED 150 – 380", time: "30–45 mins" },
-    { service: "Brake Pad Replacement (Front or Rear Axle)", price: "AED 180 – 450", time: "45–60 mins" },
-    { service: "Local Mechanic Call-Out (Satwa & Nearby)", price: "AED 120 – 180", time: "Subject to location" }
+    { service: "Computerized OBD-II Diagnostic Scan", price: "From AED 150", time: "20–30 mins" },
+    { service: "Car AC Check, Leak Test & Gas Top-Up", price: "From AED 100", time: "30–45 mins" },
+    { service: "Car Battery Replacement (Inc. Workshop Fitting)", price: "From AED 150", time: "20–30 mins" },
+    { service: "Tyre Fitting & Wheel Balancing", price: "From AED 120", time: "30–45 mins" },
+    { service: "Synthetic Engine Oil & Filter Change", price: "From AED 89", time: "30 mins" },
+    { service: "Pre-Purchase & RTA Inspection (50-Point)", price: "From AED 99", time: "45–60 mins" },
+    { service: "Brake Pad Replacement (Per Axle)", price: "From AED 120", time: "45–60 mins" }
 ];
 
 // ---------------------------------------------------------------------------
@@ -214,46 +233,29 @@ const priceList = [
 const reasons = [
     {
         title: "Permanent Workshop at 222 Al Satwa Rd",
-        desc: "Our workshop is permanently based at 222 Al Satwa Road with dedicated hydraulic lift bays, diagnostic tools, and in-house mechanics ready to inspect your car."
+        desc: "Our workshop is permanently based at 222 Al Satwa Road with hydraulic lift bays, diagnostic tools, and experienced mechanics ready to inspect your car."
     },
     {
-        title: "3+ Years Serving Central Dubai",
-        desc: "Serving Al Satwa, Jumeirah, and surrounding neighborhoods for 3+ years with experienced mechanics and a 4.8-star Google rating across 25+ verified reviews."
+        title: "3+ Years Serving Dubai Drivers",
+        desc: "Serving Al Satwa, Jumeirah, and central Dubai motorists for 3+ years with a 4.8-star Google rating across 25+ verified customer reviews."
     },
     {
         title: "Drive-In Bays & Mobile Call-Outs",
-        desc: "Drive straight into our service bays on Al Satwa Road, or request local mobile mechanic assistance for battery, starting, or puncture issues at your parking location."
+        desc: "Drive straight into our service bays daily from 7:00 AM to 10:00 PM, or request mobile mechanic assistance for battery, starting, or tyre issues."
     },
     {
-        title: "Transparent, Upfront Estimates",
-        desc: "We inspect your vehicle first and provide an itemized written quotation detailing parts and labor before commencing any repair work, so you stay fully informed."
+        title: "Upfront Quotes & Warranty",
+        desc: "We inspect your vehicle first, confirm an itemized written quote before work begins, and include a 6-Month / 10,000 km Workmanship & Parts Warranty."
     }
 ];
 
-// ---------------------------------------------------------------------------
-// FAQs
-// ---------------------------------------------------------------------------
-const faqs = [
-    {
-        q: "Where exactly is your car repair garage located in Al Satwa?",
-        a: "Our physical auto workshop is located at 222 Al Satwa Rd, Al Satwa, Dubai. We are conveniently situated near 2nd December Street (Al Diyafah), Satwa Roundabout, and the Iranian Hospital, providing easy drive-in access from Sheikh Zayed Road, Jumeirah 1, Al Bada'a, and Downtown Dubai."
-    },
-    {
-        q: "Do I need an appointment or can I drive straight into your Al Satwa workshop?",
-        a: "Drive-ins and walk-ins are welcome daily from 7:00 AM to 10:00 PM. Whether you are dealing with a warning light, unusual engine sound, or an air conditioner blowing warm air, you can drive directly to our workshop bays. Calling ahead is recommended during peak hours if you wish to confirm lift bay availability."
-    },
-    {
-        q: "Can a mechanic come to my location in Al Satwa if my car won't start?",
-        a: "Yes. For vehicles that cannot be driven safely, our mechanics provide mobile call-out assistance in Al Satwa and nearby central Dubai areas. We can perform on-site jump starts, battery testing and replacement, puncture repairs, and basic diagnostic checks. Problems requiring major mechanical work or lifting equipment will need workshop attention at our Al Satwa facility."
-    },
-    {
-        q: "How do your repair prices compare to Dubai dealership service centers?",
-        a: "As an independent garage, our labor and repair rates are generally more economical than franchised dealership service centers. We provide transparent, itemized written estimates with clear parts options before any work commences, helping you make informed decisions without unexpected costs."
-    },
-    {
-        q: "What car brands do your mechanics in Al Satwa specialize in?",
-        a: "Our experienced mechanics service a broad spectrum of passenger cars, SUVs, and commercial vehicles commonly driven in Dubai, including Japanese (Toyota, Nissan, Lexus, Honda, Mitsubishi), European (Mercedes-Benz, BMW, Audi, Volkswagen, Porsche, Land Rover), American (Ford, Chevrolet, GMC, Jeep), and Korean (Hyundai, Kia) brands."
-    }
+const nearbyAreas = [
+    { name: "Sheikh Zayed Road", time: "5 mins via Trade Centre", href: "/car-repair-sheikh-zayed-road" },
+    { name: "Jumeirah & Al Wasl", time: "5 mins via Jumeirah Beach Rd", href: "/car-repair-jumeirah" },
+    { name: "Downtown Dubai & DIFC", time: "6 mins via Financial Centre Rd", href: "/car-repair-downtown-dubai" },
+    { name: "Business Bay", time: "10 mins via SZR / Al Khail", href: "/car-repair-business-bay" },
+    { name: "Bur Dubai & Al Karama", time: "10 mins via 2nd December St", href: "/car-repair-bur-dubai" },
+    { name: "Dubai Marina & JLT", time: "Mobile dispatch or 20 mins", href: "/car-repair-dubai-marina" }
 ];
 
 const relatedServices = [
@@ -282,16 +284,16 @@ const relatedServices = [
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#services">Locations</a></li>
+                        <li><a href="/#areas">Locations</a></li>
                         <li aria-current="page">Car Repair Al Satwa</li>
                     </ol>
                 </nav>
-                <span class="dcrs-badge">Physical Auto Workshop · 222 Al Satwa Rd · Open Daily 7:00 AM – 10:00 PM</span>
+                <span class="dcrs-badge">222 Al Satwa Rd · Open Daily 7:00 AM – 10:00 PM · 6-Month / 10,000 km Warranty</span>
                 <h1 class="dcrs-hero-banner__title">
-                    Car Repair in Al Satwa – Local Auto Garage &amp; Workshop
+                    Car Repair in Al Satwa — Permanent Auto Workshop at 222 Al Satwa Rd
                 </h1>
                 <p class="dcrs-hero-banner__lead">
-                    Need dependable car repair services in Al Satwa? Located at <strong>222 Al Satwa Road</strong>, our established auto workshop provides computerized diagnostics, mechanical repairs, car AC servicing, battery replacement, and tyre services for drivers across central Dubai.
+                    Looking for dependable car repair in Al Satwa? Visit our permanent auto workshop at <strong>222 Al Satwa Rd</strong> for oil changes (from AED 89), pre-purchase inspections (from AED 99), AC repair, battery replacement, brakes, and OBD-II engine diagnostics.
                 </p>
                 <div class="dcrs-hero-banner__actions">
                     <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
@@ -299,6 +301,9 @@ const relatedServices = [
                     </a>
                     <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
                         <Fragment set:html={icons.chat} /> WhatsApp Us
+                    </a>
+                    <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--ghost">
+                        <Fragment set:html={icons.mapPin} /> Get Directions
                     </a>
                 </div>
             </div>
@@ -312,28 +317,28 @@ const relatedServices = [
                         <span class="dcrs-strip__icon"><Fragment set:html={icons.mapPin} /></span>
                         <div>
                             <strong>222 Al Satwa Rd</strong>
-                            <span>Physical Workshop Base</span>
+                            <span>Permanent Drive-In Workshop</span>
                         </div>
                     </div>
                     <div class="dcrs-strip__item">
                         <span class="dcrs-strip__icon"><Fragment set:html={icons.award} /></span>
                         <div>
-                            <strong>3+ Years in Dubai</strong>
-                            <span>4.8★ Google Rated (25+ Reviews)</span>
-                        </div>
-                    </div>
-                    <div class="dcrs-strip__item">
-                        <span class="dcrs-strip__icon"><Fragment set:html={icons.tools} /></span>
-                        <div>
-                            <strong>8 Mechanics</strong>
-                            <span>All Makes &amp; Models</span>
+                            <strong>4.8★ Google Rating</strong>
+                            <span>25+ Verified Reviews · 3+ Years</span>
                         </div>
                     </div>
                     <div class="dcrs-strip__item">
                         <span class="dcrs-strip__icon"><Fragment set:html={icons.clock} /></span>
                         <div>
-                            <strong>Mobile Call-Out</strong>
-                            <span>Local Assistance</span>
+                            <strong>Open Daily 7AM–10PM</strong>
+                            <span>Monday – Sunday Service</span>
+                        </div>
+                    </div>
+                    <div class="dcrs-strip__item">
+                        <span class="dcrs-strip__icon"><Fragment set:html={icons.shield} /></span>
+                        <div>
+                            <strong>6-Month / 10,000 km Warranty</strong>
+                            <span>Workmanship &amp; Parts Covered</span>
                         </div>
                     </div>
                 </div>
@@ -491,30 +496,48 @@ const relatedServices = [
             </div>
         </section>
 
-        <!-- 6. LOCAL NEIGHBOURHOOD COVERAGE ----------------------------------->
+        <!-- 6. LOCAL NEIGHBOURHOOD COVERAGE + MAP ----------------------------->
         <section class="dcrs-section dcrs-section--white" id="local-area">
             <div class="dcrs-container">
-                <div class="dcrs-local-content">
-                    <div class="dcrs-kicker">Central Dubai Location</div>
-                    <h2 class="dcrs-heading__title">
-                        Convenient Workshop Access in Al Satwa Near Key Landmarks
-                    </h2>
-                    <p class="dcrs-lead-text">
-                        Our workshop at <strong>222 Al Satwa Road</strong> is centrally positioned in the neighborhood, making it convenient to visit whether you live locally or commute through central Dubai.
-                    </p>
-                    <p class="dcrs-body-text">
-                        The workshop offers straightforward access from major local landmarks and surrounding areas:
-                    </p>
-                    <ul class="dcrs-location-bullets">
-                        <li><strong>Satwa Roundabout &amp; Iranian Hospital:</strong> ~2 minutes (~800 m) along Al Satwa Road, convenient for immediate neighborhood drop-offs.</li>
-                        <li><strong>2nd December Street (Al Diyafah):</strong> ~2–3 minutes (~1 km) off this main corridor linking Bur Dubai and Jumeirah.</li>
-                        <li><strong>Jumeirah 1 &amp; Al Wasl:</strong> ~5 minutes (~2.5 km) via Al Wasl Road and Jumeirah Beach Road.</li>
-                        <li><strong>Trade Centre Roundabout &amp; DIFC:</strong> ~5–7 minutes (~3 km) directly via Sheikh Zayed Road exits and 2nd December Street.</li>
-                        <li><strong>City Walk, Al Bada'a &amp; Downtown Dubai:</strong> ~6–10 minutes (~3.5–5 km) via Al Wasl Road and Financial Centre Road.</li>
-                    </ul>
-                    <p class="dcrs-body-text">
-                        Customer parking space is accessible outside the workshop at <strong>222 Al Satwa Rd</strong>, and our mobile mechanic van also dispatches across nearby Al Satwa, Al Bada'a, Al Wasl, and Jumeirah roads if your car cannot be driven.
-                    </p>
+                <div class="dcrs-local-grid">
+                    <div class="dcrs-local-content">
+                        <div class="dcrs-kicker">Central Dubai Location</div>
+                        <h2 class="dcrs-heading__title">
+                            Convenient Workshop Access in Al Satwa Near Key Landmarks
+                        </h2>
+                        <p class="dcrs-lead-text">
+                            Our workshop at <strong>222 Al Satwa Rd</strong> is centrally positioned in Al Satwa, making drive-in visits straightforward from nearby residential streets and central Dubai corridors.
+                        </p>
+                        <ul class="dcrs-location-bullets">
+                            <li><strong>Satwa Roundabout &amp; Iranian Hospital:</strong> ~2 minutes along Al Satwa Road for immediate neighborhood drop-offs.</li>
+                            <li><strong>2nd December Street (Al Diyafah):</strong> ~2–3 minutes off this main link between Bur Dubai and Jumeirah.</li>
+                            <li><strong>Al Bada'a, Al Wasl &amp; Jumeirah 1:</strong> ~5 minutes via Al Wasl Road and Jumeirah Beach Road.</li>
+                            <li><strong>Trade Centre Roundabout &amp; DIFC:</strong> ~5–7 minutes via Sheikh Zayed Road exits and 2nd December Street.</li>
+                        </ul>
+                        <p class="dcrs-body-text">
+                            Dedicated drive-in access and customer parking are available outside <strong>222 Al Satwa Rd, Al Satwa, Dubai</strong>, open daily from 7:00 AM to 10:00 PM.
+                        </p>
+                        <div class="dcrs-action-row">
+                            <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--solid">
+                                <Fragment set:html={icons.mapPin} /> Get Directions to 222 Al Satwa Rd
+                            </a>
+                            <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--outline-ink">
+                                Send WhatsApp Location <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="dcrs-map-card">
+                        <iframe
+                            src={mapEmbedSrc}
+                            title="Dubai Car Repair Service Workshop Location — 222 Al Satwa Rd, Al Satwa, Dubai"
+                            width="600"
+                            height="420"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
                 </div>
             </div>
         </section>
@@ -525,11 +548,23 @@ const relatedServices = [
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Upfront &amp; Honest Rates</span>
                     <h2 class="dcrs-heading__title">
-                        Al Satwa Car Repair Pricing Guide
+                        Al Satwa Upfront AED Starting Prices &amp; Workshop Rates
                     </h2>
                     <p class="dcrs-heading__desc">
-                        Clear, competitive workshop rates with no unexpected charges. We inspect your vehicle first and provide an itemized written quote for approval before any work starts.
+                        Clear, competitive workshop starting rates with zero hidden charges. We inspect your vehicle first and issue an itemized written quote for approval before work begins.
                     </p>
+                </div>
+
+                <div class="dcrs-price-grid">
+                    {startingPrices.map((item) => (
+                        <a href={item.href} class="dcrs-price-card">
+                            <div class="dcrs-price-card__top">
+                                <h3 class="dcrs-price-card__title">{item.name}</h3>
+                                <span class="dcrs-price-card__price">{item.price}</span>
+                            </div>
+                            <p class="dcrs-price-card__note">{item.note}</p>
+                        </a>
+                    ))}
                 </div>
 
                 <div class="dcrs-table-wrap">
@@ -692,6 +727,31 @@ const relatedServices = [
                             </span>
                             <h3 class="dcrs-related-card__title">{rel.name}</h3>
                             <p class="dcrs-related-card__desc">{rel.desc}</p>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 11B. NEARBY AREAS CROSS-LINK STRIP -------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id="nearby-areas">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Dubai Neighborhood Coverage</span>
+                    <h2 class="dcrs-heading__title">Nearby Areas We Also Serve</h2>
+                    <p class="dcrs-heading__desc">
+                        Both our Al Satwa workshop and our mobile mechanics serve drivers across central and coastal Dubai neighborhoods.
+                    </p>
+                </div>
+
+                <div class="dcrs-nearby-grid">
+                    {nearbyAreas.map((area) => (
+                        <a href={area.href} class="dcrs-nearby-card">
+                            <span class="dcrs-nearby-card__icon"><Fragment set:html={icons.mapPin} /></span>
+                            <div>
+                                <strong class="dcrs-nearby-card__title">Car Repair {area.name}</strong>
+                                <span class="dcrs-nearby-card__meta">{area.time}</span>
+                            </div>
                         </a>
                     ))}
                 </div>
@@ -1655,6 +1715,183 @@ const relatedServices = [
     .dcrs-stickybar__btn--wa {
         background: #25d366;
         color: #fff;
+    }
+
+    /* Hero Ghost CTA & Location Map / Price Grid / Nearby Strip */
+    .dcrs-btn--ghost {
+        background: transparent;
+        color: var(--white, #FBF9F4);
+        border: 1px solid rgba(251, 249, 244, 0.35);
+    }
+
+    .dcrs-btn--ghost:hover {
+        background: rgba(251, 249, 244, 0.1);
+        border-color: var(--brass, #D48E33);
+    }
+
+    .dcrs-local-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.25rem;
+        align-items: center;
+    }
+
+    @media (min-width: 900px) {
+        .dcrs-local-grid {
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 3rem;
+        }
+    }
+
+    .dcrs-local-grid .dcrs-local-content {
+        max-width: none;
+        margin: 0;
+    }
+
+    .dcrs-map-card {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--rule-on-paper);
+        background: var(--paper, #E8E4D8);
+        box-shadow: 0 8px 24px rgba(16, 32, 31, 0.08);
+    }
+
+    .dcrs-map-card iframe {
+        display: block;
+        width: 100%;
+        height: 360px;
+        border: 0;
+    }
+
+    .dcrs-price-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    @media (min-width: 640px) {
+        .dcrs-price-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 960px) {
+        .dcrs-price-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-price-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.25rem 1.35rem;
+        background: var(--white, #FBF9F4);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dcrs-price-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--brass, #D48E33);
+        box-shadow: 0 8px 20px rgba(16, 32, 31, 0.06);
+    }
+
+    .dcrs-price-card__top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.45rem;
+    }
+
+    .dcrs-price-card__title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ink, #10201F);
+        margin: 0;
+    }
+
+    .dcrs-price-card__price {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--brass-deep, #9C6423);
+        white-space: nowrap;
+    }
+
+    .dcrs-price-card__note {
+        font-size: 0.84rem;
+        color: var(--steel, #354D4B);
+        margin: 0;
+    }
+
+    .dcrs-nearby-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+        .dcrs-nearby-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 960px) {
+        .dcrs-nearby-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-nearby-card {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 1rem 1.2rem;
+        background: var(--white, #FBF9F4);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dcrs-nearby-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--brass, #D48E33);
+    }
+
+    .dcrs-nearby-card__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: var(--paper, #E8E4D8);
+        color: var(--brass-deep, #9C6423);
+        flex-shrink: 0;
+    }
+
+    .dcrs-nearby-card__icon :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dcrs-nearby-card__title {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--ink, #10201F);
+        margin-bottom: 0.15rem;
+    }
+
+    .dcrs-nearby-card__meta {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--steel, #354D4B);
     }
 
     @media (max-width: 540px) {

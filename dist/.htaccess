@@ -29,6 +29,11 @@ Redirect 301 /service/roadside-assistance-dubai /roadside-assistance-dubai
 Redirect 301 /service/tyre-replacement-dubai /tyre-replacement-dubai
 Redirect 301 /locations/car-repair-al-satwa /car-repair-al-satwa
 Redirect 301 /locations/car-repair-sheikh-zayed-road /car-repair-sheikh-zayed-road
+Redirect 301 /locations/car-repair-jumeirah /car-repair-jumeirah
+Redirect 301 /locations/car-repair-downtown-dubai /car-repair-downtown-dubai
+Redirect 301 /locations/car-repair-business-bay /car-repair-business-bay
+Redirect 301 /locations/car-repair-bur-dubai /car-repair-bur-dubai
+Redirect 301 /locations/car-repair-dubai-marina /car-repair-dubai-marina
 Redirect 301 /resources /resource
 
 # 4. Redirect any direct request for /filename.html to clean URL /filename

@@ -285,11 +285,24 @@ const processSteps = [
 ];
 
 const areas = [
-    "Al Satwa", "Sheikh Zayed Road", "Trade Centre", "DIFC",
-    "Downtown Dubai", "Business Bay", "Jumeirah", "Al Wasl",
-    "City Walk", "Al Bada'a", "Bur Dubai", "Al Karama",
-    "Al Quoz", "Al Barsha", "Dubai Marina", "JLT",
-    "Deira", "Oud Metha"
+    { name: "Al Satwa", href: "/car-repair-al-satwa" },
+    { name: "Sheikh Zayed Road", href: "/car-repair-sheikh-zayed-road" },
+    { name: "Trade Centre", href: "/car-repair-sheikh-zayed-road" },
+    { name: "DIFC", href: "/car-repair-downtown-dubai" },
+    { name: "Downtown Dubai", href: "/car-repair-downtown-dubai" },
+    { name: "Business Bay", href: "/car-repair-business-bay" },
+    { name: "Jumeirah", href: "/car-repair-jumeirah" },
+    { name: "Al Wasl", href: "/car-repair-jumeirah" },
+    { name: "City Walk", href: "/car-repair-jumeirah" },
+    { name: "Al Bada'a", href: "/car-repair-al-satwa" },
+    { name: "Bur Dubai", href: "/car-repair-bur-dubai" },
+    { name: "Al Karama", href: "/car-repair-bur-dubai" },
+    { name: "Al Quoz", href: "/car-repair-sheikh-zayed-road" },
+    { name: "Al Barsha", href: "/mobile-car-repair-dubai" },
+    { name: "Dubai Marina", href: "/car-repair-dubai-marina" },
+    { name: "JLT", href: "/car-repair-dubai-marina" },
+    { name: "Deira", href: "/mobile-car-repair-dubai" },
+    { name: "Oud Metha", href: "/car-repair-bur-dubai" },
 ];
 
 const reviews = [
@@ -731,9 +744,11 @@ const icons: Record<string, string> = {
 
                 <ul class="dcrs-areas">
                     {areas.map((area) => (
-                        <li class="dcrs-area-pill">
-                            <span class="dcrs-icon dcrs-icon--xs"><Fragment set:html={icons.mapPin} /></span>
-                            <span>{area}</span>
+                        <li>
+                            <a href={area.href} class="dcrs-area-pill">
+                                <span class="dcrs-icon dcrs-icon--xs"><Fragment set:html={icons.mapPin} /></span>
+                                <span>{area.name}</span>
+                            </a>
                         </li>
                     ))}
                 </ul>
@@ -1352,6 +1367,13 @@ const icons: Record<string, string> = {
         padding: 0.55rem 0.95rem;
         font-size: 0.88rem;
         font-weight: 600;
+        color: var(--ink);
+        text-decoration: none;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .dcrs-area-pill:hover {
+        border-color: var(--brass);
+        transform: translateY(-1px);
     }
 
     /* 8. Reviews --------------------------------------------------------- */

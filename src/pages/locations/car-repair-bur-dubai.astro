@@ -1,0 +1,224 @@
+---
+import LocationPage from '../../components/LocationPage.astro';
+import imgBurDubai from '../../assets/images/service7.webp';
+
+const pageTitle = "Car Repair Bur Dubai & Al Karama | Same-Day Auto Garage";
+const pageDescription = "Affordable car repair for Bur Dubai, Al Karama & Oud Metha. Oil change from AED 89, AC repair, battery & RTA inspection at our nearby Al Satwa garage.";
+const url = "https://dubaicarrepairservice.com/car-repair-bur-dubai";
+
+const faqs = [
+    {
+        q: "How quickly can I drive from Bur Dubai or Al Karama to your workshop?",
+        a: "Our workshop at 222 Al Satwa Rd is roughly 10 minutes from Bur Dubai, Al Karama, Mankhool, Al Raffa, and Oud Metha via 2nd December Street or Sheikh Khalifa Bin Zayed Street—making drop-in servicing quick and straightforward."
+    },
+    {
+        q: "Do you offer mobile battery replacement in tight apartment parking in Al Karama and Bur Dubai?",
+        a: "Yes. Street-side paid parking and compact apartment basements in Al Karama, Mankhool, and Bur Dubai can be awkward to tow out of. Our mobile mechanic reaches your car directly for battery load testing, replacement, jump starts, and puncture repairs."
+    },
+    {
+        q: "How much is a synthetic oil change or pre-RTA inspection for daily commuter cars?",
+        a: "Synthetic engine oil and OEM filter changes start from AED 89, and our 50-point pre-purchase and RTA renewal inspection starts from AED 99. We provide an itemized quote before performing any additional maintenance."
+    },
+    {
+        q: "Can you fix weak AC cooling and brake squealing on the same day?",
+        a: "In most cases, yes. Our Al Satwa workshop carries common filters, brake pads, batteries, and AC consumables, allowing same-day turnaround for Japanese, Korean, American, and European daily commuter vehicles."
+    }
+];
+
+const pageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": ["AutoRepair", "LocalBusiness"],
+            "@id": `${url}#localbusiness`,
+            "name": "Dubai Car Repair Service",
+            "url": url,
+            "telephone": "+971566121423",
+            "image": "https://dubaicarrepairservice.com/img/logo.webp",
+            "priceRange": "AED 89 - AED 2,500",
+            "currenciesAccepted": "AED",
+            "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "222 Al Satwa Rd - Al Satwa",
+                "addressLocality": "Dubai",
+                "addressRegion": "Dubai",
+                "postalCode": "00000",
+                "addressCountry": "AE"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 25.231218,
+                "longitude": 55.277187
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "25"
+            },
+            "openingHoursSpecification": [{
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "07:00",
+                "closes": "22:00"
+            }],
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Bur Dubai" },
+                { "@type": "AdministrativeArea", "name": "Al Karama" },
+                { "@type": "AdministrativeArea", "name": "Al Mankhool" },
+                { "@type": "AdministrativeArea", "name": "Al Raffa" },
+                { "@type": "AdministrativeArea", "name": "Oud Metha" }
+            ],
+            "description": "Honest, same-day car repair for Bur Dubai, Al Karama, Mankhool, and Oud Metha drivers. Oil change from AED 89, pre-RTA inspections from AED 99, AC repair, and mobile battery service."
+        },
+        {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            "name": "Same-Day Car Repair for Bur Dubai, Al Karama & Oud Metha",
+            "serviceType": "Auto Garage & Mobile Car Repair",
+            "provider": { "@id": `${url}#localbusiness` },
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Bur Dubai" },
+                { "@type": "AdministrativeArea", "name": "Al Karama" },
+                { "@type": "AdministrativeArea", "name": "Oud Metha" }
+            ],
+            "description": "Affordable car maintenance, synthetic oil change from AED 89, RTA pre-test inspections, AC servicing, brakes, and mobile battery replacement near Bur Dubai and Al Karama."
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": `${url}#breadcrumb`,
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dubaicarrepairservice.com/" },
+                { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://dubaicarrepairservice.com/#areas" },
+                { "@type": "ListItem", "position": 3, "name": "Car Repair Bur Dubai & Al Karama", "item": url }
+            ]
+        },
+        {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            "mainEntity": faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": { "@type": "Answer", "text": faq.a }
+            }))
+        }
+    ]
+};
+---
+
+<LocationPage
+    pageTitle={pageTitle}
+    pageDescription={pageDescription}
+    ogImage="/img/service7.webp"
+    pageSchema={pageSchema}
+    breadcrumbCurrent="Car Repair Bur Dubai & Al Karama"
+    heroBadge="10 Mins to Al Satwa Garage · Oil Change AED 89+ · Open Daily 7AM–10PM"
+    heroTitle="Car Repair in Bur Dubai, Al Karama & Oud Metha — Honest Local Garage"
+    heroLead="Need fair, transparent car repair near Bur Dubai, Al Karama, Mankhool, or Oud Metha? Our central workshop at <strong>222 Al Satwa Rd</strong> is just 10 minutes down 2nd December Street—offering synthetic oil changes from AED 89, 50-point pre-RTA inspections from AED 99, AC repairs, brakes, and mobile battery call-outs."
+    stripAriaLabel="Bur Dubai & Al Karama Highlights"
+    stripItems={[
+        { icon: "mapPin", title: "10 Mins from Karama & Bur Dubai", sub: "Direct via 2nd December St" },
+        { icon: "oilCan", title: "Oil Change From AED 89", sub: "Synthetic Oil + OEM Filter" },
+        { icon: "search", title: "Pre-RTA Check From AED 99", sub: "50-Point Safety & OBD-II Scan" },
+        { icon: "shield", title: "6-Month / 10,000 km Warranty", sub: "4.8★ Google Rated · 7AM–10PM" }
+    ]}
+    overviewId="bur-dubai-overview"
+    overviewKicker="Everyday Commuter Value"
+    overviewTitle="Dependable Workshop & Mobile Support Near Bur Dubai & Al Karama"
+    overviewLead="Drivers in older residential districts like Al Karama, Al Mankhool, Al Raffa, and Oud Metha value straightforward garages that fix what's actually needed—without padding quotes."
+    overviewParagraphs={[
+        `<a href="/" class="dcrs-inline-link">Dubai Car Repair Service</a> sits right across 2nd December Street at <a href="/car-repair-al-satwa" class="dcrs-inline-link">222 Al Satwa Rd</a>—close enough to drop in before work or during your lunch break without driving out to Al Quoz or Rashidiya.`,
+        `At our workshop bays, our mechanics handle high-value essentials including <a href="/engine-oil-change-dubai" class="dcrs-inline-link">synthetic engine oil changes</a>, <a href="/car-inspection-dubai" class="dcrs-inline-link">pre-RTA renewal inspections</a>, <a href="/car-ac-repair-dubai" class="dcrs-inline-link">car AC repairs</a>, brake pads, tyres, and <a href="/car-engine-service-dubai" class="dcrs-inline-link">engine diagnostics</a>. And if your car won't start inside an Al Karama apartment basement or street-side spot, our <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">mobile battery and roadside team</a> comes directly to you.`
+    ]}
+    overviewChecks={[
+        "10-minute drive from Bur Dubai, Al Karama, Al Mankhool, Al Raffa & Oud Metha",
+        "Japanese, Korean, American & European commuter cars, sedans & family SUVs",
+        "Written Pass / Advisory / Fail RTA preparation before visiting Dubai testing centres"
+    ]}
+    overviewImageSrc={imgBurDubai.src}
+    overviewImageAlt="Car maintenance, oil change, and RTA inspection near Bur Dubai and Al Karama"
+    servicesKicker="Commuter & Family Essentials"
+    servicesTitle="Most Popular Services Near Bur Dubai & Al Karama"
+    servicesDesc="Honest diagnostics, affordable scheduled servicing, and same-day turnaround on everyday wear items."
+    services={[
+        { icon: "oilCan", title: "Synthetic Oil & Filter Change", badge: "From AED 89", desc: "Manufacturer-spec motor oil, OEM oil filter, and complimentary multi-point visual check to protect your engine in city traffic.", link: "/engine-oil-change-dubai" },
+        { icon: "search", title: "50-Point Pre-RTA Inspection", badge: "From AED 99", desc: "Full mechanical, lighting, brake, tyre, suspension, and OBD-II check so your car passes annual RTA renewal on the first visit.", link: "/car-inspection-dubai" },
+        { icon: "snowflake", title: "Car AC Repair & Gas Recharge", badge: "From AED 100", desc: "Leak check, cabin filter change, and weighed R134a/R1234yf gas refill for cold cabin airflow through summer.", link: "/car-ac-repair-dubai" },
+        { icon: "battery", title: "Mobile & Shop Battery Swap", badge: "From AED 150", desc: "Free load & alternator test plus warranted Bosch, Varta, Amaron, or Exide batteries fitted in your Al Karama parking bay or our garage.", link: "/car-battery-replacement-dubai" }
+    ]}
+    localKicker="Routes & Parking"
+    localTitle="Quick Access Along 2nd December Street & Al Karama Parking"
+    localLead="Whether you live near BurJuman, Karama Park, Oud Metha Metro, or Port Rashid, reaching 222 Al Satwa Rd takes only minutes."
+    localParagraphs={[
+        `Street-side RTA parking zones and older apartment basements in Al Karama and Bur Dubai leave little space for unsafe roadside repairs or wide tow trucks. Calling our mobile mechanic solves dead batteries and flat tyres safely in your bay.`,
+        `For everything else—brakes, wheel alignment, oil leaks, or scheduled <a href="/car-maintenance-dubai" class="dcrs-inline-link">minor and major car services</a>—driving straight to <a href="/car-repair-al-satwa" class="dcrs-inline-link">222 Al Satwa Rd</a> gives your car proper lift access.`
+    ]}
+    localBullets={[
+        { label: "Al Karama & Karama Park", text: "Approx. 8–10 mins via 2nd December Street / Kuwait Street to 222 Al Satwa Rd." },
+        { label: "Al Mankhool & BurJuman", text: "Approx. 8–10 mins along Al Mankhool Road and 2nd December Street." },
+        { label: "Al Raffa & Al Mina", text: "Approx. 6–8 mins south straight down Al Satwa Road." },
+        { label: "Oud Metha & Lamcy Side", text: "Approx. 10–12 mins via Sheikh Rashid Road and Trade Centre." }
+    ]}
+    localRealityCards={[
+        { title: "Pre-RTA Renewal Savings", desc: "Spot worn tyres, cracked wipers, oil leaks, or failing brake bulbs in advance—saving re-test fees at Al Wasl or Tasjeel centres." },
+        { title: "No Pressure Upselling", desc: "We separate urgent safety items from advisory watch-list notes on every quote so you control what gets repaired today." },
+        { title: "Tight Parking Battery Help", desc: "Stuck in a narrow apartment spot in Karama or Mankhool? We bring the battery tester and new battery directly to your bay." }
+    ]}
+    pricingKicker="Honest Local Rates"
+    pricingTitle="Bur Dubai & Al Karama Upfront Starting Prices"
+    pricingDesc="Budget-friendly workshop and mobile starting prices confirmed in writing before work starts."
+    startingPrices={[
+        { name: "Synthetic Oil & Filter", price: "From AED 89", note: "30-min turnaround at Al Satwa", href: "/engine-oil-change-dubai" },
+        { name: "Pre-RTA & Used Car Check", price: "From AED 99", note: "50-point inspection + report", href: "/car-inspection-dubai" },
+        { name: "Car AC Check & Refill", price: "From AED 100", note: "Leak detection & gas recharge", href: "/car-ac-repair-dubai" },
+        { name: "Brakes & Wheel Alignment", price: "From AED 120", note: "Pads, discs & 3D alignment", href: "/tyre-replacement-dubai" },
+        { name: "Battery Testing & Fitting", price: "From AED 150", note: "Free alternator check included", href: "/car-battery-replacement-dubai" },
+        { name: "Engine OBD-II Diagnostics", price: "From AED 150", note: "Warning lights & misfires", href: "/car-engine-service-dubai" }
+    ]}
+    priceList={[
+        { service: "Synthetic Engine Oil & OEM Filter Change", price: "From AED 89", time: "30 mins" },
+        { service: "50-Point Pre-RTA & Used-Car Inspection", price: "From AED 99", time: "45–60 mins" },
+        { service: "Car AC Check, Leak Test & Cooling Diagnosis", price: "From AED 100", time: "30–45 mins" },
+        { service: "Brake Pad Replacement (Per Axle)", price: "From AED 120", time: "45–60 mins" },
+        { service: "Car Battery Replacement (Workshop or Mobile)", price: "From AED 150", time: "25–30 mins" },
+        { service: "Computerized OBD-II Engine Diagnostics", price: "From AED 150", time: "25–35 mins" }
+    ]}
+    pricingNote="* Final totals depend on oil capacity, vehicle make, and OEM vs. approved aftermarket parts chosen. Covered by our 6-Month / 10,000 km Workmanship & Parts Warranty."
+    reasonsTitle="Why Bur Dubai & Al Karama Drivers Choose Our Garage"
+    reasonsDesc="Close proximity to old Dubai neighborhoods with transparent diagnostic-first care."
+    reasons={[
+        { title: "10 Minutes Down 2nd December St", desc: "Skip crossing the creek or driving deep into industrial areas—our Al Satwa workshop is right next door." },
+        { title: "RTA Pass Readiness Focus", desc: "Clear 50-point checks help older sedans and daily SUVs pass RTA vehicle testing cleanly." },
+        { title: "Honest Upfront Pricing", desc: "Oil changes from AED 89 and inspections from AED 99, always with written estimates before repairs proceed." },
+        { title: "4.8★ Google Rated & Warranted", desc: "3+ years serving Dubai drivers with 25+ verified Google reviews and a 6-Month / 10,000 km Warranty." }
+    ]}
+    processTitle="How Bur Dubai & Al Karama Servicing Works"
+    processDesc="Fast drive-in access at 222 Al Satwa Rd or local mobile assistance when your car won't start."
+    steps={[
+        { title: "Call, WhatsApp or Drive In", desc: "Visit 222 Al Satwa Rd directly (open daily 7AM–10PM) or message us for mobile help in Bur Dubai or Karama." },
+        { title: "50-Point or Fault Check", desc: "Our mechanics inspect your engine, AC, battery, or warning light using proper diagnostic tools." },
+        { title: "Written Quote Approval", desc: "We explain every finding clearly with honest repair options before touching a part." },
+        { title: "Same-Day Handover", desc: "Most oil, AC, brake, and battery jobs finish the same day with our 6-Month / 10,000 km Warranty." }
+    ]}
+    faqTitle="Frequently Asked Questions — Bur Dubai & Al Karama"
+    faqDesc="Helpful details on driving time to Al Satwa, oil change pricing, RTA pre-checks, and mobile battery support."
+    faqs={faqs}
+    relatedTitle="Related Services Near Bur Dubai & Al Karama"
+    relatedServices={[
+        { icon: "oilCan", name: "Engine Oil Change Dubai", desc: "Synthetic oil & OEM filter from AED 89", href: "/engine-oil-change-dubai" },
+        { icon: "search", name: "Car Inspection Dubai", desc: "50-point pre-RTA check from AED 99", href: "/car-inspection-dubai" },
+        { icon: "snowflake", name: "Car AC Repair Dubai", desc: "Compressor, condenser & gas recharge", href: "/car-ac-repair-dubai" },
+        { icon: "battery", name: "Car Battery Replacement Dubai", desc: "Mobile or in-shop fitting with warranty", href: "/car-battery-replacement-dubai" }
+    ]}
+    nearbyAreas={[
+        { name: "Al Satwa Workshop", time: "10 mins via 2nd December St", href: "/car-repair-al-satwa" },
+        { name: "Sheikh Zayed Road", time: "Adjacent Trade Centre side", href: "/car-repair-sheikh-zayed-road" },
+        { name: "Jumeirah & Al Wasl", time: "10 mins via Al Mina / Jumeirah Rd", href: "/car-repair-jumeirah" },
+        { name: "Downtown Dubai & DIFC", time: "10 mins south via Trade Centre", href: "/car-repair-downtown-dubai" },
+        { name: "Business Bay", time: "12–15 mins south via SZR", href: "/car-repair-business-bay" },
+        { name: "Dubai Marina & JLT", time: "Mobile dispatch across Dubai", href: "/car-repair-dubai-marina" }
+    ]}
+    ctaBadge="10 Mins from Bur Dubai & Al Karama"
+    ctaTitle="Book Honest Car Repair Near Bur Dubai & Al Karama"
+    ctaSub="Drive straight to 222 Al Satwa Rd (7AM–10PM daily) or call/WhatsApp +971 56 612 1423 for mobile assistance in Bur Dubai, Al Karama & Oud Metha."
+/>

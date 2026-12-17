@@ -11,6 +11,16 @@ const serviceLinks = [
     { label: "Roadside Assistance Dubai", href: "/roadside-assistance-dubai" },
 ];
 
+const locationLinks = [
+    { label: "Car Repair Al Satwa", href: "/car-repair-al-satwa" },
+    { label: "Car Repair Sheikh Zayed Road", href: "/car-repair-sheikh-zayed-road" },
+    { label: "Car Repair Jumeirah", href: "/car-repair-jumeirah" },
+    { label: "Car Repair Downtown & DIFC", href: "/car-repair-downtown-dubai" },
+    { label: "Car Repair Business Bay", href: "/car-repair-business-bay" },
+    { label: "Car Repair Bur Dubai & Karama", href: "/car-repair-bur-dubai" },
+    { label: "Car Repair Dubai Marina & JLT", href: "/car-repair-dubai-marina" },
+];
+
 const socials = [
     { icon: "facebook", href: "https://www.facebook.com/share/17eHKHA45x/", label: "Facebook" },
     { icon: "instagram", href: "https://www.instagram.com/dubaicarrepairservice", label: "Instagram" },
@@ -105,6 +115,21 @@ const icons: Record<string, string> = {
                 </ul>
             </div>
 
+            <!-- Locations -->
+            <div class="dftr-col">
+                <h3 class="dftr-heading">Locations</h3>
+                <ul class="dftr-links">
+                    {locationLinks.map((item) => (
+                        <li>
+                            <a href={item.href}>
+                                <span class="dftr-icon dftr-icon--chevron"><Fragment set:html={icons.chevron} /></span>
+                                {item.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
         </div>
     </div>
 
@@ -187,7 +212,7 @@ const icons: Record<string, string> = {
     .dftr-social svg { width: 16px; height: 16px; }
     .dftr-social:hover { background: var(--brass); border-color: var(--brass); color: var(--ink); }
 
-    /* Service links ------------------------------------------------------------ */
+    /* Service & Location links ------------------------------------------- */
     .dftr-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
     .dftr-links a {
         display: inline-flex; align-items: center; gap: 0.55rem;
@@ -216,8 +241,12 @@ const icons: Record<string, string> = {
         .dftr-bottom__inner { flex-direction: row; justify-content: space-between; text-align: left; }
     }
 
+    @media (min-width: 768px) and (max-width: 1023.98px) {
+        .dftr-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+    }
+
     @media (min-width: 1024px) {
-        .dftr-grid { grid-template-columns: 1.1fr 1fr 1.2fr; gap: 3rem; }
+        .dftr-grid { grid-template-columns: 1.05fr 0.95fr 1.15fr 1.05fr; gap: 2.25rem; }
     }
     /* Ensure sticky mobile bar clearance inside dark footer bottom */
     @media (max-width: 767.98px) {

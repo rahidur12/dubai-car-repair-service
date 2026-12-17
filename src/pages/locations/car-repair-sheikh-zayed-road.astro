@@ -6,8 +6,8 @@ import diagnosticImage from '../../assets/images/loc2.webp';
 // Page Metadata & Settings (Strict SEO Requirements)
 // Title <= 60 chars | Description <= 155 chars | Primary: "car repair sheikh zayed road"
 // ---------------------------------------------------------------------------
-const pageTitle = "Car Repair Sheikh Zayed Road | Mobile Mechanic Dubai";
-const pageDescription = "Need car repair on Sheikh Zayed Road? Our mobile mechanics provide on-site diagnostics, battery jump & tyre help across SZR. Workshop in Al Satwa. Call now!";
+const pageTitle = "Car Repair Sheikh Zayed Road | Mobile Mechanic & Roadside";
+const pageDescription = "Fast mobile mechanic on Sheikh Zayed Road, DIFC & Trade Centre. Battery change, jump start, flat tyre & OBD-II diagnostics in basement or roadside.";
 
 const phoneDisplay = "+971 56 612 1423";
 const phoneHref = "tel:+971566121423";
@@ -59,12 +59,12 @@ const faqs = [
     },
     {
         q: "What are your mobile repair charges for Sheikh Zayed Road call-outs?",
-        a: "On-site diagnostic checks and battery jump starts start from AED 120. Battery replacements with warranty range from AED 250 to AED 680 depending on vehicle specifications, and flat tyre services begin from AED 120. All charges and parts costs are quoted transparently before work begins."
+        a: "Battery jump starts and on-site battery replacement start from AED 150 (with alternator load check included), OBD-II diagnostic checks start from AED 120, and flat tyre services start from AED 120. All charges and parts are quoted upfront before work begins and backed by our 6-Month / 10,000 km Workmanship & Parts Warranty."
     }
 ];
 
 // ---------------------------------------------------------------------------
-// Structured Schema Markup (LocalBusiness with Service Area - Aligned with Al Satwa Base)
+// Structured Schema Markup (AutoRepair + Service + BreadcrumbList + FAQPage)
 // ---------------------------------------------------------------------------
 const pageSchema = {
     "@context": "https://schema.org",
@@ -72,13 +72,31 @@ const pageSchema = {
         {
             "@type": ["AutoRepair", "LocalBusiness"],
             "@id": "https://dubaicarrepairservice.com/car-repair-sheikh-zayed-road#localbusiness",
-            "name": "Dubai Car Repair Service - Sheikh Zayed Road Mobile Mechanic",
+            "name": "Dubai Car Repair Service",
             "url": "https://dubaicarrepairservice.com/car-repair-sheikh-zayed-road",
             "telephone": "+971566121423",
             "image": "https://dubaicarrepairservice.com/img/logo.webp",
             "priceRange": "AED 120 - AED 1,200",
             "currenciesAccepted": "AED",
             "paymentAccepted": ["Cash", "Credit Card", "Debit Card"],
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "222 Al Satwa Rd - Al Satwa",
+                "addressLocality": "Dubai",
+                "addressRegion": "Dubai",
+                "postalCode": "00000",
+                "addressCountry": "AE"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 25.231218,
+                "longitude": 55.277187
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "25"
+            },
             "openingHoursSpecification": [{
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -96,7 +114,23 @@ const pageSchema = {
                 { "@type": "AdministrativeArea", "name": "JLT" },
                 { "@type": "City", "name": "Dubai" }
             ],
-            "description": "Professional mobile car repair and roadside assistance along Sheikh Zayed Road (SZR), Dubai. On-site vehicle diagnostics, battery replacement, tyre changes, and breakdown support, backed by our Al Satwa workshop."
+            "description": "Mobile car repair and roadside assistance along Sheikh Zayed Road (SZR), DIFC, and Trade Centre. On-site battery replacement, jump starts, tyre changes, and OBD-II diagnostics backed by our Al Satwa workshop."
+        },
+        {
+            "@type": "Service",
+            "@id": "https://dubaicarrepairservice.com/car-repair-sheikh-zayed-road#service",
+            "name": "Mobile Car Repair & Roadside Assistance on Sheikh Zayed Road",
+            "serviceType": "Mobile Auto Repair & Roadside Assistance",
+            "provider": {
+                "@id": "https://dubaicarrepairservice.com/car-repair-sheikh-zayed-road#localbusiness"
+            },
+            "areaServed": [
+                { "@type": "AdministrativeArea", "name": "Sheikh Zayed Road" },
+                { "@type": "AdministrativeArea", "name": "DIFC" },
+                { "@type": "AdministrativeArea", "name": "Trade Centre" },
+                { "@type": "AdministrativeArea", "name": "Al Quoz" }
+            ],
+            "description": "Fast mobile mechanic dispatch along Sheikh Zayed Road for battery jump starts, battery replacement, puncture repair, AC checks, and OBD-II diagnostics in tower parking or accessible roadside locations."
         },
         {
             "@type": "BreadcrumbList",
@@ -112,7 +146,7 @@ const pageSchema = {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "Locations",
-                    "item": "https://dubaicarrepairservice.com/#services"
+                    "item": "https://dubaicarrepairservice.com/#areas"
                 },
                 {
                     "@type": "ListItem",
@@ -206,6 +240,15 @@ const reasons = [
     }
 ];
 
+const nearbyAreas = [
+    { name: "Al Satwa Workshop", time: "5 mins from SZR Trade Centre", href: "/car-repair-al-satwa" },
+    { name: "Downtown Dubai & DIFC", time: "Adjacent SZR tower districts", href: "/car-repair-downtown-dubai" },
+    { name: "Business Bay", time: "Office & residential corridors", href: "/car-repair-business-bay" },
+    { name: "Jumeirah & Al Wasl", time: "Parallel coastal villa districts", href: "/car-repair-jumeirah" },
+    { name: "Bur Dubai & Al Karama", time: "North Trade Centre corridor", href: "/car-repair-bur-dubai" },
+    { name: "Dubai Marina & JLT", time: "Southern SZR Exit 29–32 corridor", href: "/car-repair-dubai-marina" }
+];
+
 const relatedServices = [
     { icon: "tools", name: "Roadside Assistance Dubai", desc: "Emergency breakdown & towing support across Dubai", href: "/roadside-assistance-dubai" },
     { icon: "car", name: "Mobile Car Repair Dubai", desc: "On-site mechanical diagnostics & doorstep repairs", href: "/mobile-car-repair-dubai" },
@@ -232,16 +275,16 @@ const relatedServices = [
                 <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/#services">Locations</a></li>
+                        <li><a href="/#areas">Locations</a></li>
                         <li aria-current="page">Car Repair Sheikh Zayed Road</li>
                     </ol>
                 </nav>
-                <span class="dcrs-badge">Rapid Mobile Dispatch · Sheikh Zayed Road Corridor · On-Site Repairs &amp; Al Satwa Workshop</span>
+                <span class="dcrs-badge">Mobile Mechanic &amp; Roadside Help · 6-Month / 10,000 km Warranty</span>
                 <h1 class="dcrs-hero-banner__title">
-                    Car Repair Sheikh Zayed Road – Mobile Mechanic &amp; Roadside Assistance
+                    Car Repair on Sheikh Zayed Road — Mobile Mechanic &amp; Roadside Help
                 </h1>
                 <p class="dcrs-hero-banner__lead">
-                    Need a mobile mechanic on Sheikh Zayed Road? Dubai Car Repair Service provides professional on-site car repair and roadside assistance for drivers across Dubai. Whether you're dealing with a dead battery, flat tyre, engine warning light, starting problem or unexpected breakdown, our mobile mechanics can come to your location to assess the issue and carry out supported repairs. We also operate a fully equipped workshop in Al Satwa for more extensive mechanical work. Contact us for fast and affordable mobile car repair in Dubai.
+                    Need a mobile mechanic along Sheikh Zayed Road, DIFC, or Trade Centre? Dubai Car Repair Service dispatches equipped technicians to tower basement parking, office bays, and accessible roadside areas for battery replacement, jump starts, flat tyres, and OBD-II diagnostics—backed by our Al Satwa workshop 5 minutes away.
                 </p>
                 <div class="dcrs-hero-banner__actions">
                     <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
@@ -254,36 +297,36 @@ const relatedServices = [
             </div>
         </header>
 
-        <!-- 2. TRUST / HIGHLIGHT STRIP --------------------------------------->
-        <section class="dcrs-strip" aria-label="Highway Highlights">
+        <!-- 2. QUICK-FACTS / HIGHLIGHT STRIP --------------------------------->
+        <section class="dcrs-strip" aria-label="SZR Quick Facts">
             <div class="dcrs-container">
                 <div class="dcrs-strip__grid">
                     <div class="dcrs-strip__item">
                         <span class="dcrs-strip__icon"><Fragment set:html={icons.clock} /></span>
                         <div>
-                            <strong>Fast Mobile Response</strong>
-                            <span>SZR Highway &amp; Towers</span>
+                            <strong>20–35 Min Central SZR Dispatch</strong>
+                            <span>Highway, Towers &amp; Basements</span>
                         </div>
                     </div>
                     <div class="dcrs-strip__item">
-                        <span class="dcrs-strip__icon"><Fragment set:html={icons.car} /></span>
+                        <span class="dcrs-strip__icon"><Fragment set:html={icons.battery} /></span>
                         <div>
-                            <strong>Mobile Car Repair</strong>
-                            <span>Battery, Tyre &amp; Mechanical</span>
-                        </div>
-                    </div>
-                    <div class="dcrs-strip__item">
-                        <span class="dcrs-strip__icon"><Fragment set:html={icons.shield} /></span>
-                        <div>
-                            <strong>Upfront Quotations</strong>
-                            <span>Transparent AED Rates</span>
+                            <strong>Battery &amp; Jump Start From AED 150</strong>
+                            <span>Delivered &amp; Installed On-Site</span>
                         </div>
                     </div>
                     <div class="dcrs-strip__item">
                         <span class="dcrs-strip__icon"><Fragment set:html={icons.wrench} /></span>
                         <div>
-                            <strong>Workshop in Al Satwa</strong>
-                            <span>222 Al Satwa Road Base</span>
+                            <strong>Backup Workshop 5 Mins Away</strong>
+                            <span>222 Al Satwa Rd Facility</span>
+                        </div>
+                    </div>
+                    <div class="dcrs-strip__item">
+                        <span class="dcrs-strip__icon"><Fragment set:html={icons.shield} /></span>
+                        <div>
+                            <strong>6-Month / 10,000 km Warranty</strong>
+                            <span>4.8★ Google Rated · Open 7AM–10PM</span>
                         </div>
                     </div>
                 </div>
@@ -642,6 +685,31 @@ const relatedServices = [
                             </span>
                             <h3 class="dcrs-related-card__title">{rel.name}</h3>
                             <p class="dcrs-related-card__desc">{rel.desc}</p>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 11B. NEARBY AREAS CROSS-LINK STRIP -------------------------------->
+        <section class="dcrs-section dcrs-section--paper" id="nearby-areas">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Nearby Dubai Districts</span>
+                    <h2 class="dcrs-heading__title">Nearby Areas We Also Serve</h2>
+                    <p class="dcrs-heading__desc">
+                        Explore our nearby neighborhood pages and physical Al Satwa workshop serving Sheikh Zayed Road commuters.
+                    </p>
+                </div>
+
+                <div class="dcrs-nearby-grid">
+                    {nearbyAreas.map((area) => (
+                        <a href={area.href} class="dcrs-nearby-card">
+                            <span class="dcrs-nearby-card__icon"><Fragment set:html={icons.mapPin} /></span>
+                            <div>
+                                <strong class="dcrs-nearby-card__title">Car Repair {area.name}</strong>
+                                <span class="dcrs-nearby-card__meta">{area.time}</span>
+                            </div>
                         </a>
                     ))}
                 </div>
@@ -1605,6 +1673,71 @@ const relatedServices = [
     .dcrs-stickybar__btn--wa {
         background: #25d366;
         color: #fff;
+    }
+
+    .dcrs-nearby-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+        .dcrs-nearby-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 960px) {
+        .dcrs-nearby-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-nearby-card {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 1rem 1.2rem;
+        background: var(--white, #FBF9F4);
+        border: 1px solid var(--rule-on-paper);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dcrs-nearby-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--brass, #D48E33);
+    }
+
+    .dcrs-nearby-card__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: var(--paper, #E8E4D8);
+        color: var(--brass-deep, #9C6423);
+        flex-shrink: 0;
+    }
+
+    .dcrs-nearby-card__icon :global(svg) {
+        width: 18px;
+        height: 18px;
+    }
+
+    .dcrs-nearby-card__title {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--ink, #10201F);
+        margin-bottom: 0.15rem;
+    }
+
+    .dcrs-nearby-card__meta {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--steel, #354D4B);
     }
 
     @media (max-width: 540px) {
