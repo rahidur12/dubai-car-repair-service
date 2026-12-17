@@ -705,14 +705,14 @@ const icons: Record<string, string> = {
         line-height: 1.35;
     }
 
-    .dcrs-prose a {
+    .dcrs-prose a:not(.dcrs-btn) {
         color: var(--brand-accent, #1B464C);
         font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 2px;
     }
 
-    .dcrs-prose a:hover {
+    .dcrs-prose a:not(.dcrs-btn):hover {
         color: var(--brand-accent-hover, #133338);
     }
 

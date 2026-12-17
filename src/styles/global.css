@@ -100,29 +100,43 @@ a {
 
 .dcrs-btn.dcrs-btn--solid,
 .dcrs-btn.dcrs-btn--block {
-    background-color: var(--brand-accent);
-    color: var(--brand-white);
-    border: 1.5px solid var(--brand-accent);
-    font-weight: 600;
+    background-color: var(--brand-accent) !important;
+    color: var(--brand-white) !important;
+    border: 1.5px solid var(--brand-accent) !important;
+    font-weight: 600 !important;
 }
 
 .dcrs-btn.dcrs-btn--solid:hover,
 .dcrs-btn.dcrs-btn--block:hover {
-    background-color: var(--brand-accent-hover);
-    border-color: var(--brand-accent-hover);
-    color: var(--brand-white);
+    background-color: var(--brand-accent-hover) !important;
+    border-color: var(--brand-accent-hover) !important;
+    color: var(--brand-white) !important;
 }
 
-.dcrs-btn--wa {
-    background-color: var(--brand-white);
-    color: var(--brand-accent);
-    border: 1.5px solid var(--brand-accent);
+.dcrs-btn.dcrs-btn--wa,
+.dcrs-btn.dcrs-btn--outline-ink {
+    background-color: var(--brand-white) !important;
+    color: var(--brand-accent) !important;
+    border: 1.5px solid var(--brand-accent) !important;
 }
 
-.dcrs-btn--wa:hover {
-    background-color: var(--brand-accent);
-    color: var(--brand-white);
-    border-color: var(--brand-accent);
+.dcrs-btn.dcrs-btn--wa:hover,
+.dcrs-btn.dcrs-btn--outline-ink:hover {
+    background-color: var(--brand-accent) !important;
+    color: var(--brand-white) !important;
+    border-color: var(--brand-accent) !important;
+}
+
+.dcrs-btn-sm {
+    background-color: var(--brand-accent) !important;
+    color: var(--brand-white) !important;
+    border: 1.5px solid var(--brand-accent) !important;
+}
+
+.dcrs-btn-sm:hover {
+    background-color: var(--brand-accent-hover) !important;
+    color: var(--brand-white) !important;
+    border-color: var(--brand-accent-hover) !important;
 }
 
 /* High-contrast CTA treatment inside dark teal (#1B464C) surfaces */
