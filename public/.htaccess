@@ -14,11 +14,10 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
-# 2b. Force server-side 301 redirect for /car-repair-dubai before static .html rules
-RewriteRule ^car-repair-dubai(\.html)?/?$ / [R=301,L,NC]
+# 2b. Force single-hop server-side HTTP 301 redirect for /car-repair-dubai
+RewriteRule ^car-repair-dubai(\.html)?/?$ https://dubaicarrepairservice.com/ [R=301,L,NC]
 
 # 3. 301 Redirect old Laravel URLs to canonical root URLs
-Redirect 301 /car-repair-dubai /
 Redirect 301 /service/car-ac-repair-dubai /car-ac-repair-dubai
 Redirect 301 /service/car-battery-replacement-dubai /car-battery-replacement-dubai
 Redirect 301 /service/car-engine-service-dubai /car-engine-service-dubai

@@ -10,7 +10,6 @@ export default defineConfig({
     inlineStylesheets: 'always'
   },
   redirects: {
-    '/car-repair-dubai': '/',
     '/service/car-ac-repair-dubai': '/car-ac-repair-dubai',
     '/service/car-battery-replacement-dubai': '/car-battery-replacement-dubai',
     '/service/car-engine-service-dubai': '/car-engine-service-dubai',
