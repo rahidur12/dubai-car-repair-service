@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GoogleReviews from '../../components/GoogleReviews.astro';
+import HeroFeatureMedia from '../../components/HeroFeatureMedia.astro';
 import diagnosticImage from '../../assets/images/loc1.webp';
 
 // ---------------------------------------------------------------------------
@@ -21,7 +22,7 @@ const mapEmbedSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.
 // ---------------------------------------------------------------------------
 const icons: Record<string, string> = {
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
-    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.5c-5.26 0-9.54 4.24-9.54 9.46 0 1.67.44 3.3 1.28 4.73L2.5 21.5l5-1.24a9.6 9.6 0 0 0 4.54 1.15h.01c5.26 0 9.54-4.24 9.54-9.46 0-2.53-1-4.9-2.8-6.69a9.62 9.62 0 0 0-6.75-2.76Zm0 17.3h-.01a8 8 0 0 1-4.06-1.11l-.29-.17-3.02.75.8-2.92-.19-.3a7.85 7.85 0 0 1-1.23-4.23c0-4.35 3.57-7.89 7.96-7.89 2.13 0 4.13.83 5.63 2.33a7.78 7.78 0 0 1 2.33 5.58c0 4.35-3.57 7.96-7.92 7.96Zm4.35-5.94c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.17-.7-.62-1.18-1.39-1.31-1.63-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.4-.57 1.6-1.13.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z"/></svg>`,
     chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
     search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
     mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12A7 7 0 0 0 5 9.5c0 5.4 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
@@ -279,34 +280,40 @@ const relatedServices = [
     <main class="dcrs-location-page">
 
         <!-- 1. HERO BANNER --------------------------------------------------->
-        <header class="dcrs-hero-banner">
+        <header class="dcrs-hero-banner dcrs-hero-banner--split">
             <div class="dcrs-hero-banner__scrim"></div>
             <div class="dcrs-container dcrs-hero-banner__inner">
-                <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
-                    <ol>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/#areas">Locations</a></li>
-                        <li aria-current="page">Car Repair Al Satwa</li>
-                    </ol>
-                </nav>
-                <span class="dcrs-badge">222 Al Satwa Rd · Open Daily 7:00 AM – 10:00 PM · 6-Month / 10,000 km Warranty</span>
-                <h1 class="dcrs-hero-banner__title">
-                    Car Repair in Al Satwa — Permanent Auto Workshop at 222 Al Satwa Rd
-                </h1>
-                <p class="dcrs-hero-banner__lead">
-                    Looking for dependable car repair in Al Satwa? Visit our permanent auto workshop at <strong>222 Al Satwa Rd</strong> for oil changes (from AED 89), pre-purchase inspections (from AED 99), AC repair, battery replacement, brakes, and OBD-II engine diagnostics.
-                </p>
-                <div class="dcrs-hero-banner__actions">
-                    <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
-                        <Fragment set:html={icons.phone} /> Call {phoneDisplay}
-                    </a>
-                    <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
-                        <Fragment set:html={icons.chat} /> WhatsApp Us
-                    </a>
-                    <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--ghost">
-                        <Fragment set:html={icons.mapPin} /> Get Directions
-                    </a>
+                <div class="dcrs-hero-banner__copy">
+                    <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/#areas">Locations</a></li>
+                            <li aria-current="page">Car Repair Al Satwa</li>
+                        </ol>
+                    </nav>
+                    <span class="dcrs-badge">222 Al Satwa Rd · Open Daily 7:00 AM – 10:00 PM · 6-Month / 10,000 km Warranty</span>
+                    <h1 class="dcrs-hero-banner__title">
+                        Car Repair in Al Satwa - Permanent Auto Workshop at 222 Al Satwa Rd
+                    </h1>
+                    <p class="dcrs-hero-banner__lead">
+                        Looking for dependable car repair in Al Satwa? Visit our permanent auto workshop at <strong>222 Al Satwa Rd</strong> for oil changes (from AED 89), pre-purchase inspections (from AED 99), AC repair, battery replacement, brakes, and OBD-II engine diagnostics.
+                    </p>
+                    <div class="dcrs-hero-banner__actions">
+                        <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                            <Fragment set:html={icons.phone} /> Call {phoneDisplay}
+                        </a>
+                        <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                            <Fragment set:html={icons.chat} /> WhatsApp Us
+                        </a>
+                        <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--ghost">
+                            <Fragment set:html={icons.mapPin} /> Get Directions
+                        </a>
+                    </div>
                 </div>
+                <HeroFeatureMedia
+                    src="/img/hero-al-satwa.webp"
+                    alt="Certified auto mechanics repairing vehicle components inside our permanent Al Satwa workshop in Dubai"
+                />
             </div>
         </header>
 
@@ -415,136 +422,8 @@ const relatedServices = [
             </div>
         </section>
 
-        <!-- 4. CORE SERVICES GRID (AC, TYRE, BATTERY & MECHANIC) ------------->
-        <section class="dcrs-section dcrs-section--white" id="satwa-services">
-            <div class="dcrs-container">
-                <div class="dcrs-heading dcrs-heading--center">
-                    <span class="dcrs-kicker">Complete Automotive Solutions</span>
-                    <h2 class="dcrs-heading__title">
-                        Full-Service Auto Care in Al Satwa, Dubai
-                    </h2>
-                    <p class="dcrs-heading__desc">
-                        Our garage handles mechanical, cooling, and electrical repairs under one roof, backed by modern diagnostic tools and quality replacement parts.
-                    </p>
-                </div>
-
-                <div class="dcrs-services-grid">
-                    {satwaServices.map((item) => (
-                        <div class="dcrs-service-card">
-                            <div class="dcrs-service-card__head">
-                                <span class="dcrs-service-card__icon">
-                                    <Fragment set:html={icons[item.icon] || icons.tools} />
-                                </span>
-                                <span class="dcrs-service-card__badge">{item.badge}</span>
-                            </div>
-                            <h3 class="dcrs-service-card__title">{item.title}</h3>
-                            <p class="dcrs-service-card__desc">{item.desc}</p>
-                            <a href={item.link} class="dcrs-service-card__link">
-                                Explore Service <Fragment set:html={icons.arrowRight} />
-                            </a>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. DETAILED SERVICE FOCUS (TYRE, AC, BATTERY & LOCAL CARE) --------->
-        <section class="dcrs-section dcrs-section--paper" id="deep-dive">
-            <div class="dcrs-container">
-                <div class="dcrs-heading">
-                    <span class="dcrs-kicker">High-Demand Neighborhood Care</span>
-                    <h2 class="dcrs-heading__title">
-                        Expert AC, Tyre &amp; Battery Services in Al Satwa
-                    </h2>
-                    <p class="dcrs-heading__desc">
-                        Driving through central Dubai's traffic and warm temperatures places high demands on automotive air conditioning, batteries, and tyres. Here is how our Al Satwa workshop keeps your vehicle operating smoothly:
-                    </p>
-                </div>
-
-                <div class="dcrs-grid-2col">
-                    <div>
-                        <h3 class="dcrs-heading__title" style="font-size: 1.45rem;">
-                            Car AC Repair in Al Satwa – Diagnostics &amp; Refrigerant Service
-                        </h3>
-                        <p class="dcrs-body-text">
-                            When your air conditioning stops blowing cold air in Dubai traffic, prompt diagnosis is essential. At our Al Satwa workshop, mechanics inspect compressors, condensers, cabin filters, and expansion valves. We perform electronic and UV leak testing to identify refrigerant losses and recharge systems accurately using dedicated recovery stations through our <a href="/car-ac-repair-dubai" class="dcrs-inline-link">car ac repair dubai</a> service.
-                        </p>
-                        
-                        <h3 class="dcrs-heading__title" style="font-size: 1.45rem; margin-top: 1.75rem;">
-                            Tyre Services at Our Al Satwa Workshop
-                        </h3>
-                        <p class="dcrs-body-text">
-                            Looking for reliable tyre services in Al Satwa? Our workshop at 222 Al Satwa Road provides tyre mounting, electronic wheel balancing, and wheel alignment checks. Whether you need an emergency puncture repair, tread depth inspection, or new tyres fitted, our technicians ensure balanced handling and safety through our <a href="/tyre-replacement-dubai" class="dcrs-inline-link">tyre replacement dubai</a> service.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3 class="dcrs-heading__title" style="font-size: 1.45rem;">
-                            Car Battery Replacement in Al Satwa – Workshop &amp; Mobile
-                        </h3>
-                        <p class="dcrs-body-text">
-                            Dubai's climate significantly shortens battery lifespan, typically requiring renewal every two to three years. If your engine cranks sluggishly or fails to start, visit our garage for a digital battery and charging check, or call for local on-site assistance. We install genuine, warranty-backed batteries suited to your car through our <a href="/car-battery-replacement-dubai" class="dcrs-inline-link">car battery replacement dubai</a> service.
-                        </p>
-
-                        <h3 class="dcrs-heading__title" style="font-size: 1.45rem; margin-top: 1.75rem;">
-                            Diagnostics &amp; Mobile Mechanic Assistance
-                        </h3>
-                        <p class="dcrs-body-text">
-                            From check engine warning lights to sudden alternator or starter motor faults, our mechanics diagnose complex electrical and mechanical problems with computerized scan tools. For minor issues or non-starting cars, our <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">mobile car repair dubai</a> van provides on-site assistance across Al Satwa, while major mechanical repairs are welcomed directly into our workshop bays.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. LOCAL NEIGHBOURHOOD COVERAGE + MAP ----------------------------->
-        <section class="dcrs-section dcrs-section--white" id="local-area">
-            <div class="dcrs-container">
-                <div class="dcrs-local-grid">
-                    <div class="dcrs-local-content">
-                        <div class="dcrs-kicker">Central Dubai Location</div>
-                        <h2 class="dcrs-heading__title">
-                            Convenient Workshop Access in Al Satwa Near Key Landmarks
-                        </h2>
-                        <p class="dcrs-lead-text">
-                            Our workshop at <strong>222 Al Satwa Rd</strong> is centrally positioned in Al Satwa, making drive-in visits straightforward from nearby residential streets and central Dubai corridors.
-                        </p>
-                        <ul class="dcrs-location-bullets">
-                            <li><strong>Satwa Roundabout &amp; Iranian Hospital:</strong> ~2 minutes along Al Satwa Road for immediate neighborhood drop-offs.</li>
-                            <li><strong>2nd December Street (Al Diyafah):</strong> ~2–3 minutes off this main link between Bur Dubai and Jumeirah.</li>
-                            <li><strong>Al Bada'a, Al Wasl &amp; Jumeirah 1:</strong> ~5 minutes via Al Wasl Road and Jumeirah Beach Road.</li>
-                            <li><strong>Trade Centre Roundabout &amp; DIFC:</strong> ~5–7 minutes via Sheikh Zayed Road exits and 2nd December Street.</li>
-                        </ul>
-                        <p class="dcrs-body-text">
-                            Dedicated drive-in access and customer parking are available outside <strong>222 Al Satwa Rd, Al Satwa, Dubai</strong>, open daily from 7:00 AM to 10:00 PM.
-                        </p>
-                        <div class="dcrs-action-row">
-                            <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--solid">
-                                <Fragment set:html={icons.mapPin} /> Get Directions to 222 Al Satwa Rd
-                            </a>
-                            <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--outline-ink">
-                                Send WhatsApp Location <Fragment set:html={icons.arrowRight} />
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="dcrs-map-card">
-                        <iframe
-                            src={mapEmbedSrc}
-                            title="Dubai Car Repair Service Workshop Location — 222 Al Satwa Rd, Al Satwa, Dubai"
-                            width="600"
-                            height="420"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            allowfullscreen
-                        ></iframe>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. TRANSPARENT PRICING GUIDE ------------------------------------->
-        <section class="dcrs-section dcrs-section--paper" id="pricing-guide">
+        <!-- 4. TRANSPARENT PRICING GUIDE ------------------------------------->
+        <section class="dcrs-section dcrs-section--white" id="pricing-guide">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Upfront &amp; Honest Rates</span>
@@ -607,33 +486,8 @@ const relatedServices = [
             </div>
         </section>
 
-        <!-- 8. WHY CHOOSE OUR AL SATWA AUTO GARAGE ----------------------------->
-        <section class="dcrs-section dcrs-section--ink" id="why-choose-us">
-            <div class="dcrs-container">
-                <div class="dcrs-heading dcrs-heading--center dcrs-heading--light">
-                    <span class="dcrs-kicker dcrs-kicker--brass">Why Choose Us</span>
-                    <h2 class="dcrs-heading__title">
-                        Why Drivers in Al Satwa Trust Our Auto Workshop
-                    </h2>
-                    <p class="dcrs-heading__desc">
-                        Serving the Satwa, Jumeirah, and central Dubai motoring community for 3+ years with thorough diagnostics, honest advice, and transparent pricing.
-                    </p>
-                </div>
-
-                <div class="dcrs-reasons-grid">
-                    {reasons.map((r, i) => (
-                        <div class="dcrs-reason-card">
-                            <span class="dcrs-reason-card__num">0{i + 1}</span>
-                            <h3 class="dcrs-reason-card__title">{r.title}</h3>
-                            <p class="dcrs-reason-card__desc">{r.desc}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        <!-- 9. REPAIR WORKFLOW ------------------------------------------------>
-        <section class="dcrs-section dcrs-section--white" id="process">
+        <!-- 5. REPAIR WORKFLOW ------------------------------------------------>
+        <section class="dcrs-section dcrs-section--paper" id="process">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Simple 4-Step Process</span>
@@ -674,9 +528,214 @@ const relatedServices = [
                         <span class="dcrs-step-card__num">4</span>
                         <h3 class="dcrs-step-card__title">Repair &amp; Verification</h3>
                         <p class="dcrs-step-card__desc">
-                            Our mechanics complete agreed repairs, carry out quality checks—including a road test where appropriate—and review the work before handover.
+                            Our mechanics complete agreed repairs, carry out quality checks - including a road test where appropriate - and review the work before handover.
                         </p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CORE SERVICES GRID (AC, TYRE, BATTERY & MECHANIC) ------------->
+        <section class="dcrs-section dcrs-section--white" id="satwa-services">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Complete Automotive Solutions</span>
+                    <h2 class="dcrs-heading__title">
+                        Full-Service Auto Care in Al Satwa, Dubai
+                    </h2>
+                    <p class="dcrs-heading__desc">
+                        Our garage handles mechanical, cooling, and electrical repairs under one roof, backed by modern diagnostic tools and quality replacement parts.
+                    </p>
+                </div>
+
+                <div class="dcrs-services-grid">
+                    {satwaServices.map((item) => (
+                        <div class="dcrs-service-card">
+                            <div class="dcrs-service-card__head">
+                                <span class="dcrs-service-card__icon">
+                                    <Fragment set:html={icons[item.icon] || icons.tools} />
+                                </span>
+                                <span class="dcrs-service-card__badge">{item.badge}</span>
+                            </div>
+                            <h3 class="dcrs-service-card__title">{item.title}</h3>
+                            <p class="dcrs-service-card__desc">{item.desc}</p>
+                            <a href={item.link} class="dcrs-service-card__link">
+                                Explore Service <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DETAILED SERVICE FOCUS (TYRE, AC, BATTERY & LOCAL CARE) --------->
+        <section class="dcrs-section dcrs-section--paper" id="deep-dive">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">High-Demand Neighborhood Care</span>
+                    <h2 class="dcrs-heading__title">
+                        Expert AC, Tyre &amp; Battery Services in Al Satwa
+                    </h2>
+                    <p class="dcrs-heading__desc">
+                        Driving through central Dubai's traffic and warm temperatures places high demands on automotive air conditioning, batteries, and tyres. Here is how our Al Satwa workshop keeps your vehicle operating smoothly:
+                    </p>
+                </div>
+
+                <div class="dcrs-deep-grid">
+                    <article class="dcrs-deep-card">
+                        <div class="dcrs-deep-card__head">
+                            <span class="dcrs-deep-card__icon" aria-hidden="true">
+                                <Fragment set:html={icons.snowflake} />
+                            </span>
+                            <span class="dcrs-deep-card__tag">01 · AC &amp; Cooling</span>
+                        </div>
+                        <h3 class="dcrs-deep-card__title">
+                            Car AC Repair in Al Satwa – Diagnostics &amp; Refrigerant Service
+                        </h3>
+                        <p class="dcrs-deep-card__body">
+                            When your air conditioning stops blowing cold air in Dubai traffic, prompt diagnosis is essential. At our Al Satwa workshop, mechanics inspect compressors, condensers, cabin filters, and expansion valves. We perform electronic and UV leak testing to identify refrigerant losses and recharge systems accurately using dedicated recovery stations through our <a href="/car-ac-repair-dubai" class="dcrs-inline-link">car ac repair dubai</a> service.
+                        </p>
+                        <div class="dcrs-deep-card__foot">
+                            <span class="dcrs-deep-card__meta">R134a &amp; R1234yf Recovery Stations</span>
+                            <a href="/car-ac-repair-dubai" class="dcrs-deep-card__link">
+                                AC Service <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dcrs-deep-card">
+                        <div class="dcrs-deep-card__head">
+                            <span class="dcrs-deep-card__icon" aria-hidden="true">
+                                <Fragment set:html={icons.disc} />
+                            </span>
+                            <span class="dcrs-deep-card__tag">02 · Tyres &amp; Wheels</span>
+                        </div>
+                        <h3 class="dcrs-deep-card__title">
+                            Tyre Services at Our Al Satwa Workshop
+                        </h3>
+                        <p class="dcrs-deep-card__body">
+                            Looking for reliable tyre services in Al Satwa? Our workshop at 222 Al Satwa Road provides tyre mounting, electronic wheel balancing, and wheel alignment checks. Whether you need an emergency puncture repair, tread depth inspection, or new tyres fitted, our technicians ensure balanced handling and safety through our <a href="/tyre-replacement-dubai" class="dcrs-inline-link">tyre replacement dubai</a> service.
+                        </p>
+                        <div class="dcrs-deep-card__foot">
+                            <span class="dcrs-deep-card__meta">Mounting, Balancing &amp; Alignment</span>
+                            <a href="/tyre-replacement-dubai" class="dcrs-deep-card__link">
+                                Tyre Care <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dcrs-deep-card">
+                        <div class="dcrs-deep-card__head">
+                            <span class="dcrs-deep-card__icon" aria-hidden="true">
+                                <Fragment set:html={icons.battery} />
+                            </span>
+                            <span class="dcrs-deep-card__tag">03 · Power &amp; Starting</span>
+                        </div>
+                        <h3 class="dcrs-deep-card__title">
+                            Car Battery Replacement in Al Satwa – Workshop &amp; Mobile
+                        </h3>
+                        <p class="dcrs-deep-card__body">
+                            Dubai's climate significantly shortens battery lifespan, typically requiring renewal every two to three years. If your engine cranks sluggishly or fails to start, visit our garage for a digital battery and charging check, or call for local on-site assistance. We install genuine, warranty-backed batteries suited to your car through our <a href="/car-battery-replacement-dubai" class="dcrs-inline-link">car battery replacement dubai</a> service.
+                        </p>
+                        <div class="dcrs-deep-card__foot">
+                            <span class="dcrs-deep-card__meta">Digital Alternator &amp; Load Check</span>
+                            <a href="/car-battery-replacement-dubai" class="dcrs-deep-card__link">
+                                Battery Service <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dcrs-deep-card">
+                        <div class="dcrs-deep-card__head">
+                            <span class="dcrs-deep-card__icon" aria-hidden="true">
+                                <Fragment set:html={icons.tools} />
+                            </span>
+                            <span class="dcrs-deep-card__tag">04 · Diagnostics &amp; Mobile</span>
+                        </div>
+                        <h3 class="dcrs-deep-card__title">
+                            Diagnostics &amp; Mobile Mechanic Assistance
+                        </h3>
+                        <p class="dcrs-deep-card__body">
+                            From check engine warning lights to sudden alternator or starter motor faults, our mechanics diagnose complex electrical and mechanical problems with computerized scan tools. For minor issues or non-starting cars, our <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">mobile car repair dubai</a> van provides on-site assistance across Al Satwa, while major mechanical repairs are welcomed directly into our workshop bays.
+                        </p>
+                        <div class="dcrs-deep-card__foot">
+                            <span class="dcrs-deep-card__meta">OBD-II Fault &amp; Electrical Scans</span>
+                            <a href="/mobile-car-repair-dubai" class="dcrs-deep-card__link">
+                                Mobile Mechanic <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. LOCAL NEIGHBOURHOOD COVERAGE + MAP ----------------------------->
+        <section class="dcrs-section dcrs-section--white" id="local-area">
+            <div class="dcrs-container">
+                <div class="dcrs-local-grid">
+                    <div class="dcrs-local-content">
+                        <div class="dcrs-kicker">Central Dubai Location</div>
+                        <h2 class="dcrs-heading__title">
+                            Convenient Workshop Access in Al Satwa Near Key Landmarks
+                        </h2>
+                        <p class="dcrs-lead-text">
+                            Our workshop at <strong>222 Al Satwa Rd</strong> is centrally positioned in Al Satwa, making drive-in visits straightforward from nearby residential streets and central Dubai corridors.
+                        </p>
+                        <ul class="dcrs-location-bullets">
+                            <li><strong>Satwa Roundabout &amp; Iranian Hospital:</strong> ~2 minutes along Al Satwa Road for immediate neighborhood drop-offs.</li>
+                            <li><strong>2nd December Street (Al Diyafah):</strong> ~2–3 minutes off this main link between Bur Dubai and Jumeirah.</li>
+                            <li><strong>Al Bada'a, Al Wasl &amp; Jumeirah 1:</strong> ~5 minutes via Al Wasl Road and Jumeirah Beach Road.</li>
+                            <li><strong>Trade Centre Roundabout &amp; DIFC:</strong> ~5–7 minutes via Sheikh Zayed Road exits and 2nd December Street.</li>
+                        </ul>
+                        <p class="dcrs-body-text">
+                            Dedicated drive-in access and customer parking are available outside <strong>222 Al Satwa Rd, Al Satwa, Dubai</strong>, open daily from 7:00 AM to 10:00 PM.
+                        </p>
+                        <div class="dcrs-action-row">
+                            <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--solid">
+                                <Fragment set:html={icons.mapPin} /> Get Directions to 222 Al Satwa Rd
+                            </a>
+                            <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--outline-ink">
+                                Send WhatsApp Location <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="dcrs-map-card">
+                        <iframe
+                            src={mapEmbedSrc}
+                            title="Dubai Car Repair Service Workshop Location - 222 Al Satwa Rd, Al Satwa, Dubai"
+                            width="600"
+                            height="420"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. WHY CHOOSE OUR AL SATWA AUTO GARAGE ----------------------------->
+        <section class="dcrs-section dcrs-section--ink" id="why-choose-us">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center dcrs-heading--light">
+                    <span class="dcrs-kicker dcrs-kicker--brass">Why Choose Us</span>
+                    <h2 class="dcrs-heading__title">
+                        Why Drivers in Al Satwa Trust Our Auto Workshop
+                    </h2>
+                    <p class="dcrs-heading__desc">
+                        Serving the Satwa, Jumeirah, and central Dubai motoring community for 3+ years with thorough diagnostics, honest advice, and transparent pricing.
+                    </p>
+                </div>
+
+                <div class="dcrs-reasons-grid">
+                    {reasons.map((r, i) => (
+                        <div class="dcrs-reason-card">
+                            <span class="dcrs-reason-card__num">0{i + 1}</span>
+                            <h3 class="dcrs-reason-card__title">{r.title}</h3>
+                            <p class="dcrs-reason-card__desc">{r.desc}</p>
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>
@@ -1721,6 +1780,127 @@ const relatedServices = [
         border-color: var(--brand-accent, #1B464C);
     }
 
+    /* Detailed Service Focus Cards */
+    .dcrs-deep-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+        .dcrs-deep-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-deep-card {
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-top: 3px solid var(--brand-accent, #1B464C);
+        border-radius: 12px;
+        padding: 1.75rem 1.65rem;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 16px rgba(14, 14, 14, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dcrs-deep-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(14, 14, 14, 0.08);
+        border-color: var(--brand-accent, #1B464C);
+    }
+
+    .dcrs-deep-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .dcrs-deep-card__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--brand-accent-soft, #EBF1F2);
+        color: var(--brand-accent, #1B464C);
+        flex-shrink: 0;
+    }
+
+    .dcrs-deep-card__icon :global(svg) {
+        width: 22px;
+        height: 22px;
+    }
+
+    .dcrs-deep-card__tag {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--brand-accent, #1B464C);
+        background: var(--brand-accent-soft, #EBF1F2);
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
+    }
+
+    .dcrs-deep-card__title {
+        font-family: var(--font-display, serif);
+        font-size: 1.24rem;
+        line-height: 1.3;
+        color: var(--ink);
+        margin: 0 0 0.75rem;
+    }
+
+    .dcrs-deep-card__body {
+        font-size: 0.94rem;
+        line-height: 1.72;
+        color: var(--steel);
+        margin: 0;
+        flex-grow: 1;
+    }
+
+    .dcrs-deep-card__foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid rgba(14, 14, 14, 0.08);
+    }
+
+    .dcrs-deep-card__meta {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.74rem;
+        color: var(--steel);
+    }
+
+    .dcrs-deep-card__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--brand-accent, #1B464C);
+        text-decoration: none;
+    }
+
+    .dcrs-deep-card__link:hover {
+        color: var(--brand-accent-hover, #133338);
+        text-decoration: underline;
+    }
+
+    .dcrs-deep-card__link :global(svg) {
+        width: 14px;
+        height: 14px;
+    }
+
     .dcrs-local-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
@@ -1779,7 +1959,7 @@ const relatedServices = [
         flex-direction: column;
         justify-content: space-between;
         padding: 1.25rem 1.35rem;
-        background: var(--brand-white, #FFFFFF);
+        background: var(--paper);
         border: 1px solid var(--rule-on-paper);
         border-radius: 10px;
         text-decoration: none;

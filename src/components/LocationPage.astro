@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GoogleReviews from './GoogleReviews.astro';
+import HeroFeatureMedia from './HeroFeatureMedia.astro';
 import type { ReviewPageTag } from '../data/reviews';
 
 export interface StripItem {
@@ -72,6 +73,8 @@ export interface Props {
     heroBadge: string;
     heroTitle: string;
     heroLead: string;
+    heroImageSrc?: string;
+    heroImageAlt?: string;
     stripAriaLabel: string;
     stripItems: StripItem[];
     overviewId: string;
@@ -125,6 +128,8 @@ const {
     heroBadge,
     heroTitle,
     heroLead,
+    heroImageSrc,
+    heroImageAlt,
     stripAriaLabel,
     stripItems,
     overviewId,
@@ -176,7 +181,7 @@ const directionsHref = "https://maps.google.com/?cid=9651383983944090188";
 
 const icons: Record<string, string> = {
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
-    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.5c-5.26 0-9.54 4.24-9.54 9.46 0 1.67.44 3.3 1.28 4.73L2.5 21.5l5-1.24a9.6 9.6 0 0 0 4.54 1.15h.01c5.26 0 9.54-4.24 9.54-9.46 0-2.53-1-4.9-2.8-6.69a9.62 9.62 0 0 0-6.75-2.76Zm0 17.3h-.01a8 8 0 0 1-4.06-1.11l-.29-.17-3.02.75.8-2.92-.19-.3a7.85 7.85 0 0 1-1.23-4.23c0-4.35 3.57-7.89 7.96-7.89 2.13 0 4.13.83 5.63 2.33a7.78 7.78 0 0 1 2.33 5.58c0 4.35-3.57 7.96-7.92 7.96Zm4.35-5.94c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.17-.7-.62-1.18-1.39-1.31-1.63-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.4-.57 1.6-1.13.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z"/></svg>`,
     chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
     search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
     mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12A7 7 0 0 0 5 9.5c0 5.4 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
@@ -207,30 +212,33 @@ const icons: Record<string, string> = {
     <main class="dcrs-location-page">
 
         <!-- 1. HERO BANNER --------------------------------------------------->
-        <header class="dcrs-hero-banner">
+        <header class="dcrs-hero-banner dcrs-hero-banner--split">
             <div class="dcrs-hero-banner__scrim"></div>
             <div class="dcrs-container dcrs-hero-banner__inner">
-                <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
-                    <ol>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/#areas">Locations</a></li>
-                        <li aria-current="page">{breadcrumbCurrent}</li>
-                    </ol>
-                </nav>
-                <span class="dcrs-badge">{heroBadge}</span>
-                <h1 class="dcrs-hero-banner__title">{heroTitle}</h1>
-                <p class="dcrs-hero-banner__lead" set:html={heroLead} />
-                <div class="dcrs-hero-banner__actions">
-                    <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
-                        <Fragment set:html={icons.phone} /> Call {phoneDisplay}
-                    </a>
-                    <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
-                        <Fragment set:html={icons.chat} /> WhatsApp Us
-                    </a>
-                    <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--ghost">
-                        <Fragment set:html={icons.mapPin} /> Al Satwa Workshop Map
-                    </a>
+                <div class="dcrs-hero-banner__copy">
+                    <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/#areas">Locations</a></li>
+                            <li aria-current="page">{breadcrumbCurrent}</li>
+                        </ol>
+                    </nav>
+                    <span class="dcrs-badge">{heroBadge}</span>
+                    <h1 class="dcrs-hero-banner__title">{heroTitle}</h1>
+                    <p class="dcrs-hero-banner__lead" set:html={heroLead} />
+                    <div class="dcrs-hero-banner__actions">
+                        <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                            <Fragment set:html={icons.phone} /> Call {phoneDisplay}
+                        </a>
+                        <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                            <Fragment set:html={icons.chat} /> WhatsApp Us
+                        </a>
+                        <a href={directionsHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--ghost">
+                            <Fragment set:html={icons.mapPin} /> Al Satwa Workshop Map
+                        </a>
+                    </div>
                 </div>
+                <HeroFeatureMedia src={heroImageSrc} alt={heroImageAlt} />
             </div>
         </header>
 
@@ -297,69 +305,7 @@ const icons: Record<string, string> = {
             </div>
         </section>
 
-        <!-- 4. AREA SERVICE CAPABILITIES ------------------------------------->
-        <section class="dcrs-section dcrs-section--white" id="services">
-            <div class="dcrs-container">
-                <div class="dcrs-heading dcrs-heading--center">
-                    <span class="dcrs-kicker">{servicesKicker}</span>
-                    <h2 class="dcrs-heading__title">{servicesTitle}</h2>
-                    <p class="dcrs-heading__desc">{servicesDesc}</p>
-                </div>
-
-                <div class="dcrs-services-grid">
-                    {services.map((srv) => (
-                        <article class="dcrs-service-card">
-                            <div class="dcrs-service-card__top">
-                                <span class="dcrs-service-card__icon">
-                                    <Fragment set:html={icons[srv.icon] || icons.wrench} />
-                                </span>
-                                <span class="dcrs-service-card__badge">{srv.badge}</span>
-                            </div>
-                            <h3 class="dcrs-service-card__title">{srv.title}</h3>
-                            <p class="dcrs-service-card__desc">{srv.desc}</p>
-                            <a href={srv.link} class="dcrs-service-card__link">
-                                Explore Service <Fragment set:html={icons.arrowRight} />
-                            </a>
-                        </article>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. LOCAL PARKING, DRIVING & ROUTES ------------------------------->
-        <section class="dcrs-section dcrs-section--paper" id="local-access">
-            <div class="dcrs-container">
-                <div class="dcrs-heading">
-                    <span class="dcrs-kicker">{localKicker}</span>
-                    <h2 class="dcrs-heading__title">{localTitle}</h2>
-                    <p class="dcrs-lead-text">{localLead}</p>
-                </div>
-
-                <div class="dcrs-local-grid">
-                    <div class="dcrs-local-content">
-                        {localParagraphs.map((p) => (
-                            <p class="dcrs-body-text" set:html={p} />
-                        ))}
-                        <ul class="dcrs-location-bullets">
-                            {localBullets.map((b) => (
-                                <li><strong>{b.label}:</strong> {b.text}</li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    <div class="dcrs-reality-stack">
-                        {localRealityCards.map((card) => (
-                            <div class="dcrs-reality-card">
-                                <h3 class="dcrs-reality-card__title">{card.title}</h3>
-                                <p class="dcrs-reality-card__desc">{card.desc}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. TRANSPARENT AED STARTING PRICES ------------------------------->
+        <!-- 4. TRANSPARENT AED STARTING PRICES (PRICING GUIDE) --------------->
         <section class="dcrs-section dcrs-section--white" id="pricing-guide">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
@@ -407,7 +353,108 @@ const icons: Record<string, string> = {
             </div>
         </section>
 
-        <!-- 7. WHY CHOOSE US ------------------------------------------------->
+        <!-- 5. REPAIR WORKFLOW (4-STEP PROCESS) ------------------------------>
+        <section class="dcrs-section dcrs-section--paper" id="process">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Simple 4-Step Process</span>
+                    <h2 class="dcrs-heading__title">{processTitle}</h2>
+                    <p class="dcrs-heading__desc">{processDesc}</p>
+                </div>
+
+                <div class="dcrs-steps-grid">
+                    {steps.map((st, idx) => (
+                        <div class="dcrs-step-card">
+                            <span class="dcrs-step-card__num">{idx + 1}</span>
+                            <h3 class="dcrs-step-card__title">{st.title}</h3>
+                            <p class="dcrs-step-card__desc">{st.desc}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CORE SERVICES GRID (AREA SERVICE CAPABILITIES) ---------------->
+        <section class="dcrs-section dcrs-section--white" id="services">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">{servicesKicker}</span>
+                    <h2 class="dcrs-heading__title">{servicesTitle}</h2>
+                    <p class="dcrs-heading__desc">{servicesDesc}</p>
+                </div>
+
+                <div class="dcrs-services-grid">
+                    {services.map((srv) => (
+                        <article class="dcrs-service-card">
+                            <div class="dcrs-service-card__top">
+                                <span class="dcrs-service-card__icon">
+                                    <Fragment set:html={icons[srv.icon] || icons.wrench} />
+                                </span>
+                                <span class="dcrs-service-card__badge">{srv.badge}</span>
+                            </div>
+                            <h3 class="dcrs-service-card__title">{srv.title}</h3>
+                            <p class="dcrs-service-card__desc">{srv.desc}</p>
+                            <a href={srv.link} class="dcrs-service-card__link">
+                                Explore Service <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DETAILED SERVICE / LOCAL COMMUTER BREAKDOWN ------------------->
+        <section class="dcrs-section dcrs-section--paper" id="local-access">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">{localKicker}</span>
+                    <h2 class="dcrs-heading__title">{localTitle}</h2>
+                    <p class="dcrs-heading__desc">{localLead}</p>
+                </div>
+
+                <div class="dcrs-local-grid">
+                    <div class="dcrs-local-panel">
+                        <div class="dcrs-local-panel__head">
+                            <span class="dcrs-local-panel__icon"><Fragment set:html={icons.mapPin} /></span>
+                            <h3 class="dcrs-local-panel__title">Neighborhood Coverage &amp; Dispatch Routes</h3>
+                        </div>
+                        <div class="dcrs-local-panel__copy">
+                            {localParagraphs.map((p) => (
+                                <p class="dcrs-body-text" set:html={p} />
+                            ))}
+                        </div>
+                        <div class="dcrs-route-list">
+                            {localBullets.map((b) => (
+                                <div class="dcrs-route-item">
+                                    <span class="dcrs-route-item__dot" aria-hidden="true">
+                                        <Fragment set:html={icons.check} />
+                                    </span>
+                                    <div>
+                                        <strong class="dcrs-route-item__label">{b.label}</strong>
+                                        <span class="dcrs-route-item__text">{b.text}</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="dcrs-reality-stack">
+                        {localRealityCards.map((card, i) => (
+                            <article class="dcrs-reality-card">
+                                <div class="dcrs-reality-card__head">
+                                    <span class="dcrs-reality-card__num">0{i + 1}</span>
+                                    <span class="dcrs-reality-card__tag">Local Breakdown Focus</span>
+                                </div>
+                                <h3 class="dcrs-reality-card__title">{card.title}</h3>
+                                <p class="dcrs-reality-card__desc">{card.desc}</p>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. WHY CHOOSE US ------------------------------------------------->
         <section class="dcrs-section dcrs-section--ink" id="why-choose-us">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center dcrs-heading--light">
@@ -428,28 +475,7 @@ const icons: Record<string, string> = {
             </div>
         </section>
 
-        <!-- 8. 4-STEP PROCESS ------------------------------------------------>
-        <section class="dcrs-section dcrs-section--white" id="process">
-            <div class="dcrs-container">
-                <div class="dcrs-heading dcrs-heading--center">
-                    <span class="dcrs-kicker">Simple 4-Step Process</span>
-                    <h2 class="dcrs-heading__title">{processTitle}</h2>
-                    <p class="dcrs-heading__desc">{processDesc}</p>
-                </div>
-
-                <div class="dcrs-steps-grid">
-                    {steps.map((st, idx) => (
-                        <div class="dcrs-step-card">
-                            <span class="dcrs-step-card__num">{idx + 1}</span>
-                            <h3 class="dcrs-step-card__title">{st.title}</h3>
-                            <p class="dcrs-step-card__desc">{st.desc}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        <!-- 8B. VERIFIED GOOGLE REVIEWS ------------------------------------->
+        <!-- 9. VERIFIED GOOGLE REVIEWS --------------------------------------->
         <GoogleReviews filterTag={reviewsFilterTag ?? "home"} variant="paper" heading="Verified Google Reviews from Dubai Drivers" />
 
         <!-- 9. FAQ SECTION --------------------------------------------------->
@@ -1069,57 +1095,187 @@ const icons: Record<string, string> = {
     .dcrs-local-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 2rem;
+        gap: 1.5rem;
         align-items: start;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
         .dcrs-local-grid {
             grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-            gap: 3rem;
+            gap: 1.75rem;
         }
     }
 
-    .dcrs-location-bullets {
-        margin: 0;
-        padding-left: 1.25rem;
-        color: var(--brand-tertiary, #4D4F4E);
-        font-size: 0.95rem;
-        line-height: 1.7;
+    .dcrs-local-panel {
+        background: var(--brand-white, #FFFFFF);
+        border: 1px solid var(--brand-border, #D1D3D2);
+        border-top: 3px solid var(--brand-accent, #1B464C);
+        border-radius: 12px;
+        padding: 1.65rem;
+        box-shadow: 0 4px 16px rgba(14, 14, 14, 0.04);
+        display: flex;
+        flex-direction: column;
     }
 
-    .dcrs-location-bullets li {
-        margin-bottom: 0.5rem;
+    .dcrs-local-panel__head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.9rem;
     }
 
-    .dcrs-location-bullets strong {
+    .dcrs-local-panel__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--brand-accent-soft, #EBF1F2);
+        color: var(--brand-accent, #1B464C);
+        flex-shrink: 0;
+    }
+
+    .dcrs-local-panel__icon :global(svg) {
+        width: 20px;
+        height: 20px;
+    }
+
+    .dcrs-local-panel__title {
+        font-size: 1.15rem;
+        font-weight: 700;
         color: var(--brand-text, #0E0E0E);
+        margin: 0;
+    }
+
+    .dcrs-local-panel__copy {
+        margin-bottom: 1.25rem;
+    }
+
+    .dcrs-local-panel__copy .dcrs-body-text:last-child {
+        margin-bottom: 0;
+    }
+
+    .dcrs-route-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+        .dcrs-route-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-route-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.8rem 0.9rem;
+        background: var(--brand-accent-soft, #EBF1F2);
+        border: 1px solid rgba(27, 70, 76, 0.14);
+        border-radius: 8px;
+        min-width: 0;
+    }
+
+    .dcrs-route-item > div {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .dcrs-route-item__dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--brand-accent, #1B464C);
+        color: var(--brand-white, #FFFFFF);
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .dcrs-route-item__dot :global(svg) {
+        width: 12px;
+        height: 12px;
+    }
+
+    .dcrs-route-item__label {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--brand-text, #0E0E0E);
+        margin-bottom: 0.2rem;
+    }
+
+    .dcrs-route-item__text {
+        display: block;
+        font-size: 0.82rem;
+        line-height: 1.48;
+        color: var(--brand-tertiary, #4D4F4E);
     }
 
     .dcrs-reality-stack {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: 0.9rem;
     }
 
     .dcrs-reality-card {
-        padding: 1.25rem 1.4rem;
+        padding: 1.25rem 1.35rem;
         background: var(--brand-white, #FFFFFF);
         border: 1px solid var(--brand-border, #D1D3D2);
-        border-left: 3px solid var(--brand-accent, #1B464C);
-        border-radius: 8px;
+        border-left: 4px solid var(--brand-accent, #1B464C);
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(14, 14, 14, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dcrs-reality-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(14, 14, 14, 0.07);
+        border-color: var(--brand-accent, #1B464C);
+    }
+
+    .dcrs-reality-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .dcrs-reality-card__num {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--brand-white, #FFFFFF);
+        background: var(--brand-accent, #1B464C);
+        padding: 0.18rem 0.55rem;
+        border-radius: 4px;
+    }
+
+    .dcrs-reality-card__tag {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--brand-accent, #1B464C);
     }
 
     .dcrs-reality-card__title {
-        font-size: 1rem;
-        font-weight: 600;
+        font-size: 1.05rem;
+        font-weight: 700;
         color: var(--brand-text, #0E0E0E);
-        margin: 0 0 0.35rem;
+        margin: 0 0 0.4rem;
     }
 
     .dcrs-reality-card__desc {
         font-size: 0.88rem;
-        line-height: 1.55;
+        line-height: 1.6;
         color: var(--brand-tertiary, #4D4F4E);
         margin: 0;
     }
@@ -1318,7 +1474,7 @@ const icons: Record<string, string> = {
 
     .dcrs-step-card {
         padding: 1.75rem;
-        background: var(--brand-surface, #E6E6E6);
+        background: var(--brand-white, #FFFFFF);
         border: 1px solid var(--brand-border, #D1D3D2);
         border-radius: 10px;
     }

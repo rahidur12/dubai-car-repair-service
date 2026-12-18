@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GoogleReviews from '../../components/GoogleReviews.astro';
+import HeroFeatureMedia from '../../components/HeroFeatureMedia.astro';
 import diagnosticImage from '../../assets/images/loc2.webp';
 
 // ---------------------------------------------------------------------------
@@ -19,7 +20,7 @@ const waHref = "https://api.whatsapp.com/send?phone=971566121423";
 // ---------------------------------------------------------------------------
 const icons: Record<string, string> = {
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
-    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.5c-5.26 0-9.54 4.24-9.54 9.46 0 1.67.44 3.3 1.28 4.73L2.5 21.5l5-1.24a9.6 9.6 0 0 0 4.54 1.15h.01c5.26 0 9.54-4.24 9.54-9.46 0-2.53-1-4.9-2.8-6.69a9.62 9.62 0 0 0-6.75-2.76Zm0 17.3h-.01a8 8 0 0 1-4.06-1.11l-.29-.17-3.02.75.8-2.92-.19-.3a7.85 7.85 0 0 1-1.23-4.23c0-4.35 3.57-7.89 7.96-7.89 2.13 0 4.13.83 5.63 2.33a7.78 7.78 0 0 1 2.33 5.58c0 4.35-3.57 7.96-7.92 7.96Zm4.35-5.94c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.17-.7-.62-1.18-1.39-1.31-1.63-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.4-.57 1.6-1.13.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z"/></svg>`,
     chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
     search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
     mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12A7 7 0 0 0 5 9.5c0 5.4 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
@@ -270,31 +271,37 @@ const relatedServices = [
     <main class="dcrs-location-page">
 
         <!-- 1. HERO BANNER --------------------------------------------------->
-        <header class="dcrs-hero-banner">
+        <header class="dcrs-hero-banner dcrs-hero-banner--split">
             <div class="dcrs-hero-banner__scrim"></div>
             <div class="dcrs-container dcrs-hero-banner__inner">
-                <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
-                    <ol>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/#areas">Locations</a></li>
-                        <li aria-current="page">Car Repair Sheikh Zayed Road</li>
-                    </ol>
-                </nav>
-                <span class="dcrs-badge">Mobile Mechanic &amp; Roadside Help · 6-Month / 10,000 km Warranty</span>
-                <h1 class="dcrs-hero-banner__title">
-                    Car Repair on Sheikh Zayed Road — Mobile Mechanic &amp; Roadside Help
-                </h1>
-                <p class="dcrs-hero-banner__lead">
-                    Need a mobile mechanic along Sheikh Zayed Road, DIFC, or Trade Centre? Dubai Car Repair Service dispatches equipped technicians to tower basement parking, office bays, and accessible roadside areas for battery replacement, jump starts, flat tyres, and OBD-II diagnostics—backed by our Al Satwa workshop 5 minutes away.
-                </p>
-                <div class="dcrs-hero-banner__actions">
-                    <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
-                        <Fragment set:html={icons.phone} /> Call {phoneDisplay}
-                    </a>
-                    <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
-                        <Fragment set:html={icons.chat} /> WhatsApp Us
-                    </a>
+                <div class="dcrs-hero-banner__copy">
+                    <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/#areas">Locations</a></li>
+                            <li aria-current="page">Car Repair Sheikh Zayed Road</li>
+                        </ol>
+                    </nav>
+                    <span class="dcrs-badge">Mobile Mechanic &amp; Roadside Help · 6-Month / 10,000 km Warranty</span>
+                    <h1 class="dcrs-hero-banner__title">
+                        Car Repair on Sheikh Zayed Road - Mobile Mechanic &amp; Roadside Help
+                    </h1>
+                    <p class="dcrs-hero-banner__lead">
+                        Need a mobile mechanic along Sheikh Zayed Road, DIFC, or Trade Centre? Dubai Car Repair Service dispatches equipped technicians to tower basement parking, office bays, and accessible roadside areas for battery replacement, jump starts, flat tyres, and OBD-II diagnostics - backed by our Al Satwa workshop 5 minutes away.
+                    </p>
+                    <div class="dcrs-hero-banner__actions">
+                        <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                            <Fragment set:html={icons.phone} /> Call {phoneDisplay}
+                        </a>
+                        <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                            <Fragment set:html={icons.chat} /> WhatsApp Us
+                        </a>
+                    </div>
                 </div>
+                <HeroFeatureMedia
+                    src="/img/hero-szr.webp"
+                    alt="Emergency roadside assistance warning triangle and mobile mechanic dispatch along Sheikh Zayed Road in Dubai"
+                />
             </div>
         </header>
 
@@ -351,7 +358,7 @@ const relatedServices = [
                             At <a href="/" class="dcrs-inline-link">Dubai Car Repair Service</a>, our core focus along Sheikh Zayed Road is providing reliable <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">mobile car repair</a> and <a href="/roadside-assistance-dubai" class="dcrs-inline-link">emergency roadside assistance</a> directly at your location. Whether you are parked in an office basement tower in DIFC or Business Bay, stopped at a residential parking bay in Downtown, or safely positioned on an accessible service road, our mobile mechanics travel to you equipped with computerized diagnostic tools, jump-start packs, battery testers, and emergency repair equipment.
                         </p>
                         <p class="dcrs-body-text">
-                            Many common roadside problems—such as dead batteries, flat tyres, faulty starter relays, split radiator hoses, or minor electrical errors—can be diagnosed and repaired on the spot. For vehicles experiencing complex engine failures, transmission problems, or requiring hydraulic hoist access, our physical <a href="/car-engine-service-dubai" class="dcrs-inline-link">auto repair workshop</a> at <a href="/car-repair-al-satwa" class="dcrs-inline-link">222 Al Satwa Road</a> provides full workshop servicing with comprehensive mechanical capabilities.
+                            Many common roadside problems - such as dead batteries, flat tyres, faulty starter relays, split radiator hoses, or minor electrical errors - can be diagnosed and repaired on the spot. For vehicles experiencing complex engine failures, transmission problems, or requiring hydraulic hoist access, our physical <a href="/car-engine-service-dubai" class="dcrs-inline-link">auto repair workshop</a> at <a href="/car-repair-al-satwa" class="dcrs-inline-link">222 Al Satwa Road</a> provides full workshop servicing with comprehensive mechanical capabilities.
                         </p>
 
                         <div class="dcrs-features-inline">
@@ -403,118 +410,8 @@ const relatedServices = [
             </div>
         </section>
 
-        <!-- 4. CORE SERVICES GRID (BREAKDOWNS, ROADSIDE & MOBILE) -------------->
-        <section class="dcrs-section dcrs-section--white" id="szr-services">
-            <div class="dcrs-container">
-                <div class="dcrs-heading dcrs-heading--center">
-                    <span class="dcrs-kicker">Emergency Highway Capabilities</span>
-                    <h2 class="dcrs-heading__title">
-                        Complete Mobile Assistance Along the SZR Corridor
-                    </h2>
-                    <p class="dcrs-heading__desc">
-                        From sudden electrical blackouts to highway tyre punctures, our mobile mechanics deliver prompt, dependable on-site solutions. For complex jobs requiring specialized workshop machinery, our Al Satwa workshop provides complete backup.
-                    </p>
-                </div>
-
-                <div class="dcrs-services-grid">
-                    {szrServices.map((item) => (
-                        <div class="dcrs-service-card">
-                            <div class="dcrs-service-card__head">
-                                <span class="dcrs-service-card__icon">
-                                    <Fragment set:html={icons[item.icon] || icons.tools} />
-                                </span>
-                                <span class="dcrs-service-card__badge">{item.badge}</span>
-                            </div>
-                            <h3 class="dcrs-service-card__title">{item.title}</h3>
-                            <p class="dcrs-service-card__desc">{item.desc}</p>
-                            <a href={item.link} class="dcrs-service-card__link">
-                                Explore Service <Fragment set:html={icons.arrowRight} />
-                            </a>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. DETAILED COMMUTER BREAKDOWN FOCUS ------------------------------>
-        <section class="dcrs-section dcrs-section--paper" id="deep-dive">
-            <div class="dcrs-container">
-                <div class="dcrs-heading">
-                    <span class="dcrs-kicker">Breakdown Solutions</span>
-                    <h2 class="dcrs-heading__title">
-                        Practical Solutions for Sheikh Zayed Road Breakdowns
-                    </h2>
-                    <p class="dcrs-heading__desc">
-                        Highway traffic and Dubai's elevated temperatures place regular demands on vehicle cooling, electrical, and tyre systems. Here is how our mobile mechanics help drivers resolve common roadside issues:
-                    </p>
-                </div>
-
-                <div class="dcrs-grid-2col">
-                    <div>
-                        <h3 class="dcrs-heading__title" style="font-size: 1.45rem;">
-                            Car Breakdown Sheikh Zayed Road
-                        </h3>
-                        <p class="dcrs-body-text">
-                            Experiencing an unexpected vehicle breakdown along Sheikh Zayed Road is stressful. If your vehicle suddenly stalls, enters limp mode, or triggers an urgent dashboard warning, our mobile technicians travel to your location to carry out an immediate diagnostic assessment. Using handheld OBD-II scanners, we can read sensor codes, isolate electrical faults, and identify fuel or ignition issues. Supported mechanical faults can be repaired on-site, with full <a href="/roadside-assistance-dubai" class="dcrs-inline-link">roadside assistance in Dubai</a> available when immediate intervention is needed.
-                        </p>
-                        
-                        <h3 class="dcrs-heading__title" style="font-size: 1.45rem; margin-top: 1.75rem;">
-                            Roadside Assistance Sheikh Zayed Road – Battery &amp; Alternator
-                        </h3>
-                        <p class="dcrs-body-text">
-                            When your car will not crank in an office garage or after a highway stop, our mobile team conducts on-the-spot electronic testing on your battery and charging system. If the battery is flat, we provide a safe jump start; if it has failed or degraded from heat, we deliver and install a fresh, genuine replacement with manufacturer warranty through our dedicated <a href="/car-battery-replacement-dubai" class="dcrs-inline-link">car battery replacement in Dubai</a> service.
-                        </p>
-                    </div>
-
-                    <div>
-                        <h3 class="dcrs-heading__title" style="font-size: 1.45rem;">
-                            Highway Puncture &amp; Emergency Tyre Changes
-                        </h3>
-                        <p class="dcrs-body-text">
-                            Tyre punctures and pressure drops on Sheikh Zayed Road require prompt, safe handling. If you safely exit or pull into an accessible service area, our mobile team can assess tyre damage, safely mount and torque your spare wheel, or supply and fit a suitable replacement tyre. Because highway safety is paramount, roadside tyre work is carried out only when the vehicle is situated in a safe, permitted location away from fast-moving traffic. Learn more about our <a href="/tyre-replacement-dubai" class="dcrs-inline-link">tyre replacement in Dubai</a> options.
-                        </p>
-
-                        <h3 class="dcrs-heading__title" style="font-size: 1.45rem; margin-top: 1.75rem;">
-                            Engine Cooling, Belts &amp; Routine Mobile Care
-                        </h3>
-                        <p class="dcrs-body-text">
-                            High ambient heat can quickly reveal weak radiator hoses, degraded coolant, or worn serpentine belts. Our mobile mechanics can inspect cooling circuits, replace accessible split hoses, top up coolant, and inspect auxiliary drive belts at your location. If a cooling failure involves a blown head gasket, internal radiator crack, or complex water pump failure, we will honestly explain the limitation and arrange repair at our <a href="/car-engine-service-dubai" class="dcrs-inline-link">car engine service</a> workshop or coordinate ongoing <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">mobile car repair</a>.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. HIGHWAY CORRIDOR COVERAGE -------------------------------------->
-        <section class="dcrs-section dcrs-section--white" id="local-area">
-            <div class="dcrs-container">
-                <div class="dcrs-local-content">
-                    <div class="dcrs-kicker">Comprehensive Highway Coverage</div>
-                    <h2 class="dcrs-heading__title">
-                        Servicing All Key Sheikh Zayed Road Districts &amp; Interchanges
-                    </h2>
-                    <p class="dcrs-lead-text">
-                        Our mobile mechanics assist motorists at suitable locations across the Sheikh Zayed Road corridor, offering the convenience of doorstep or roadside repairs instead of automatically having your vehicle towed.
-                    </p>
-                    <p class="dcrs-body-text">
-                        Key coverage areas for mobile dispatches, corporate towers, and residential call-outs include:
-                    </p>
-                    <ul class="dcrs-location-bullets">
-                        <li><strong>Trade Centre Roundabout &amp; DIFC:</strong> Just ~5 minutes (~3 km) from our 222 Al Satwa Rd workshop—rapid mobile access to commercial towers, exhibition gates, and multi-level parking decks.</li>
-                        <li><strong>City Walk, Downtown Dubai &amp; Business Bay:</strong> ~7–10 minutes from our Al Satwa base for on-site assistance in residential towers, mall garages, and corporate parking bays.</li>
-                        <li><strong>Al Quoz, Al Wasl &amp; Al Safa:</strong> Prompt mobile dispatch along central E11 interchanges, service roads, and industrial corridors.</li>
-                        <li><strong>Al Barsha &amp; Mall of the Emirates:</strong> Roadside and covered parking coverage along central Sheikh Zayed Road flyovers and service lanes.</li>
-                        <li><strong>Dubai Marina &amp; JLT:</strong> Southern E11 corridor coverage for high-rise residential basements and nearby service roads.</li>
-                    </ul>
-                    <p class="dcrs-body-text">
-                        Whether you need a scheduled mobile inspection at your office tower or urgent assistance in a permitted roadside space, our mobile mechanics provide dependable support. Arrival times depend on real-time traffic flow and current technician availability.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. TRANSPARENT PRICING GUIDE ------------------------------------->
-        <section class="dcrs-section dcrs-section--paper" id="pricing-guide">
+        <!-- 4. TRANSPARENT PRICING GUIDE ------------------------------------->
+        <section class="dcrs-section dcrs-section--white" id="pricing-guide">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Upfront &amp; Honest Rates</span>
@@ -565,33 +462,8 @@ const relatedServices = [
             </div>
         </section>
 
-        <!-- 8. WHY SZR MOTORISTS CHOOSE OUR TEAM ----------------------------->
-        <section class="dcrs-section dcrs-section--ink" id="why-choose-us">
-            <div class="dcrs-container">
-                <div class="dcrs-heading dcrs-heading--center dcrs-heading--light">
-                    <span class="dcrs-kicker dcrs-kicker--brass">Why Choose Us</span>
-                    <h2 class="dcrs-heading__title">
-                        Why SZR Motorists Rely on Our Mobile Mechanics
-                    </h2>
-                    <p class="dcrs-heading__desc">
-                        Providing responsive roadside solutions and professional doorstep vehicle care for commuters, corporate fleets, and luxury vehicles along Dubai's busiest highway.
-                    </p>
-                </div>
-
-                <div class="dcrs-reasons-grid">
-                    {reasons.map((r, i) => (
-                        <div class="dcrs-reason-card">
-                            <span class="dcrs-reason-card__num">0{i + 1}</span>
-                            <h3 class="dcrs-reason-card__title">{r.title}</h3>
-                            <p class="dcrs-reason-card__desc">{r.desc}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-
-        <!-- 9. REPAIR WORKFLOW ------------------------------------------------>
-        <section class="dcrs-section dcrs-section--white" id="process">
+        <!-- 5. REPAIR WORKFLOW ------------------------------------------------>
+        <section class="dcrs-section dcrs-section--paper" id="process">
             <div class="dcrs-container">
                 <div class="dcrs-heading dcrs-heading--center">
                     <span class="dcrs-kicker">Simple 4-Step Process</span>
@@ -635,6 +507,193 @@ const relatedServices = [
                             Upon your approval, the technician carries out supported repairs, tests the vehicle for safety, and confirms you are ready to drive. If workshop attention is needed, we help you arrange next steps.
                         </p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CORE SERVICES GRID (BREAKDOWNS, ROADSIDE & MOBILE) -------------->
+        <section class="dcrs-section dcrs-section--white" id="szr-services">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Emergency Highway Capabilities</span>
+                    <h2 class="dcrs-heading__title">
+                        Complete Mobile Assistance Along the SZR Corridor
+                    </h2>
+                    <p class="dcrs-heading__desc">
+                        From sudden electrical blackouts to highway tyre punctures, our mobile mechanics deliver prompt, dependable on-site solutions. For complex jobs requiring specialized workshop machinery, our Al Satwa workshop provides complete backup.
+                    </p>
+                </div>
+
+                <div class="dcrs-services-grid">
+                    {szrServices.map((item) => (
+                        <div class="dcrs-service-card">
+                            <div class="dcrs-service-card__head">
+                                <span class="dcrs-service-card__icon">
+                                    <Fragment set:html={icons[item.icon] || icons.tools} />
+                                </span>
+                                <span class="dcrs-service-card__badge">{item.badge}</span>
+                            </div>
+                            <h3 class="dcrs-service-card__title">{item.title}</h3>
+                            <p class="dcrs-service-card__desc">{item.desc}</p>
+                            <a href={item.link} class="dcrs-service-card__link">
+                                Explore Service <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DETAILED COMMUTER BREAKDOWN FOCUS ------------------------------>
+        <section class="dcrs-section dcrs-section--paper" id="deep-dive">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center">
+                    <span class="dcrs-kicker">Breakdown Solutions</span>
+                    <h2 class="dcrs-heading__title">
+                        Practical Solutions for Sheikh Zayed Road Breakdowns
+                    </h2>
+                    <p class="dcrs-heading__desc">
+                        Highway traffic and Dubai's elevated temperatures place regular demands on vehicle cooling, electrical, and tyre systems. Here is how our mobile mechanics help drivers resolve common roadside issues:
+                    </p>
+                </div>
+
+                <div class="dcrs-deep-grid">
+                    <article class="dcrs-deep-card">
+                        <div class="dcrs-deep-card__head">
+                            <span class="dcrs-deep-card__icon" aria-hidden="true">
+                                <Fragment set:html={icons.tools} />
+                            </span>
+                            <span class="dcrs-deep-card__tag">01 · Highway Diagnostics</span>
+                        </div>
+                        <h3 class="dcrs-deep-card__title">
+                            Car Breakdown Sheikh Zayed Road
+                        </h3>
+                        <p class="dcrs-deep-card__body">
+                            Experiencing an unexpected vehicle breakdown along Sheikh Zayed Road is stressful. If your vehicle suddenly stalls, enters limp mode, or triggers an urgent dashboard warning, our mobile technicians travel to your location to carry out an immediate diagnostic assessment. Using handheld OBD-II scanners, we can read sensor codes, isolate electrical faults, and identify fuel or ignition issues. Supported mechanical faults can be repaired on-site, with full <a href="/roadside-assistance-dubai" class="dcrs-inline-link">roadside assistance in Dubai</a> available when immediate intervention is needed.
+                        </p>
+                        <div class="dcrs-deep-card__foot">
+                            <span class="dcrs-deep-card__meta">Handheld OBD-II Fault Scans</span>
+                            <a href="/roadside-assistance-dubai" class="dcrs-deep-card__link">
+                                Roadside Help <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dcrs-deep-card">
+                        <div class="dcrs-deep-card__head">
+                            <span class="dcrs-deep-card__icon" aria-hidden="true">
+                                <Fragment set:html={icons.battery} />
+                            </span>
+                            <span class="dcrs-deep-card__tag">02 · Battery &amp; Alternator</span>
+                        </div>
+                        <h3 class="dcrs-deep-card__title">
+                            Roadside Assistance Sheikh Zayed Road – Battery &amp; Alternator
+                        </h3>
+                        <p class="dcrs-deep-card__body">
+                            When your car will not crank in an office garage or after a highway stop, our mobile team conducts on-the-spot electronic testing on your battery and charging system. If the battery is flat, we provide a safe jump start; if it has failed or degraded from heat, we deliver and install a fresh, genuine replacement with manufacturer warranty through our dedicated <a href="/car-battery-replacement-dubai" class="dcrs-inline-link">car battery replacement in Dubai</a> service.
+                        </p>
+                        <div class="dcrs-deep-card__foot">
+                            <span class="dcrs-deep-card__meta">On-Site Battery &amp; Boost Testing</span>
+                            <a href="/car-battery-replacement-dubai" class="dcrs-deep-card__link">
+                                Battery Service <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dcrs-deep-card">
+                        <div class="dcrs-deep-card__head">
+                            <span class="dcrs-deep-card__icon" aria-hidden="true">
+                                <Fragment set:html={icons.disc} />
+                            </span>
+                            <span class="dcrs-deep-card__tag">03 · Tyres &amp; Safety</span>
+                        </div>
+                        <h3 class="dcrs-deep-card__title">
+                            Highway Puncture &amp; Emergency Tyre Changes
+                        </h3>
+                        <p class="dcrs-deep-card__body">
+                            Tyre punctures and pressure drops on Sheikh Zayed Road require prompt, safe handling. If you safely exit or pull into an accessible service area, our mobile team can assess tyre damage, safely mount and torque your spare wheel, or supply and fit a suitable replacement tyre. Because highway safety is paramount, roadside tyre work is carried out only when the vehicle is situated in a safe, permitted location away from fast-moving traffic. Learn more about our <a href="/tyre-replacement-dubai" class="dcrs-inline-link">tyre replacement in Dubai</a> options.
+                        </p>
+                        <div class="dcrs-deep-card__foot">
+                            <span class="dcrs-deep-card__meta">Torqued Spare &amp; Replacement Fitting</span>
+                            <a href="/tyre-replacement-dubai" class="dcrs-deep-card__link">
+                                Tyre Replacement <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="dcrs-deep-card">
+                        <div class="dcrs-deep-card__head">
+                            <span class="dcrs-deep-card__icon" aria-hidden="true">
+                                <Fragment set:html={icons.bolt} />
+                            </span>
+                            <span class="dcrs-deep-card__tag">04 · Cooling &amp; Belts</span>
+                        </div>
+                        <h3 class="dcrs-deep-card__title">
+                            Engine Cooling, Belts &amp; Routine Mobile Care
+                        </h3>
+                        <p class="dcrs-deep-card__body">
+                            High ambient heat can quickly reveal weak radiator hoses, degraded coolant, or worn serpentine belts. Our mobile mechanics can inspect cooling circuits, replace accessible split hoses, top up coolant, and inspect auxiliary drive belts at your location. If a cooling failure involves a blown head gasket, internal radiator crack, or complex water pump failure, we will honestly explain the limitation and arrange repair at our <a href="/car-engine-service-dubai" class="dcrs-inline-link">car engine service</a> workshop or coordinate ongoing <a href="/mobile-car-repair-dubai" class="dcrs-inline-link">mobile car repair</a>.
+                        </p>
+                        <div class="dcrs-deep-card__foot">
+                            <span class="dcrs-deep-card__meta">Mobile + Al Satwa Workshop Backup</span>
+                            <a href="/car-engine-service-dubai" class="dcrs-deep-card__link">
+                                Engine Cooling <Fragment set:html={icons.arrowRight} />
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. HIGHWAY CORRIDOR COVERAGE -------------------------------------->
+        <section class="dcrs-section dcrs-section--white" id="local-area">
+            <div class="dcrs-container">
+                <div class="dcrs-local-content">
+                    <div class="dcrs-kicker">Comprehensive Highway Coverage</div>
+                    <h2 class="dcrs-heading__title">
+                        Servicing All Key Sheikh Zayed Road Districts &amp; Interchanges
+                    </h2>
+                    <p class="dcrs-lead-text">
+                        Our mobile mechanics assist motorists at suitable locations across the Sheikh Zayed Road corridor, offering the convenience of doorstep or roadside repairs instead of automatically having your vehicle towed.
+                    </p>
+                    <p class="dcrs-body-text">
+                        Key coverage areas for mobile dispatches, corporate towers, and residential call-outs include:
+                    </p>
+                    <ul class="dcrs-location-bullets">
+                        <li><strong>Trade Centre Roundabout &amp; DIFC:</strong> Just ~5 minutes (~3 km) from our 222 Al Satwa Rd workshop - rapid mobile access to commercial towers, exhibition gates, and multi-level parking decks.</li>
+                        <li><strong>City Walk, Downtown Dubai &amp; Business Bay:</strong> ~7–10 minutes from our Al Satwa base for on-site assistance in residential towers, mall garages, and corporate parking bays.</li>
+                        <li><strong>Al Quoz, Al Wasl &amp; Al Safa:</strong> Prompt mobile dispatch along central E11 interchanges, service roads, and industrial corridors.</li>
+                        <li><strong>Al Barsha &amp; Mall of the Emirates:</strong> Roadside and covered parking coverage along central Sheikh Zayed Road flyovers and service lanes.</li>
+                        <li><strong>Dubai Marina &amp; JLT:</strong> Southern E11 corridor coverage for high-rise residential basements and nearby service roads.</li>
+                    </ul>
+                    <p class="dcrs-body-text">
+                        Whether you need a scheduled mobile inspection at your office tower or urgent assistance in a permitted roadside space, our mobile mechanics provide dependable support. Arrival times depend on real-time traffic flow and current technician availability.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. WHY SZR MOTORISTS CHOOSE OUR TEAM ----------------------------->
+        <section class="dcrs-section dcrs-section--ink" id="why-choose-us">
+            <div class="dcrs-container">
+                <div class="dcrs-heading dcrs-heading--center dcrs-heading--light">
+                    <span class="dcrs-kicker dcrs-kicker--brass">Why Choose Us</span>
+                    <h2 class="dcrs-heading__title">
+                        Why SZR Motorists Rely on Our Mobile Mechanics
+                    </h2>
+                    <p class="dcrs-heading__desc">
+                        Providing responsive roadside solutions and professional doorstep vehicle care for commuters, corporate fleets, and luxury vehicles along Dubai's busiest highway.
+                    </p>
+                </div>
+
+                <div class="dcrs-reasons-grid">
+                    {reasons.map((r, i) => (
+                        <div class="dcrs-reason-card">
+                            <span class="dcrs-reason-card__num">0{i + 1}</span>
+                            <h3 class="dcrs-reason-card__title">{r.title}</h3>
+                            <p class="dcrs-reason-card__desc">{r.desc}</p>
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>
@@ -1666,6 +1725,127 @@ const relatedServices = [
     }
 
     .dcrs-stickybar__btn--wa { background: transparent; color: var(--brand-white, #FFFFFF); border: 1.5px solid var(--brand-white, #FFFFFF); }
+
+    /* Detailed Commuter Breakdown Focus Cards */
+    .dcrs-deep-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 820px) {
+        .dcrs-deep-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .dcrs-deep-card {
+        background: var(--white);
+        border: 1px solid var(--rule-on-paper);
+        border-top: 3px solid var(--brand-accent, #1B464C);
+        border-radius: 12px;
+        padding: 1.75rem 1.65rem;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 16px rgba(14, 14, 14, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dcrs-deep-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(14, 14, 14, 0.08);
+        border-color: var(--brand-accent, #1B464C);
+    }
+
+    .dcrs-deep-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .dcrs-deep-card__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--brand-accent-soft, #EBF1F2);
+        color: var(--brand-accent, #1B464C);
+        flex-shrink: 0;
+    }
+
+    .dcrs-deep-card__icon :global(svg) {
+        width: 22px;
+        height: 22px;
+    }
+
+    .dcrs-deep-card__tag {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--brand-accent, #1B464C);
+        background: var(--brand-accent-soft, #EBF1F2);
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
+    }
+
+    .dcrs-deep-card__title {
+        font-family: var(--font-display, serif);
+        font-size: 1.24rem;
+        line-height: 1.3;
+        color: var(--ink);
+        margin: 0 0 0.75rem;
+    }
+
+    .dcrs-deep-card__body {
+        font-size: 0.94rem;
+        line-height: 1.72;
+        color: var(--steel);
+        margin: 0;
+        flex-grow: 1;
+    }
+
+    .dcrs-deep-card__foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid rgba(14, 14, 14, 0.08);
+    }
+
+    .dcrs-deep-card__meta {
+        font-family: var(--font-mono, monospace);
+        font-size: 0.74rem;
+        color: var(--steel);
+    }
+
+    .dcrs-deep-card__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--brand-accent, #1B464C);
+        text-decoration: none;
+    }
+
+    .dcrs-deep-card__link:hover {
+        color: var(--brand-accent-hover, #133338);
+        text-decoration: underline;
+    }
+
+    .dcrs-deep-card__link :global(svg) {
+        width: 14px;
+        height: 14px;
+    }
 
     .dcrs-nearby-grid {
         display: grid;

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GoogleReviews from '../../components/GoogleReviews.astro';
+import HeroFeatureMedia from '../../components/HeroFeatureMedia.astro';
 import service10Image from '../../assets/images/service10.webp';
 
 // ---------------------------------------------------------------------------
@@ -18,7 +19,7 @@ const waHref = "https://api.whatsapp.com/send?phone=971566121423";
 // ---------------------------------------------------------------------------
 const icons: Record<string, string> = {
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
-    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.5c-5.26 0-9.54 4.24-9.54 9.46 0 1.67.44 3.3 1.28 4.73L2.5 21.5l5-1.24a9.6 9.6 0 0 0 4.54 1.15h.01c5.26 0 9.54-4.24 9.54-9.46 0-2.53-1-4.9-2.8-6.69a9.62 9.62 0 0 0-6.75-2.76Zm0 17.3h-.01a8 8 0 0 1-4.06-1.11l-.29-.17-3.02.75.8-2.92-.19-.3a7.85 7.85 0 0 1-1.23-4.23c0-4.35 3.57-7.89 7.96-7.89 2.13 0 4.13.83 5.63 2.33a7.78 7.78 0 0 1 2.33 5.58c0 4.35-3.57 7.96-7.92 7.96Zm4.35-5.94c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.17-.7-.62-1.18-1.39-1.31-1.63-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.4-.57 1.6-1.13.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z"/></svg>`,
     chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
     search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
     clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
@@ -128,7 +129,7 @@ const emergencyServices = [
     {
         icon: "truck",
         title: "Vehicle Recovery Coordination",
-        desc: "When roadside repairs are unsafe or mechanically impossible—such as transmission failure, broken drive belts, seized brakes, or severe mechanical faults—we coordinate flatbed towing to our 222 Al Satwa Road workshop through vetted recovery partners.",
+        desc: "When roadside repairs are unsafe or mechanically impossible - such as transmission failure, broken drive belts, seized brakes, or severe mechanical faults - we coordinate flatbed towing to our 222 Al Satwa Road workshop through vetted recovery partners.",
         price: "AED 150–300 typical central Dubai recovery",
         status: "Workshop recovery coordination"
     }
@@ -213,7 +214,7 @@ const faqs = [
     },
     {
         q: "What is the difference between roadside assistance, vehicle recovery, and towing?",
-        a: "Roadside assistance involves on-site troubleshooting and minor mechanical fixes—such as battery jump starts, spare tyre fitting, tread puncture repairs, and emergency fuel delivery—to restore mobility without moving the car elsewhere. Vehicle recovery involves winching or extracting an immobilized vehicle from difficult terrain, sand, or low-clearance basement parking. Towing or flatbed recovery involves loading a disabled vehicle onto a recovery truck and transporting it safely to our Al Satwa workshop or customer-designated facility."
+        a: "Roadside assistance involves on-site troubleshooting and minor mechanical fixes - such as battery jump starts, spare tyre fitting, tread puncture repairs, and emergency fuel delivery - to restore mobility without moving the car elsewhere. Vehicle recovery involves winching or extracting an immobilized vehicle from difficult terrain, sand, or low-clearance basement parking. Towing or flatbed recovery involves loading a disabled vehicle onto a recovery truck and transporting it safely to our Al Satwa workshop or customer-designated facility."
     },
     {
         q: "Is roadside assistance covered by car insurance or vehicle warranties in Dubai?",
@@ -225,10 +226,10 @@ const faqs = [
     },
     {
         q: "Can you fix my car at the roadside or will I need towing?",
-        a: "Whether a vehicle can be repaired roadside depends entirely on the nature of the fault and the safety of the location. Common issues such as discharged batteries, central tread punctures, fuel exhaustion, and loose electrical connections are typically resolved on-site. However, major mechanical breakdowns—including internal engine overheating, transmission failure, broken drive belts, seized brakes, or severe collision damage—require flatbed recovery to our Al Satwa workshop. We always evaluate the fault first and explain your options clearly."
+        a: "Whether a vehicle can be repaired roadside depends entirely on the nature of the fault and the safety of the location. Common issues such as discharged batteries, central tread punctures, fuel exhaustion, and loose electrical connections are typically resolved on-site. However, major mechanical breakdowns - including internal engine overheating, transmission failure, broken drive belts, seized brakes, or severe collision damage - require flatbed recovery to our Al Satwa workshop. We always evaluate the fault first and explain your options clearly."
     },
     {
-        q: "My engine overheated and a warning light is on — can I keep driving?",
+        q: "My engine overheated and a warning light is on - can I keep driving?",
         a: "No. You should never continue driving an overheated vehicle. In Dubai's warm climate, driving with an elevated temperature gauge or coolant warning can warp aluminum cylinder heads, crack engine blocks, or blow head gaskets within minutes. Pull over safely onto the shoulder or nearest parking spot, switch off the engine immediately, and allow it to cool down completely. Never attempt to remove a hot radiator or coolant reservoir cap, as pressurized boiling coolant can cause severe burns. Contact our team for on-site assessment or recovery coordination."
     }
 ];
@@ -322,31 +323,37 @@ const pageSchema = {
     <main class="dcrs-service-page">
 
         <!-- 1. HERO / OPENING ------------------------------------------------>
-        <header class="dcrs-hero-banner">
+        <header class="dcrs-hero-banner dcrs-hero-banner--split">
             <div class="dcrs-hero-banner__scrim"></div>
             <div class="dcrs-container dcrs-hero-banner__inner">
-                <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
-                    <ol>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/#services">Services</a></li>
-                        <li aria-current="page">Roadside Assistance Dubai</li>
-                    </ol>
-                </nav>
-                <span class="dcrs-badge">Al Satwa, Dubai · Roadside Assistance · 7:00 AM – 10:00 PM</span>
-                <h1 class="dcrs-hero-banner__title">
-                    Roadside Assistance Dubai - Emergency Car Breakdown Help
-                </h1>
-                <p class="dcrs-hero-banner__lead">
-                    Experiencing a vehicle breakdown, dead battery, flat tyre, or engine overheating can be stressful and disruptive. At Dubai Car Repair Service, our Al Satwa workshop provides dependable roadside assistance across central Dubai for common breakdown emergencies. From regulated battery jump starts and on-site battery testing to puncture repairs, spare-wheel fitting, emergency fuel delivery, and flatbed recovery coordination, our trained mechanics assist motorists safely and professionally. Service availability, response time, and charges are confirmed before dispatch.
-                </p>
-                <div class="dcrs-hero-banner__actions">
-                    <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
-                        <Fragment set:html={icons.phone} /> Call Now - {phoneDisplay}
-                    </a>
-                    <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
-                        <Fragment set:html={icons.chat} /> WhatsApp Emergency
-                    </a>
+                <div class="dcrs-hero-banner__copy">
+                    <nav class="dcrs-breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/#services">Services</a></li>
+                            <li aria-current="page">Roadside Assistance Dubai</li>
+                        </ol>
+                    </nav>
+                    <span class="dcrs-badge">Al Satwa, Dubai · Roadside Assistance · 7:00 AM – 10:00 PM</span>
+                    <h1 class="dcrs-hero-banner__title">
+                        Roadside Assistance Dubai - Emergency Car Breakdown Help
+                    </h1>
+                    <p class="dcrs-hero-banner__lead">
+                        Experiencing a vehicle breakdown, dead battery, flat tyre, or engine overheating can be stressful and disruptive. At Dubai Car Repair Service, our Al Satwa workshop provides dependable roadside assistance across central Dubai for common breakdown emergencies. From regulated battery jump starts and on-site battery testing to puncture repairs, spare-wheel fitting, emergency fuel delivery, and flatbed recovery coordination, our trained mechanics assist motorists safely and professionally. Service availability, response time, and charges are confirmed before dispatch.
+                    </p>
+                    <div class="dcrs-hero-banner__actions">
+                        <a href={phoneHref} class="dcrs-btn dcrs-btn--solid">
+                            <Fragment set:html={icons.phone} /> Call Now - {phoneDisplay}
+                        </a>
+                        <a href={waHref} target="_blank" rel="noopener noreferrer" class="dcrs-btn dcrs-btn--wa">
+                            <Fragment set:html={icons.chat} /> WhatsApp Emergency
+                        </a>
+                    </div>
                 </div>
+                <HeroFeatureMedia
+                    src="/img/hero-roadside-assistance.webp"
+                    alt="Technician inspecting open car engine bay with work light for emergency roadside breakdown assistance in Dubai"
+                />
             </div>
         </header>
 
@@ -360,7 +367,7 @@ const pageSchema = {
                             Roadside Assistance Dubai - On-Site Mechanical Triage &amp; Recovery Support
                         </h2>
                         <p class="dcrs-lead-text">
-                            A breakdown on busy Dubai routes—such as Sheikh Zayed Road, Al Khail Road, or neighborhood access streets—requires calm, safe action. High ambient heat places significant strain on car batteries, cooling systems, and tyre rubber. When your vehicle stops working in a parking area, community road, or roadside shoulder, our primary focus is assessing whether the problem can be resolved safely on location or requires recovery to our workshop.
+                            A breakdown on busy Dubai routes - such as Sheikh Zayed Road, Al Khail Road, or neighborhood access streets - requires calm, safe action. High ambient heat places significant strain on car batteries, cooling systems, and tyre rubber. When your vehicle stops working in a parking area, community road, or roadside shoulder, our primary focus is assessing whether the problem can be resolved safely on location or requires recovery to our workshop.
                         </p>
                         <p class="dcrs-body-text">
                             Dispatched from our workshop at 222 Al Satwa Road, our technicians carry portable 12V booster packs, tyre changing tools, digital battery testers, and handheld OBD scan tools. We assist with jump starts, <a href="/car-battery-replacement-dubai" class="dcrs-inline-link">on-site battery replacement</a> for common vehicle models, puncture plug repairs, spare tyre fitment, and emergency fuel delivery. For severe issues such as cooling failures, broken drive belts, or transmission immobilisation, we coordinate flatbed recovery to our workshop for comprehensive <a href="/car-engine-service-dubai" class="dcrs-inline-link">car engine service</a>.

@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroFeatureMedia from '../components/HeroFeatureMedia.astro';
 
 // ---------------------------------------------------------------------------
 // Page Metadata & Settings
 // ---------------------------------------------------------------------------
-const pageTitle = "Contact Us | Dubai Car Repair Service — Al Satwa, Dubai";
+const pageTitle = "Contact Us | Dubai Car Repair Service - Al Satwa, Dubai";
 const pageDescription = "Book car repair in Dubai or request a mobile mechanic. Visit 222 Al Satwa Rd or call/WhatsApp +971 56 612 1423. Open 7 days a week, 7:00 AM – 10:00 PM.";
 
 // ---------------------------------------------------------------------------
@@ -20,7 +21,7 @@ const mapEmbed = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.644
 
 const icons: Record<string, string> = {
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6Z"/></svg>`,
-    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1.4-3.6A7.9 7.9 0 0 1 4 12Z"/><path d="M9 11.5c.3 2 2 3.7 4 4"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.5c-5.26 0-9.54 4.24-9.54 9.46 0 1.67.44 3.3 1.28 4.73L2.5 21.5l5-1.24a9.6 9.6 0 0 0 4.54 1.15h.01c5.26 0 9.54-4.24 9.54-9.46 0-2.53-1-4.9-2.8-6.69a9.62 9.62 0 0 0-6.75-2.76Zm0 17.3h-.01a8 8 0 0 1-4.06-1.11l-.29-.17-3.02.75.8-2.92-.19-.3a7.85 7.85 0 0 1-1.23-4.23c0-4.35 3.57-7.89 7.96-7.89 2.13 0 4.13.83 5.63 2.33a7.78 7.78 0 0 1 2.33 5.58c0 4.35-3.57 7.96-7.92 7.96Zm4.35-5.94c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.17-.7-.62-1.18-1.39-1.31-1.63-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.4-.57 1.6-1.13.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z"/></svg>`,
     envelope: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6.5 8 6 8-6"/></svg>`,
     mapPin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12A7 7 0 0 0 5 9.5c0 5.4 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
     clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
@@ -44,7 +45,7 @@ const serviceOptions = [
 const faqs = [
     {
         q: "Where is your Al Satwa workshop located in Dubai?",
-        a: "Our workshop is located at 222 Al Satwa Rd, Al Satwa, Dubai—minutes from Sheikh Zayed Road, Trade Centre, and Jumeirah, with convenient customer drop-off."
+        a: "Our workshop is located at 222 Al Satwa Rd, Al Satwa, Dubai - minutes from Sheikh Zayed Road, Trade Centre, and Jumeirah, with convenient customer drop-off."
     },
     {
         q: "Can a mobile mechanic come directly to my location in Dubai?",
@@ -148,14 +149,20 @@ const pageSchema = {
     <main class="dcrs-contact-page">
 
         <!-- 1. Page Header / Banner ------------------------------------------->
-        <header class="dcrs-page-hero">
+        <header class="dcrs-page-hero dcrs-hero-banner--split">
             <div class="dcrs-page-hero__scrim"></div>
             <div class="dcrs-container dcrs-page-hero__inner">
-                <span class="dcrs-page-hero__badge">Get In Touch</span>
-                <h1 class="dcrs-page-hero__title">Contact Dubai Car Repair Service — Al Satwa Workshop</h1>
-                <p class="dcrs-page-hero__lead">
-                    Need to book a workshop inspection or request a mobile mechanic in Dubai? Call or message our team at 222 Al Satwa Rd—open 7 days a week from 7:00 AM to 10:00 PM.
-                </p>
+                <div class="dcrs-hero-banner__copy">
+                    <span class="dcrs-page-hero__badge">Get In Touch</span>
+                    <h1 class="dcrs-page-hero__title">Contact Dubai Car Repair Service - Al Satwa Workshop</h1>
+                    <p class="dcrs-page-hero__lead">
+                        Need to book a workshop inspection or request a mobile mechanic in Dubai? Call or message our team at 222 Al Satwa Rd - open 7 days a week from 7:00 AM to 10:00 PM.
+                    </p>
+                </div>
+                <HeroFeatureMedia
+                    src="/img/hero-contact.webp"
+                    alt="Automotive service advisor holding digital booking tablet at Dubai Car Repair Service workshop reception in Al Satwa"
+                />
             </div>
         </header>
 
