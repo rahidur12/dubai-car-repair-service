@@ -1,10 +1,33 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Ensure /resource/ directory also has index.html copied from resource.html so servers never show directory listing
+function copyResourceIndexIntegration() {
+  return {
+    name: 'copy-resource-index',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const outDir = fileURLToPath(dir);
+        const srcHtml = path.join(outDir, 'resource.html');
+        const targetDir = path.join(outDir, 'resource');
+        const targetHtml = path.join(targetDir, 'index.html');
+        if (fs.existsSync(srcHtml)) {
+          fs.mkdirSync(targetDir, { recursive: true });
+          fs.copyFileSync(srcHtml, targetHtml);
+        }
+      }
+    }
+  };
+}
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://dubaicarrepairservice.com',
   trailingSlash: 'never',
+  integrations: [copyResourceIndexIntegration()],
   build: {
     format: 'file',
     inlineStylesheets: 'always'

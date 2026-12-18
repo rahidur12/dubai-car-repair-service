@@ -2,7 +2,7 @@
 # Dubai Car Repair Service - Apache / LiteSpeed Production Server Config
 # ----------------------------------------------------------------------
 
-Options -MultiViews
+Options -MultiViews -Indexes
 RewriteEngine On
 RewriteBase /
 
@@ -40,16 +40,16 @@ Redirect 301 /resources /resource
 RewriteCond %{THE_REQUEST} /([^.]+)\.html [NC]
 RewriteRule ^ /%1 [NC,L,R=301]
 
-# 5. Remove trailing slashes from URLs (e.g. /about/ -> /about)
+# 5. Remove trailing slashes from URLs (e.g. /about/ -> /about, /resource/ -> /resource)
+RewriteCond %{REQUEST_URI} ^(.+?)/+$
+RewriteCond %{DOCUMENT_ROOT}%1.html -f [OR]
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} ^(.+)/+$
-RewriteRule ^(.+)/+$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteRule ^(.+?)/+$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # 6. Serve clean URLs internally from .html files (e.g. /about -> about.html)
-RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.*)$ $1.html [L,QSA]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L,QSA]
 
 # 6b. Serve directory index if exists (e.g. /resource -> resource/index.html)
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
